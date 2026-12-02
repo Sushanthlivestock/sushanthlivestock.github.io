@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kerala, Reflected · Travel Kahani Trip Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Manrope:wght@400;600;800&family=Noto+Serif+Malayalam:wght@400;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <style>
+      :root { --x-navy: #0b1220; --x-gold: #f6c77a; --x-gold-deep: #c9853a; --x-cream: #fff8ec; --x-ink: #1b2333; --x-brown: #7a5a26; --x-line: rgba(255,255,255,.1); }
+      body { background: var(--x-navy); color: #fff; font-family: Manrope, sans-serif; }
+      .x-serif { font-family: Fraunces, serif; }
+      .page a:focus-visible, .page input:focus-visible { outline: 2px solid var(--x-gold); outline-offset: 3px; }
+      .x-ml { font-family: "Noto Serif Malayalam", serif; }
+
+      /* ---------- hero ---------- */
+      .x-hero { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-top: -12px; background: var(--x-navy); color: #fff; overflow: hidden; }
+      .x-stage { position: relative; height: clamp(560px, 82vw, 780px); overflow: hidden; }
+      .x-stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; max-width: none; }
+      .x-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,16,40,.55) 0%, rgba(10,16,40,0) 30%, rgba(10,16,40,0) 62%, rgba(6,10,24,.75) 100%); }
+      .x-head { position: relative; z-index: 3; padding: 28px clamp(18px, 3.4vw, 48px) 0; text-align: center; }
+      .x-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; text-align: left; }
+      .x-brand { display: flex; gap: 12px; align-items: center; font-weight: 800; }
+      .x-brand i { flex: none; width: 30px; height: 30px; border: 1.5px solid var(--x-gold); border-radius: 50%; display: grid; place-items: center; font-style: normal; color: var(--x-gold); letter-spacing: 0; font-family: Fraunces, serif; font-size: 15px; }
+      .x-tripchip { border: 1px solid rgba(255,255,255,.35); padding: 9px 16px; border-radius: 40px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background: rgba(255,255,255,.08); letter-spacing: .18em; }
+      .x-mlline { margin-top: 56px; font-size: 20px; color: #ffe2b8; letter-spacing: .05em; opacity: .95; }
+      .x-kicker { margin-top: 12px; font-size: 12px; letter-spacing: .5em; text-transform: uppercase; opacity: .85; }
+      .x-word { position: absolute; z-index: 3; left: 0; right: 0; margin: 0; text-align: center; font-family: Fraunces, serif; font-weight: 300; font-size: clamp(84px, 17.4vw, 250px); line-height: 1; letter-spacing: .06em; text-wrap: nowrap; }
+      .x-word em { font-style: italic; color: var(--x-gold); }
+      .x-word--up { bottom: 50%; color: #fff; text-shadow: 0 6px 40px rgba(255,170,90,.35); }
+      .x-word--down { top: 50%; transform: scaleY(-1); color: rgba(255,236,210,.42); filter: url(#x-ripple) blur(.6px); -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 72%); mask-image: linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 72%); pointer-events: none; }
+      .x-horizon { position: absolute; z-index: 3; top: 50%; left: 12%; right: 12%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,226,180,.9), transparent); }
+      .x-dates { position: absolute; z-index: 4; top: calc(50% + 18px); left: 0; right: 0; text-align: center; font-size: 14px; letter-spacing: .42em; text-transform: uppercase; color: #ffe9cc; padding: 0 12px; }
+
+      /* rosary route: vertical thread on phones */
+      .x-ros { position: relative; z-index: 4; list-style: none; margin: 0; padding: 8px clamp(18px, 3.4vw, 48px) 0; }
+      .x-ros svg { display: none; }
+      .x-ros ol { list-style: none; margin: 0; padding: 0; position: relative; }
+      .x-ros ol::before { content: ""; position: absolute; left: 14px; top: 18px; bottom: 18px; border-left: 1.5px dashed rgba(246,199,122,.55); }
+      .x-bead { display: grid; grid-template-columns: 30px 1fr; column-gap: 16px; align-items: center; padding: 10px 0; text-decoration: none; color: #fff; min-height: var(--tap); }
+      .x-bead b { grid-row: span 3; justify-self: center; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7e6, var(--x-gold) 45%, #a8682a); box-shadow: 0 0 0 6px rgba(246,199,122,.18), 0 0 30px rgba(255,190,110,.9); transition: width var(--dur-quick) var(--ease-out), height var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out); }
+      .x-bead.is-now b { width: 30px; height: 30px; box-shadow: 0 0 0 8px rgba(246,199,122,.25), 0 0 50px rgba(255,190,110,1); animation: x-glow 2.8s ease-in-out infinite; }
+      @keyframes x-glow { 50% { box-shadow: 0 0 0 11px rgba(246,199,122,.18), 0 0 64px rgba(255,190,110,1); } }
+      .x-bead small { display: block; font-size: 12px; letter-spacing: .3em; color: var(--x-gold); text-transform: uppercase; }
+      .x-bead span { display: block; font-family: Fraunces, serif; font-size: 21px; line-height: 1.2; }
+      .x-bead u { display: block; text-decoration: none; font-size: 12px; opacity: .75; }
+
+      .x-crewboard { position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 24px clamp(18px, 3.4vw, 48px) 36px; }
+      .x-label { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--x-gold); }
+      .x-faces { display: flex; margin-top: 10px; }
+      .x-faces span { width: 50px; height: 50px; border-radius: 50%; margin-right: -10px; border: 2px solid #fff; display: grid; place-items: center; font-family: Fraunces, serif; font-size: 18px; background: linear-gradient(135deg, #21405e, #0f2236); }
+      .x-faces span:nth-child(2) { background: linear-gradient(135deg, #7a3b4f, #3d1a29); }
+      .x-faces span:nth-child(3) { background: linear-gradient(135deg, #2f5d3a, #16301d); }
+      .x-faces span:nth-child(4) { background: linear-gradient(135deg, #8a5a1e, #432a0b); }
+      .x-faces span:nth-child(5) { background: linear-gradient(135deg, var(--x-gold), var(--x-gold-deep)); color: var(--x-ink); width: 40px; height: 40px; margin-top: 5px; }
+      .x-names { font-size: 13px; margin-top: 10px; opacity: .85; }
+      .x-names small { font-size: 12px; opacity: .8; }
+      .x-board { display: flex; align-items: stretch; background: rgba(255,248,236,.94); color: var(--x-ink); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); max-width: 100%; }
+      .x-board__l { padding: 16px 22px; min-width: 0; }
+      .x-board__r { padding: 16px 22px; border-left: 2px dashed #d8c7a6; background: #f6c77a22; flex: none; }
+      .x-board .x-label, .x-tix .x-label { color: #7a5a26; font-weight: 800; letter-spacing: .28em; }
+      .x-board__n { font-family: Fraunces, serif; font-size: 34px; font-weight: 600; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+      .x-board__n i { font-style: normal; font-size: 14px; color: #7a5a26; margin: 0 8px 0 2px; }
+      .x-board__n.is-text { font-size: 24px; }
+      .x-board__f { font-size: 13px; margin-top: 6px; font-weight: 600; }
+
+      @media (min-width: 700px) and (max-width: 1099px) {
+        .x-ros ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .x-ros ol::before { left: 10%; right: 10%; top: 25px; bottom: auto; border-left: 0; border-top: 1.5px dashed rgba(246,199,122,.55); }
+        .x-bead { grid-template-columns: 1fr; text-align: center; row-gap: 2px; }
+        .x-bead b { grid-row: auto; height: 22px; margin: 0 auto 10px; }
+        .x-bead.is-now b { margin-top: -4px; margin-bottom: 6px; }
+      }
+      @media (min-width: 1100px) {
+        .x-hero { height: clamp(860px, 100svh, 960px); }
+        .x-stage { position: absolute; inset: 0; height: auto; }
+        .x-ros { position: absolute; left: 0; right: 0; top: calc(50% + 150px); height: 200px; padding: 0; }
+        .x-ros svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+        .x-ros ol { position: absolute; inset: 0; }
+        .x-ros ol::before { display: none; }
+        .x-bead { position: absolute; transform: translate(-50%, -50%); width: 190px; display: block; text-align: center; padding: 0; }
+        .x-bead b { display: block; margin: 0 auto 12px; }
+        .x-crewboard { position: absolute; left: 0; right: 0; bottom: 40px; padding: 0 48px; }
+      }
+      @media (max-width: 699px) {
+        .x-top { justify-content: center; letter-spacing: .24em; }
+        .x-tripchip { font-size: 12px; letter-spacing: .12em; padding: 8px 14px; }
+        .x-mlline { margin-top: 30px; font-size: 18px; }
+        .x-kicker { letter-spacing: .26em; line-height: 1.8; }
+        .x-dates { font-size: 12px; letter-spacing: .26em; }
+        .x-board { width: 100%; }
+        .x-board__l, .x-board__r { padding: 14px 16px; }
+        .x-board__n { font-size: 28px; }
+        .x-board__n i { margin-right: 5px; }
+      }
+
+      /* ---------- shared section language ---------- */
+      .x-sec { padding-top: clamp(40px, 6vw, 64px); scroll-margin-top: 12px; }
+      .x-eyebrow { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--x-gold); font-weight: 800; }
+      .x-h2 { font-family: Fraunces, serif; font-weight: 300; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin-top: 8px; }
+      .x-h2 em { color: var(--x-gold); }
+      .x-sub { color: rgba(255,255,255,.65); font-size: 14px; margin-top: 8px; max-width: 60ch; }
+      .x-orn { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(40px, 6vw, 64px); color: var(--x-gold); font-family: Fraunces, serif; font-size: 22px; }
+      .x-orn::before, .x-orn::after { content: ""; flex: 0 1 180px; border-top: 1.5px dashed rgba(246,199,122,.45); }
+
+      /* ---------- tools dock ---------- */
+      .x-next { margin-top: 20px; display: flex; gap: 12px; align-items: flex-start; border: 1px solid rgba(246,199,122,.35); background: rgba(246,199,122,.07); border-radius: 14px; padding: 14px 18px; font-size: 14px; }
+      .x-next b { color: var(--x-gold); }
+      .x-tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+      .x-tool { display: block; text-decoration: none; color: #fff; border: 1px solid var(--x-line); border-radius: 18px; padding: 22px 18px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); min-height: 150px; position: relative; transition: transform var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
+      .x-tool:hover { transform: translateY(-3px); border-color: rgba(246,199,122,.45); }
+      .x-tool__ic { font-size: 24px; line-height: 1; }
+      .x-tool h3 { font-size: 15px; margin-top: 16px; font-weight: 800; }
+      .x-tool p { font-size: 12px; opacity: .65; margin-top: 6px; line-height: 1.5; }
+      .x-tool__go { position: absolute; top: 18px; right: 16px; font-size: 13px; opacity: .5; }
+      .x-tool--gold { background: linear-gradient(160deg, var(--x-gold), var(--x-gold-deep)); color: var(--x-ink); border: 0; }
+      .x-tool--gold p { opacity: .85; }
+      @media (max-width: 1099px) { .x-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 699px) { .x-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .x-tool { padding: 18px 14px; min-height: 140px; } }
+
+      /* ---------- day by day ---------- */
+      .x-days { display: grid; gap: 20px; margin-top: 28px; }
+      .x-day { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); border: 1px solid var(--x-line); border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); overflow: hidden; scroll-margin-top: 16px; transition: border-color var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out); }
+      .x-day.is-today { border-color: rgba(246,199,122,.7); box-shadow: 0 0 0 1px rgba(246,199,122,.3), 0 20px 60px rgba(246,199,122,.08); }
+      .x-day__head { display: block; padding: 26px 24px; text-decoration: none; color: #fff; border-right: 1px dashed rgba(246,199,122,.3); background: radial-gradient(120% 80% at 0% 0%, rgba(246,199,122,.12), transparent 60%); }
+      .x-day__num { font-family: Fraunces, serif; font-weight: 300; font-size: 64px; line-height: 1; color: var(--x-gold); }
+      .x-day__num small { font-size: 18px; color: rgba(255,255,255,.6); font-style: italic; margin-left: 4px; }
+      .x-day__date { margin-top: 14px; }
+      .x-day__head h3 { font-family: Fraunces, serif; font-weight: 300; font-size: 26px; line-height: 1.2; margin-top: 8px; }
+      .x-day__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .x-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 11px; border-radius: 40px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); }
+      .x-pill--today { display: none; background: var(--x-gold); color: var(--x-ink); border-color: var(--x-gold); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+      .x-day.is-today .x-pill--today { display: inline-flex; }
+      .x-day__body { padding: 22px 24px 24px; min-width: 0; }
+      .x-stops { list-style: none; margin: 0; padding: 0; position: relative; }
+      .x-stops::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; border-left: 1.5px dashed rgba(246,199,122,.4); }
+      .x-stops li { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 9px 0 9px 26px; border-bottom: 1px solid rgba(255,255,255,.06); }
+      .x-stops li:last-child { border-bottom: 0; }
+      .x-stops li::before { content: ""; position: absolute; left: 1px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7e6, var(--x-gold) 50%, #a8682a); box-shadow: 0 0 10px rgba(255,190,110,.6); }
+      .x-stop__time { font-size: 13px; font-weight: 800; color: var(--x-gold); font-variant-numeric: tabular-nums; }
+      .x-stop__name { font-size: 15px; line-height: 1.4; }
+      .x-stop__name small { display: block; font-size: 12px; opacity: .6; }
+      .x-map { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 52px; padding: 0 12px; border-radius: 40px; border: 1px solid rgba(246,199,122,.45); color: var(--x-gold); font-size: 12px; font-weight: 600; text-decoration: none; position: relative; }
+      .x-map::after { content: ""; position: absolute; inset: -6px -4px; }
+      .x-map:hover { background: rgba(246,199,122,.12); }
+      .x-night { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); font-size: 14px; }
+      .x-night span { color: var(--x-gold); font-family: Fraunces, serif; font-size: 18px; }
+      .x-near { margin-top: 16px; }
+      .x-near p { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; opacity: .6; }
+      .x-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .x-tag { display: inline-flex; align-items: center; min-height: 32px; font-size: 12px; padding: 0 12px; border-radius: 40px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); text-decoration: none; color: rgba(255,255,255,.85); }
+      .x-tag:hover { border-color: rgba(246,199,122,.5); color: #fff; }
+      .x-note { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.6); display: flex; gap: 10px; }
+      .x-note::before { content: "✦"; color: var(--x-gold); }
+      @media (max-width: 799px) {
+        .x-day { grid-template-columns: 1fr; }
+        .x-day__head { border-right: 0; border-bottom: 1px dashed rgba(246,199,122,.3); padding: 22px 18px; }
+        .x-day__num { font-size: 52px; }
+        .x-day__body { padding: 18px 16px 20px; }
+        .x-stops li { grid-template-columns: minmax(0, 1fr) auto; padding-left: 24px; }
+        .x-stop__time { grid-column: 1 / -1; font-size: 12px; }
+        .x-stop__time[aria-hidden] { display: none; }
+      }
+
+      /* ---------- bookings: ticket stubs ---------- */
+      .x-tix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+      .x-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 118px; background: rgba(255,248,236,.95); color: var(--x-ink); border-radius: 16px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+      .x-ticket--wide { grid-column: 1 / -1; }
+      .x-ticket__main { padding: 20px 22px; min-width: 0; }
+      .x-ticket__main h3 { font-family: Fraunces, serif; font-weight: 600; font-size: 26px; line-height: 1.15; margin-top: 4px; }
+      .x-ticket__stub { border-left: 2px dashed #d8c7a6; background: #f6c77a26; border-radius: 0 16px 16px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px 10px; text-align: center; position: relative; }
+      .x-ticket__stub::before, .x-ticket__stub::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--x-navy); }
+      .x-ticket__stub::before { top: -10px; }
+      .x-ticket__stub::after { bottom: -10px; }
+      .x-ticket__ic { font-size: 28px; line-height: 1; }
+      .x-status { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 40px; line-height: 1.2; }
+      .x-status--booked { background: #1f6b45; color: #fff; }
+      .x-status--confirm { background: var(--x-gold); color: var(--x-ink); }
+      .x-status--book { background: transparent; color: #8a3d12; border: 1.5px solid #b2541c; }
+      .x-rows { margin: 14px 0 0; display: grid; gap: 0; }
+      .x-rows div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px dashed #dccdb0; font-size: 14px; line-height: 1.45; }
+      .x-rows dt { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #7a5a26; font-weight: 800; padding-top: 2px; }
+      .x-rows dd { margin: 0; }
+      .x-rows dd b { font-family: Fraunces, serif; font-size: 17px; font-weight: 600; }
+      .x-rows dd small { display: block; color: #5b4a30; font-size: 12px; }
+      .x-pend { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 800; color: #8a3d12; background: #b2541c1f; padding: 2px 8px; border-radius: 40px; }
+      .x-pax { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+      @media (max-width: 799px) {
+        .x-tix { grid-template-columns: 1fr; }
+        .x-ticket { grid-template-columns: minmax(0, 1fr) 92px; }
+        .x-ticket__main { padding: 18px 16px; }
+        .x-rows div { grid-template-columns: 1fr; gap: 2px; }
+      }
+
+      /* ---------- SOS ---------- */
+      .x-sos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+      .x-call { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 104px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--x-line); background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); color: #fff; text-decoration: none; transition: border-color var(--dur-quick) var(--ease-out); }
+      .x-call:hover { border-color: rgba(246,199,122,.5); }
+      .x-call small { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.65); font-weight: 600; }
+      .x-call b { font-family: Fraunces, serif; font-weight: 600; font-size: 30px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+      .x-call--sm b { font-size: 21px; }
+      .x-call--red { border-color: rgba(255,120,100,.45); background: linear-gradient(160deg, rgba(220,70,50,.28), rgba(220,70,50,.06)); }
+      .x-call--gold { background: linear-gradient(160deg, var(--x-gold), var(--x-gold-deep)); color: var(--x-ink); border: 0; }
+      .x-call--gold small { color: rgba(27,35,51,.8); }
+      .x-call--wide { grid-column: span 2; }
+      @media (max-width: 899px) { .x-sos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .x-call b { font-size: 26px; } .x-call--sm b { font-size: 18px; } }
+
+      .x-check { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+      .x-check li { border-bottom: 1px solid rgba(255,255,255,.08); }
+      .x-check label { display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; cursor: pointer; font-size: 15px; line-height: 1.45; min-height: var(--tap); }
+      .x-check input { -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: 50%; border: 1.5px solid rgba(246,199,122,.7); display: grid; place-items: center; cursor: pointer; transition: background var(--dur-quick) var(--ease-out); }
+      .x-check input::after { content: "✓"; font-size: 13px; font-weight: 800; color: var(--x-ink); opacity: 0; }
+      .x-check input:checked { background: radial-gradient(circle at 35% 30%, #fff7e6, var(--x-gold) 45%, #a8682a); border-color: var(--x-gold); box-shadow: 0 0 14px rgba(255,190,110,.6); }
+      .x-check input:checked::after { opacity: 1; }
+      .x-check input:checked + span { opacity: .5; text-decoration: line-through; text-decoration-color: rgba(246,199,122,.7); }
+      .x-check small { display: block; font-size: 12px; opacity: .65; }
+      .x-h3 { font-family: Fraunces, serif; font-weight: 300; font-size: 26px; margin-top: 40px; }
+      .x-h3 em { color: var(--x-gold); }
+      @media (max-width: 699px) { .x-check { grid-template-columns: 1fr; } }
+
+      /* ---------- footer ---------- */
+      .x-foot { margin-top: clamp(48px, 8vw, 80px); padding: 32px 0 12px; border-top: 1px dashed rgba(246,199,122,.35); text-align: center; display: grid; gap: 8px; }
+      .x-foot__brand { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; font-weight: 800; }
+      .x-foot .x-ml { color: #ffe2b8; font-size: 16px; }
+
+      /* solid fills so every label has a definite background */
+      .x-tripchip { background: rgba(11,18,32,.55); }
+      .x-faces span:nth-child(5) { background-color: var(--x-gold); }
+      .x-tool--gold, .x-call--gold { background-color: var(--x-gold); }
+      .x-board .x-label, .x-tix .x-label { color: #5a3f14; }
+      .x-next { background: #141b2a; }
+      .x-day { background-color: #0f1626; }
+      .x-pill { background: #161d2c; }
+      .x-pill--today { background: var(--x-gold); }
+      .x-night { background: #161d2c; }
+      .x-tag { background: #182030; min-height: 44px; }
+      .x-map { min-height: 44px; min-width: 56px; }
+      .x-map::after { content: none; }
+      .x-pend { background: #f3dcc6; color: #7a3410; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="x-ripple"><feTurbulence id="x-turb" type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="2" seed="4" /><feDisplacementMap id="x-disp" in="SourceGraphic" scale="22" /></filter>
+    </svg>
+    <div class="page" id="top">
+      <section class="x-hero" aria-label="Kerala, Reflected">
+        <div class="x-stage">
+          <img class="x-stage__img" src="dawn.jpg" alt="" />
+          <div class="x-head">
+            <div class="x-top">
+              <div class="x-brand"><i aria-hidden="true">K</i>Travel Kahani · Trip Hub</div>
+              <div class="x-tripchip">Pilgrimage 2026 · TK-KL-2612</div>
+            </div>
+            <p class="x-mlline x-ml" lang="ml">ദൈവത്തിന്റെ സ്വന്തം നാട്</p>
+            <p class="x-kicker">Five pilgrims · Five days · One reflection</p>
+          </div>
+          <h1 class="x-word x-word--up" aria-label="Kerala, Reflected">Ker<em>a</em>la</h1>
+          <div class="x-horizon" aria-hidden="true"></div>
+          <div class="x-word x-word--down" id="x-reflect" aria-hidden="true">Ker<em>a</em>la</div>
+          <p class="x-dates">Sat 26 — Wed 30 December 2026</p>
+        </div>
+        <nav class="x-ros" aria-label="The five days">
+          <svg viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M150 70 C 360 150, 520 20, 720 70 S 1080 150, 1290 70" fill="none" stroke="rgba(246,199,122,.55)" stroke-width="1.5" stroke-dasharray="2 7" vector-effect="non-scaling-stroke" /></svg>
+          <ol>
+            <li><a class="x-bead" data-day="1" href="#day-1" style="left:10.4%;top:35%"><b></b><small>Day 1 · Sat</small><span>Alleppey</span><u>Coimbatore → the lake</u></a></li>
+            <li><a class="x-bead" data-day="2" href="#day-2" style="left:29.9%;top:48%"><b></b><small>Day 2 · Sun</small><span>Kuttanad</span><u>Shikara at dawn · Kreupasanam</u></a></li>
+            <li><a class="x-bead" data-day="3" href="#day-3" style="left:50%;top:35%"><b></b><small>Day 3 · Mon</small><span>Munnar</span><u>Into the tea hills</u></a></li>
+            <li><a class="x-bead" data-day="4" href="#day-4" style="left:69.8%;top:48%"><b></b><small>Day 4 · Tue</small><span>Kochi</span><u>Basilicas · Fort Kochi sunset</u></a></li>
+            <li><a class="x-bead" data-day="5" href="#day-5" style="left:88.2%;top:35%"><b></b><small>Day 5 · Wed</small><span>Malayattoor</span><u>The climb · Thrissur · home</u></a></li>
+          </ol>
+        </nav>
+        <div class="x-crewboard">
+          <div class="x-crew">
+            <p class="x-label">The crew</p>
+            <div class="x-faces" aria-hidden="true"><span>S</span><span>A</span><span>S</span><span>N</span><span>A</span></div>
+            <p class="x-names">Sushanth <small>(trip guide)</small> · Akhila · Sudheer · Nikhila · Allen <small>(child)</small></p>
+          </div>
+          <div class="x-board" role="group" aria-label="Boarding pass">
+            <div class="x-board__l">
+              <p class="x-label" id="x-cd-label">Wheels up in</p>
+              <p class="x-board__n" id="x-cd" aria-live="off">— <i>d</i>— <i>h</i>— <i>m</i></p>
+              <p class="x-board__f">IndiGo 6E 6646 · HYD 07:30 → CJB 09:00</p>
+            </div>
+            <div class="x-board__r">
+              <p class="x-label">PNR</p>
+              <p class="x-board__n" style="font-size:24px">IB2V5Z</p>
+              <p class="x-board__f">5 passengers</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="main">
+        <section class="x-sec" id="tools">
+          <h2 class="x-h2">Everything for the road, <em>in one tap.</em></h2>
+          <p class="x-sub">Built for the five of us. Works on any phone.</p>
+          <p class="x-next"><b>Next step</b><span>Drop photos and log every bill and fill-up as we travel.</span></p>
+          <div class="x-tools">
+            <a class="x-tool x-tool--gold" id="x-today-link" href="#day-1"><div class="x-tool__ic" aria-hidden="true">☀</div><h3>Today on the road</h3><p>Where we are and what's next, today.</p></a>
+            <a class="x-tool" href="#days"><div class="x-tool__ic" aria-hidden="true">⛵</div><h3>Day by day</h3><p>All five days, hour by hour, with maps.</p></a>
+            <a class="x-tool" href="https://docs.google.com/forms/d/e/1FAIpQLSf2v7E95TEaPUojNCfUWO4e4sDeMdQhYW_N-jeSj7QUju7dXg/viewform" target="_blank" rel="noopener"><span class="x-tool__go" aria-hidden="true">↗</span><div class="x-tool__ic" aria-hidden="true">🚗</div><h3>Driver log</h3><p>Who drove, and how many kilometres.</p></a>
+            <a class="x-tool" href="https://docs.google.com/forms/d/e/1FAIpQLSdazFrE4T47V-19ZayDverh0aMfbJ7dxtlibdyyMCtGnfibXA/viewform" target="_blank" rel="noopener"><span class="x-tool__go" aria-hidden="true">↗</span><div class="x-tool__ic" aria-hidden="true">⛽</div><h3>Fuel log</h3><p>Every fill-up, as it happens.</p></a>
+            <a class="x-tool" href="https://docs.google.com/forms/d/e/1FAIpQLSe3ltuwz1MiOhrG230O7MgVPpfORhDb_tLXw16cujYj-XqENw/viewform" target="_blank" rel="noopener"><span class="x-tool__go" aria-hidden="true">↗</span><div class="x-tool__ic" aria-hidden="true">₹</div><h3>Expenses</h3><p>Log every bill on the road.</p></a>
+            <a class="x-tool" href="https://drive.google.com/drive/folders/17-wGlwowWB3rtYLy-v_orsO_6EyVHjoi" target="_blank" rel="noopener"><span class="x-tool__go" aria-hidden="true">↗</span><div class="x-tool__ic" aria-hidden="true">📷</div><h3>Photo drop</h3><p>One shared album. Anyone with the link can upload.</p></a>
+          </div>
+        </section>
+
+        <div class="x-orn" aria-hidden="true">✦</div>
+
+        <section class="x-sec" id="days">
+          <p class="x-eyebrow">Day by day</p>
+          <h2 class="x-h2">Five days, <em>one chapter each.</em></h2>
+          <p class="x-sub">Tap any stop's Map to open it in Google Maps.</p>
+          <div class="x-days">
+            <article class="x-day" id="day-1">
+              <a class="x-day__head" href="#day-1">
+                <p class="x-day__num">1<small>of 5</small></p>
+                <p class="x-eyebrow x-day__date">Sat 26 Dec</p>
+                <h3>Coimbatore → Alleppey</h3>
+                <div class="x-day__meta"><span class="x-pill">~270 km</span><span class="x-pill x-pill--today">Today</span></div>
+              </a>
+              <div class="x-day__body">
+                <ol class="x-stops">
+<li><span class="x-stop__time">07:30</span><span class="x-stop__name">Fly HYD → CJB <small>6E 6646 · land 09:00</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Rajiv%20Gandhi%20International%20Airport%20Hyderabad" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">09:30</span><span class="x-stop__name">Pick up car at Coimbatore Airport</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Coimbatore%20International%20Airport" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">~13:00</span><span class="x-stop__name">Lunch on the way <small>Near Thrissur / Chalakudy</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Chalakudy" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">~16:00</span><span class="x-stop__name">Reach Alleppey, check in</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">Evening</span><span class="x-stop__name">Mount Carmel Cathedral, Alappuzha</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Mount%20Carmel%20Cathedral%20Alappuzha" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">Evening</span><span class="x-stop__name">Alappuzha beach and old pier</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha%20Beach" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">Evening</span><span class="x-stop__name">Karimeen (pearl spot) dinner</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Karimeen%20restaurant%20Alappuzha" target="_blank" rel="noopener">Map</a></li>
+                </ol>
+                <p class="x-night"><span aria-hidden="true">☾</span> Night in Alleppey</p>
+                <div class="x-near"><p>Also nearby</p><div class="x-tags">
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Marari%20beach%20Alappuzha" target="_blank" rel="noopener">Marari beach</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha%20lighthouse" target="_blank" rel="noopener">Alappuzha lighthouse</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Revi%20Karunakaran%20Museum%20Alappuzha" target="_blank" rel="noopener">Revi Karunakaran Museum</a>
+                </div></div>
+              </div>
+            </article>
+
+            <article class="x-day" id="day-2">
+              <a class="x-day__head" href="#day-2">
+                <p class="x-day__num">2<small>of 5</small></p>
+                <p class="x-eyebrow x-day__date">Sun 27 Dec</p>
+                <h3>Kuttanad shrines</h3>
+                <div class="x-day__meta"><span class="x-pill">Shikara at dawn</span><span class="x-pill x-pill--today">Today</span></div>
+              </a>
+              <div class="x-day__body">
+                <ol class="x-stops">
+<li><span class="x-stop__time">07:00–10:00</span><span class="x-stop__name">Shikara ride on the Kuttanad backwaters <small>3 hours</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kuttanad%20backwaters" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Kalloorkad St Mary’s Basilica, Champakulam</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kalloorkad%20St%20Mary%27s%20Basilica%20Champakulam" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">St Mary’s Forane Church, Pulinkunnoo</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Mary%27s%20Forane%20Church%20Pulinkunnoo" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">~15:00</span><span class="x-stop__name">Kreupasanam Marian Shrine, Kalavoor</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kreupasanam%20Marian%20Shrine%20Kalavoor" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">Sunset</span><span class="x-stop__name">St Andrew’s Basilica, Arthunkal</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Andrew%27s%20Basilica%20Arthunkal" target="_blank" rel="noopener">Map</a></li>
+                </ol>
+                <p class="x-night"><span aria-hidden="true">☾</span> Night in Alleppey</p>
+                <div class="x-near"><p>Also nearby</p><div class="x-tags">
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Vembanad%20Lake" target="_blank" rel="noopener">Vembanad Lake</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Pathiramanal%20island" target="_blank" rel="noopener">Pathiramanal island</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Punnamada%20Alappuzha" target="_blank" rel="noopener">Punnamada</a>
+                </div></div>
+              </div>
+            </article>
+
+            <article class="x-day" id="day-3">
+              <a class="x-day__head" href="#day-3">
+                <p class="x-day__num">3<small>of 5</small></p>
+                <p class="x-eyebrow x-day__date">Mon 28 Dec</p>
+                <h3>Alleppey → Munnar</h3>
+                <div class="x-day__meta"><span class="x-pill">~5 hours</span><span class="x-pill x-pill--today">Today</span></div>
+              </a>
+              <div class="x-day__body">
+                <ol class="x-stops">
+<li><span class="x-stop__time">07:00</span><span class="x-stop__name">Leave Alleppey</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">On the way</span><span class="x-stop__name">Cheeyappara waterfalls</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Cheeyappara%20Waterfalls" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">On the way</span><span class="x-stop__name">Valara waterfalls</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Valara%20Waterfalls" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Mount Carmel Church, Munnar</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Mount%20Carmel%20Church%20Munnar" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Mattupetty Dam</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Mattupetty%20Dam%20Munnar" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Echo Point</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Echo%20Point%20Munnar" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Kundala Lake</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kundala%20Lake%20Munnar" target="_blank" rel="noopener">Map</a></li>
+                </ol>
+                <p class="x-night"><span aria-hidden="true">☾</span> Night in Munnar</p>
+                <div class="x-near"><p>Also nearby</p><div class="x-tags">
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Eravikulam%20National%20Park%20Munnar" target="_blank" rel="noopener">Eravikulam National Park (Nilgiri tahr)</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Tata%20Tea%20Museum%20Munnar" target="_blank" rel="noopener">Tata Tea Museum</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Top%20Station%20Munnar" target="_blank" rel="noopener">Top Station</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Pothamedu%20viewpoint%20Munnar" target="_blank" rel="noopener">Pothamedu viewpoint</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Attukad%20waterfalls%20Munnar" target="_blank" rel="noopener">Attukad waterfalls</a>
+                </div></div>
+              </div>
+            </article>
+
+            <article class="x-day" id="day-4">
+              <a class="x-day__head" href="#day-4">
+                <p class="x-day__num">4<small>of 5</small></p>
+                <p class="x-eyebrow x-day__date">Tue 29 Dec</p>
+                <h3>Munnar → Kochi</h3>
+                <div class="x-day__meta"><span class="x-pill">~4 hours</span><span class="x-pill x-pill--today">Today</span></div>
+              </a>
+              <div class="x-day__body">
+                <ol class="x-stops">
+<li><span class="x-stop__time">By 10:00</span><span class="x-stop__name">Leave Munnar</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Munnar" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">St George Forane Church, Edappally</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20George%20Forane%20Church%20Edappally" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Vallarpadam Basilica <small>Our Lady of Ransom</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Vallarpadam%20Basilica" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Santa Cruz Basilica, Fort Kochi</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Cruz%20Basilica%20Fort%20Kochi" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">~18:05</span><span class="x-stop__name">Sunset at Fort Kochi beach <small>And the Chinese fishing nets</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Chinese%20Fishing%20Nets%20Fort%20Kochi" target="_blank" rel="noopener">Map</a></li>
+                </ol>
+                <p class="x-night"><span aria-hidden="true">☾</span> Night on the Edappally / Aluva side</p>
+                <div class="x-near"><p>Also nearby</p><div class="x-tags">
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Mattancherry%20Palace%20Kochi" target="_blank" rel="noopener">Mattancherry Palace</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Paradesi%20Synagogue%20Jew%20Town%20Kochi" target="_blank" rel="noopener">Jew Town and Paradesi Synagogue</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Kochi%20Water%20Metro" target="_blank" rel="noopener">Kochi Water Metro</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Marine%20Drive%20Kochi" target="_blank" rel="noopener">Marine Drive</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Kathakali%20show%20Kochi" target="_blank" rel="noopener">Kathakali show</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Cochin%20Carnival%20Fort%20Kochi" target="_blank" rel="noopener">Cochin Carnival lights</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Lulu%20Mall%20Kochi" target="_blank" rel="noopener">Lulu Mall</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Hill%20Palace%20Museum%20Kochi" target="_blank" rel="noopener">Hill Palace Museum</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Cherai%20beach" target="_blank" rel="noopener">Cherai beach</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Wonderla%20Kochi" target="_blank" rel="noopener">Wonderla</a>
+                </div></div>
+              </div>
+            </article>
+
+            <article class="x-day" id="day-5">
+              <a class="x-day__head" href="#day-5">
+                <p class="x-day__num">5<small>of 5</small></p>
+                <p class="x-eyebrow x-day__date">Wed 30 Dec</p>
+                <h3>Malayattoor → Thrissur → home</h3>
+                <div class="x-day__meta"><span class="x-pill">The climb at 05:00</span><span class="x-pill x-pill--today">Today</span></div>
+              </a>
+              <div class="x-day__body">
+                <ol class="x-stops">
+<li><span class="x-stop__time">05:00</span><span class="x-stop__name">Malayattoor Kurisumudi climb <small>St Thomas Mount</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Malayattoor%20Kurisumudi" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">St Thomas Church at the foothill</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Thomas%20Church%20Malayattoor" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">By 12:00</span><span class="x-stop__name">Our Lady of Dolours Basilica, Thrissur <small>Puthanpally</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Our%20Lady%20of%20Dolours%20Basilica%20Thrissur" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Our Lady of Lourdes Cathedral, Thrissur</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Our%20Lady%20of%20Lourdes%20Cathedral%20Thrissur" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">15:30</span><span class="x-stop__name">Leave Thrissur</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Thrissur" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">19:00</span><span class="x-stop__name">Return car at Coimbatore Airport</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Coimbatore%20International%20Airport" target="_blank" rel="noopener">Map</a></li>
+<li><span class="x-stop__time">21:30</span><span class="x-stop__name">Fly CJB → HYD <small>6E 6307 · land 22:50</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Coimbatore%20International%20Airport" target="_blank" rel="noopener">Map</a></li>
+                </ol>
+                <p class="x-night"><span aria-hidden="true">☾</span> Home in Hyderabad</p>
+                <div class="x-near"><p>Also nearby</p><div class="x-tags">
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Athirappilly%20Falls" target="_blank" rel="noopener">Athirappilly falls</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Shakthan%20Thampuran%20Palace%20Thrissur" target="_blank" rel="noopener">Shakthan Thampuran Palace</a>
+<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Vilangan%20Kunnu%20Thrissur" target="_blank" rel="noopener">Vilangan Kunnu</a>
+                </div></div>
+              </div>
+            </article>
+          </div>
+          <p class="x-note">Mass times to be confirmed with each parish. St Francis Church, Fort Kochi is CSI, not Catholic.</p>
+        </section>
+
+        <div class="x-orn" aria-hidden="true">✦</div>
+
+        <section class="x-sec" id="bookings">
+          <p class="x-eyebrow">Bookings</p>
+          <h2 class="x-h2">Tickets, wheels <em>and beds.</em></h2>
+          <p class="x-sub">Flights are booked. The car and shikara need confirming, and the stays are still to book.</p>
+          <div class="x-tix">
+            <article class="x-ticket x-ticket--wide">
+              <div class="x-ticket__main">
+                <p class="x-label">IndiGo · PNR IB2V5Z</p>
+                <h3>Flights</h3>
+                <dl class="x-rows">
+                  <div><dt>Out</dt><dd><b>6E 6646</b> HYD 07:30 → CJB 09:00 <small>Sat 26 Dec</small></dd></div>
+                  <div><dt>Back</dt><dd><b>6E 6307</b> CJB 21:30 → HYD 22:50 <small>Wed 30 Dec</small></dd></div>
+                  <div><dt>Passengers</dt><dd><ul class="x-pax"><li>Mr Sushanth Mallavarapu</li><li>Ms Bala Akhila Sabbineni</li><li>Mr Sudheer Kumar Ravela</li><li>Ms Raja Nikhila Ravela</li><li>Master Allen Ravela</li></ul></dd></div>
+                </dl>
+              </div>
+              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">✈</span><span class="x-status x-status--booked">Booked</span></div>
+            </article>
+            <article class="x-ticket">
+              <div class="x-ticket__main">
+                <p class="x-label">Self-drive</p>
+                <h3>Car</h3>
+                <dl class="x-rows">
+                  <div><dt>Pick up</dt><dd>Coimbatore Airport <small>Sat 26 Dec, 09:30</small></dd></div>
+                  <div><dt>Return</dt><dd>Coimbatore Airport <small>Wed 30 Dec, 19:00</small></dd></div>
+                  <div><dt>Car</dt><dd>7-seater, Ertiga or similar, preferred <small>For 5 people and bags</small></dd></div>
+                </dl>
+              </div>
+              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">🚗</span><span class="x-status x-status--confirm">To confirm</span></div>
+            </article>
+            <article class="x-ticket">
+              <div class="x-ticket__main">
+                <p class="x-label">Four nights</p>
+                <h3>Stays</h3>
+                <dl class="x-rows">
+                  <div><dt>Alleppey</dt><dd>Sat 26 &amp; Sun 27, 2 nights <span class="x-pend">Pending</span></dd></div>
+                  <div><dt>Munnar</dt><dd>Mon 28, 1 night <span class="x-pend">Pending</span></dd></div>
+                  <div><dt>Kochi</dt><dd>Edappally side, Tue 29, 1 night <span class="x-pend">Pending</span></dd></div>
+                </dl>
+              </div>
+              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">☾</span><span class="x-status x-status--book">To book</span></div>
+            </article>
+            <article class="x-ticket x-ticket--wide">
+              <div class="x-ticket__main">
+                <p class="x-label">Kuttanad backwaters</p>
+                <h3>Shikara</h3>
+                <dl class="x-rows">
+                  <div><dt>When</dt><dd>Sun 27 Dec, 07:00–10:00</dd></div>
+                  <div><dt>Where</dt><dd>Kuttanad</dd></div>
+                </dl>
+              </div>
+              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">⛵</span><span class="x-status x-status--confirm">To confirm</span></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="x-orn" aria-hidden="true">✦</div>
+
+        <section class="x-sec" id="sos">
+          <p class="x-eyebrow">Stays &amp; SOS</p>
+          <h2 class="x-h2">Help is <em>one tap away.</em></h2>
+          <p class="x-sub">Tap a number to call. Stays are listed under Bookings.</p>
+          <div class="x-sos">
+            <a class="x-call x-call--red" href="tel:112"><small>Emergency</small><b>112</b></a>
+            <a class="x-call" href="tel:108"><small>Ambulance</small><b>108</b></a>
+            <a class="x-call" href="tel:100"><small>Police</small><b>100</b></a>
+            <a class="x-call" href="tel:101"><small>Fire</small><b>101</b></a>
+            <a class="x-call x-call--sm x-call--wide" href="tel:18004254747"><small>Kerala Tourism helpline</small><b>1800 425 4747</b></a>
+            <a class="x-call x-call--sm x-call--gold" href="tel:+917671819808"><small>Trip guide · Sushanth</small><b>+91 76718 19808</b></a>
+            <a class="x-call x-call--sm" href="https://wa.me/917671819808" target="_blank" rel="noopener"><small>Sushanth on WhatsApp</small><b>Message ↗</b></a>
+          </div>
+
+          <h3 class="x-h3">Before you <em>go</em></h3>
+          <ul class="x-check">
+            <li><label><input type="checkbox" /><span>ID for all adults <small>Aadhaar or other photo ID, and Allen's ID</small></span></label></li>
+            <li><label><input type="checkbox" /><span>Power banks in cabin bag only <small>Never in checked luggage; no use during the flight</small></span></label></li>
+            <li><label><input type="checkbox" /><span>Modest clothes for churches</span></label></li>
+            <li><label><input type="checkbox" /><span>Comfortable shoes and a torch <small>For the Malayattoor night climb</small></span></label></li>
+            <li><label><input type="checkbox" /><span>Light jacket for Munnar</span></label></li>
+            <li><label><input type="checkbox" /><span>Rain cover</span></label></li>
+            <li><label><input type="checkbox" /><span>Medicines and motion-sickness tablets <small>For the ghat roads</small></span></label></li>
+            <li><label><input type="checkbox" /><span>Cash <small>For small shops and parking</small></span></label></li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <p class="x-foot__brand">Travel Kahani · Trip guided by Sushanth</p>
+        <p class="x-ml" lang="ml">ദൈവത്തിന്റെ സ്വന്തം നാട്</p>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      (function () {
+        var IST = 330 * 60000;
+        var TAKEOFF = Date.parse("2026-12-26T07:30:00+05:30");
+        var HOME = Date.parse("2026-12-30T22:50:00+05:30");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var cd = document.getElementById("x-cd"), cdLabel = document.getElementById("x-cd-label");
+
+        function istDay(now) {
+          var d = new Date(now + IST);
+          var key = d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+          if (key < 20261226) return 1;
+          if (key > 20261230) return 0;
+          return key - 20261225;
+        }
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+        var lastDay = -1;
+        function markToday(day) {
+          if (day === lastDay) return;
+          lastDay = day;
+          [].forEach.call(document.querySelectorAll(".x-bead"), function (b) {
+            var on = +b.getAttribute("data-day") === day;
+            b.classList.toggle("is-now", on);
+            if (on) b.setAttribute("aria-current", "date"); else b.removeAttribute("aria-current");
+          });
+          [].forEach.call(document.querySelectorAll(".x-day"), function (c) {
+            c.classList.toggle("is-today", c.id === "day-" + day);
+          });
+          var link = document.getElementById("x-today-link");
+          if (link) link.setAttribute("href", "#day-" + (day || 5));
+        }
+
+        function tick() {
+          var now = Date.now();
+          markToday(istDay(now));
+          if (now < TAKEOFF) {
+            var s = Math.floor((TAKEOFF - now) / 1000);
+            var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+            cdLabel.textContent = "Wheels up in";
+            cd.classList.remove("is-text");
+            cd.innerHTML = d > 0
+              ? d + "<i>d</i>" + pad(h) + "<i>h</i>" + pad(m) + "<i>m</i>"
+              : pad(h) + "<i>h</i>" + pad(m) + "<i>m</i>" + pad(sec) + "<i>s</i>";
+          } else if (now < HOME) {
+            cdLabel.textContent = "We're in Kerala";
+            cd.classList.add("is-text");
+            cd.textContent = "Day " + Math.max(1, Math.min(5, istDay(now) || 5)) + " of 5 · on the road";
+          } else {
+            cdLabel.textContent = "Trip complete";
+            cd.classList.add("is-text");
+            cd.textContent = "Home. Thank you, Lord.";
+          }
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        // the reflection's ripple: a slow drift, and a little more stir on scroll
+        var turb = document.getElementById("x-turb"), disp = document.getElementById("x-disp");
+        var reflect = document.getElementById("x-reflect");
+        var visible = true;
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(reflect);
+        }
+        var scrollShift = 0;
+        function onScroll() {
+          var y = Math.min(window.scrollY || 0, 900);
+          scrollShift = y;
+          disp.setAttribute("scale", (22 + y * 0.02).toFixed(1));
+          reflect.style.transform = "scaleY(-1) translate3d(" + (y * 0.02).toFixed(1) + "px," + (-y * 0.04).toFixed(1) + "px,0)";
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (!reduce) {
+          var last = 0;
+          (function frame(t) {
+            if (visible && t - last > 60) {
+              last = t;
+              var k = t / 1000;
+              var fx = 0.004 + Math.sin(k * 0.6) * 0.0012;
+              var fy = 0.09 + Math.sin(k * 0.9 + scrollShift * 0.004) * 0.018;
+              turb.setAttribute("baseFrequency", fx.toFixed(5) + " " + fy.toFixed(4));
+            }
+            requestAnimationFrame(frame);
+          })(0);
+        }
+      })();
+    </script>
+  </body>
+</html>
