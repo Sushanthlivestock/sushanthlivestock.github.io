@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <meta name="robots" content="noindex,nofollow" />
+<meta name="robots" content="noindex, nofollow">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kerala, Reflected · Travel Kahani Trip Hub</title>
@@ -125,78 +125,205 @@
       @media (max-width: 1099px) { .x-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
       @media (max-width: 699px) { .x-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .x-tool { padding: 18px 14px; min-height: 140px; } }
 
-      /* ---------- day by day ---------- */
-      .x-days { display: grid; gap: 20px; margin-top: 28px; }
-      .x-day { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); border: 1px solid var(--x-line); border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); overflow: hidden; scroll-margin-top: 16px; transition: border-color var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out); }
-      .x-day.is-today { border-color: rgba(246,199,122,.7); box-shadow: 0 0 0 1px rgba(246,199,122,.3), 0 20px 60px rgba(246,199,122,.08); }
-      .x-day__head { display: block; padding: 26px 24px; text-decoration: none; color: #fff; border-right: 1px dashed rgba(246,199,122,.3); background: radial-gradient(120% 80% at 0% 0%, rgba(246,199,122,.12), transparent 60%); }
-      .x-day__num { font-family: Fraunces, serif; font-weight: 300; font-size: 64px; line-height: 1; color: var(--x-gold); }
-      .x-day__num small { font-size: 18px; color: rgba(255,255,255,.6); font-style: italic; margin-left: 4px; }
-      .x-day__date { margin-top: 14px; }
-      .x-day__head h3 { font-family: Fraunces, serif; font-weight: 300; font-size: 26px; line-height: 1.2; margin-top: 8px; }
-      .x-day__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-      .x-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 11px; border-radius: 40px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); }
-      .x-pill--today { display: none; background: var(--x-gold); color: var(--x-ink); border-color: var(--x-gold); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-      .x-day.is-today .x-pill--today { display: inline-flex; }
-      .x-day__body { padding: 22px 24px 24px; min-width: 0; }
-      .x-stops { list-style: none; margin: 0; padding: 0; position: relative; }
-      .x-stops::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; border-left: 1.5px dashed rgba(246,199,122,.4); }
-      .x-stops li { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 9px 0 9px 26px; border-bottom: 1px solid rgba(255,255,255,.06); }
-      .x-stops li:last-child { border-bottom: 0; }
-      .x-stops li::before { content: ""; position: absolute; left: 1px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7e6, var(--x-gold) 50%, #a8682a); box-shadow: 0 0 10px rgba(255,190,110,.6); }
-      .x-stop__time { font-size: 13px; font-weight: 800; color: var(--x-gold); font-variant-numeric: tabular-nums; }
-      .x-stop__name { font-size: 15px; line-height: 1.4; }
-      .x-stop__name small { display: block; font-size: 12px; opacity: .6; }
-      .x-map { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 52px; padding: 0 12px; border-radius: 40px; border: 1px solid rgba(246,199,122,.45); color: var(--x-gold); font-size: 12px; font-weight: 600; text-decoration: none; position: relative; }
-      .x-map::after { content: ""; position: absolute; inset: -6px -4px; }
-      .x-map:hover { background: rgba(246,199,122,.12); }
-      .x-night { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); font-size: 14px; }
-      .x-night span { color: var(--x-gold); font-family: Fraunces, serif; font-size: 18px; }
-      .x-near { margin-top: 16px; }
-      .x-near p { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; opacity: .6; }
-      .x-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .x-tag { display: inline-flex; align-items: center; min-height: 32px; font-size: 12px; padding: 0 12px; border-radius: 40px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); text-decoration: none; color: rgba(255,255,255,.85); }
-      .x-tag:hover { border-color: rgba(246,199,122,.5); color: #fff; }
-      .x-note { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.6); display: flex; gap: 10px; }
+      /* ---------- shared chips & buttons ---------- */
+      .x-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 12px; padding: 5px 12px; border-radius: 40px; border: 1px solid rgba(255,255,255,.2); background: #161d2c; color: rgba(255,255,255,.9); }
+      .x-chip b { color: var(--x-gold); font-weight: 800; }
+      .x-fbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); padding: 0 16px; border-radius: 40px; border: 1px solid rgba(246,199,122,.45); background: #141b2a; color: #fff; font: 600 13px/1.2 Manrope, sans-serif; cursor: pointer; text-decoration: none; transition: background var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
+      .x-fbtn:hover { border-color: var(--x-gold); }
+      .x-fbtn[aria-pressed="true"], .x-fbtn[aria-selected="true"] { background: var(--x-gold); color: var(--x-ink); border-color: var(--x-gold); font-weight: 800; }
+      .x-gbtn { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); padding: 0 20px; border-radius: 40px; background: var(--x-gold); color: var(--x-ink); font-weight: 800; font-size: 14px; text-decoration: none; box-shadow: 0 10px 30px rgba(246,199,122,.2); }
+      .x-gbtn:hover { background: #ffd796; }
+      .x-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+      .x-filters::-webkit-scrollbar { display: none; }
+      .x-filters .x-fbtn { flex: none; }
+      .x-note { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.65); display: flex; gap: 10px; }
       .x-note::before { content: "✦"; color: var(--x-gold); }
-      @media (max-width: 799px) {
-        .x-day { grid-template-columns: 1fr; }
-        .x-day__head { border-right: 0; border-bottom: 1px dashed rgba(246,199,122,.3); padding: 22px 18px; }
-        .x-day__num { font-size: 52px; }
-        .x-day__body { padding: 18px 16px 20px; }
-        .x-stops li { grid-template-columns: minmax(0, 1fr) auto; padding-left: 24px; }
-        .x-stop__time { grid-column: 1 / -1; font-size: 12px; }
-        .x-stop__time[aria-hidden] { display: none; }
-      }
+      .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-      /* ---------- bookings: ticket stubs ---------- */
-      .x-tix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
-      .x-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 118px; background: rgba(255,248,236,.95); color: var(--x-ink); border-radius: 16px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-      .x-ticket--wide { grid-column: 1 / -1; }
-      .x-ticket__main { padding: 20px 22px; min-width: 0; }
-      .x-ticket__main h3 { font-family: Fraunces, serif; font-weight: 600; font-size: 26px; line-height: 1.15; margin-top: 4px; }
-      .x-ticket__stub { border-left: 2px dashed #d8c7a6; background: #f6c77a26; border-radius: 0 16px 16px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px 10px; text-align: center; position: relative; }
-      .x-ticket__stub::before, .x-ticket__stub::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--x-navy); }
-      .x-ticket__stub::before { top: -10px; }
-      .x-ticket__stub::after { bottom: -10px; }
-      .x-ticket__ic { font-size: 28px; line-height: 1; }
-      .x-status { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 40px; line-height: 1.2; }
-      .x-status--booked { background: #1f6b45; color: #fff; }
-      .x-status--confirm { background: var(--x-gold); color: var(--x-ink); }
-      .x-status--book { background: transparent; color: #8a3d12; border: 1.5px solid #b2541c; }
-      .x-rows { margin: 14px 0 0; display: grid; gap: 0; }
-      .x-rows div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px dashed #dccdb0; font-size: 14px; line-height: 1.45; }
-      .x-rows dt { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #7a5a26; font-weight: 800; padding-top: 2px; }
-      .x-rows dd { margin: 0; }
-      .x-rows dd b { font-family: Fraunces, serif; font-size: 17px; font-weight: 600; }
-      .x-rows dd small { display: block; color: #5b4a30; font-size: 12px; }
-      .x-pend { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 800; color: #8a3d12; background: #b2541c1f; padding: 2px 8px; border-radius: 40px; }
-      .x-pax { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
-      @media (max-width: 799px) {
-        .x-tix { grid-template-columns: 1fr; }
-        .x-ticket { grid-template-columns: minmax(0, 1fr) 92px; }
-        .x-ticket__main { padding: 18px 16px; }
-        .x-rows div { grid-template-columns: 1fr; gap: 2px; }
+      /* ---------- boarding passes ---------- */
+      .x-passes { display: grid; gap: 24px; margin-top: 28px; }
+      .x-pass { perspective: 1800px; cursor: pointer; border-radius: 20px; -webkit-tap-highlight-color: transparent; }
+      .x-pass:focus-visible { outline: 2px solid var(--x-gold); outline-offset: 4px; }
+      .x-pass__inner { display: grid; transform-style: preserve-3d; transition: transform .8s var(--ease-out); }
+      .x-pass.is-flipped .x-pass__inner { transform: rotateY(180deg); }
+      .x-pass__face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; background: var(--x-cream); color: var(--x-ink); border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.45); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); }
+      .x-pass__back { transform: rotateY(180deg); }
+      .x-pass__band { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; background: #13245a; color: #fff; }
+      .x-pass__air { font: 800 18px/1 Manrope, sans-serif; letter-spacing: -.01em; }
+      .x-pass__air span { color: var(--x-gold); }
+      .x-pass__kind { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+      .x-pass__main { padding: 18px 20px 20px; min-width: 0; }
+      .x-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+      .x-route__end b { display: block; font: 600 clamp(40px, 11vw, 60px)/1 Fraunces, serif; letter-spacing: .02em; }
+      .x-route__end small { display: block; font-size: 12px; color: #5b4a30; margin-top: 4px; }
+      .x-route__end i { display: block; font-style: normal; font: 800 16px/1.2 Manrope, sans-serif; margin-top: 6px; }
+      .x-route__end:last-child { text-align: right; }
+      .x-route__line { position: relative; height: 2px; background: repeating-linear-gradient(90deg, #c9a46a 0 6px, transparent 6px 11px); }
+      .x-route__line::after { content: "✈"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); background: var(--x-cream); color: #13245a; padding: 0 6px; font-size: 20px; }
+      .x-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 18px 0 0; padding-top: 16px; border-top: 1px dashed #d8c7a6; }
+      .x-fields dt { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #5a3f14; font-weight: 800; }
+      .x-fields dd { margin: 2px 0 0; font-weight: 800; font-size: 15px; }
+      .x-fields .is-warn dd { color: #8a3410; }
+      .x-paxl { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #d8c7a6; }
+      .x-paxl ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+      .x-paxl li { display: flex; gap: 10px; }
+      .x-paxl li span { color: #7a5a26; font-variant-numeric: tabular-nums; font-weight: 800; }
+      .x-lbl { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #5a3f14; font-weight: 800; }
+      .x-stub { position: relative; padding: 18px 20px 20px; border-top: 2px dashed #cdb98f; background: #f7e3bd; display: grid; gap: 10px; }
+      .x-stub::before, .x-stub::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--x-navy); }
+      .x-stub::before { left: -11px; }
+      .x-stub::after { right: -11px; }
+      .x-stub__row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 800; }
+      .x-stub__pnr { font: 600 26px/1 Fraunces, serif; letter-spacing: .12em; }
+      .x-barcode { height: 54px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--x-ink) 0 2px, transparent 2px 4px, var(--x-ink) 4px 5px, transparent 5px 8px, var(--x-ink) 8px 11px, transparent 11px 12px, var(--x-ink) 12px 13px, transparent 13px 16px, var(--x-ink) 16px 17px, transparent 17px 19px, var(--x-ink) 19px 22px, transparent 22px 25px); }
+      .x-flip { font-size: 12px; color: #5a3f14; font-weight: 600; letter-spacing: .06em; }
+      .x-back { padding: 20px; display: grid; gap: 14px; align-content: start; background: radial-gradient(120% 90% at 100% 0%, #f7e3bd, var(--x-cream) 60%); }
+      .x-back h3 { font: 300 28px/1.15 Fraunces, serif; }
+      .x-back dl { margin: 0; display: grid; gap: 0; }
+      .x-back dl div { display: grid; gap: 2px; padding: 12px 0; border-top: 1px dashed #d8c7a6; }
+      .x-back dd { margin: 0; font-size: 15px; line-height: 1.45; }
+      .x-back dd b { font: 600 18px/1.3 Fraunces, serif; display: block; }
+      @media (min-width: 760px) {
+        .x-pass__face { grid-template-columns: minmax(0, 1fr) 220px; }
+        .x-pass__band { grid-column: 1 / -1; }
+        .x-stub { border-top: 0; border-left: 2px dashed #cdb98f; align-content: space-between; }
+        .x-stub::before, .x-stub::after { left: -12px; right: auto; }
+        .x-stub::before { top: -11px; }
+        .x-stub::after { top: auto; bottom: -11px; }
+        .x-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .x-back { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+        .x-back > :first-child, .x-back > .x-flip { grid-column: 1 / -1; }
+      }
+      @media (min-width: 1100px) { .x-passes { grid-template-columns: 1fr 1fr; } .x-pass__face { grid-template-columns: minmax(0, 1fr); } .x-stub { border-left: 0; border-top: 2px dashed #cdb98f; } .x-stub::before { left: -11px; top: -12px; } .x-stub::after { left: auto; right: -11px; top: -12px; bottom: auto; } .x-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x-back { grid-template-columns: 1fr; } }
+
+      /* ---------- route map ---------- */
+      .x-mapwrap { display: grid; gap: 28px; margin-top: 28px; }
+      .x-mapbtn { display: block; width: 100%; max-width: 520px; justify-self: center; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 18px; position: relative; aspect-ratio: 1195 / 1600; }
+      .x-mapbtn img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.5); display: block; }
+      .x-mapbtn__hint { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 40px; background: rgba(11,18,32,.85); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+      .x-places { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
+      .x-places li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .x-places li[hidden] { display: none; }
+      .x-places b { grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--x-ink); background: radial-gradient(circle at 35% 30%, #fff7e6, var(--x-gold) 50%, #a8682a); }
+      .x-places span { font-size: 15px; line-height: 1.35; }
+      .x-places small { font-size: 12px; color: rgba(255,255,255,.65); }
+      .x-places small i { font-style: normal; color: var(--x-gold); font-weight: 600; }
+      @media (min-width: 900px) { .x-mapwrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } .x-mapbtn { position: sticky; top: 90px; } }
+      .x-lb { position: fixed; inset: 0; z-index: 100; background: rgba(6,10,20,.96); display: none; }
+      .x-lb.is-open { display: block; }
+      .x-lb__stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+      .x-lb__stage.is-drag { cursor: grabbing; }
+      .x-lb__stage img { position: absolute; left: 0; top: 0; max-width: none; width: 1195px; height: auto; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; border-radius: 0; box-shadow: none; aspect-ratio: auto; }
+      .x-lb__bar { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 8px; z-index: 2; }
+      .x-lb__bar button { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid rgba(246,199,122,.5); background: rgba(11,18,32,.85); color: #fff; font-size: 20px; cursor: pointer; }
+      .x-lb__tip { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); font-size: 12px; color: rgba(255,255,255,.8); background: rgba(11,18,32,.85); padding: 8px 14px; border-radius: 40px; white-space: nowrap; }
+
+      /* ---------- day by day ---------- */
+      .x-switch { position: sticky; top: 0; z-index: 30; margin: 24px calc(-1 * var(--gutter)) 0; padding: 10px var(--gutter); background: rgba(11,18,32,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(246,199,122,.2); }
+      .x-switch .x-fbtn { flex-direction: column; gap: 0; min-width: 76px; padding: 6px 14px; line-height: 1.15; }
+      .x-switch .x-fbtn small { font-size: 12px; font-weight: 600; opacity: .75; }
+      .x-switch .x-fbtn.is-today::after { content: "Today"; font-size: 12px; font-weight: 800; color: var(--x-gold); }
+      .x-switch .x-fbtn.is-today[aria-pressed="true"]::after { color: var(--x-ink); }
+      .x-dayset { display: grid; gap: clamp(40px, 7vw, 72px); margin-top: 28px; }
+      .x-day { scroll-margin-top: 80px; min-width: 0; }
+      .x-banner { position: relative; margin: 0; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); aspect-ratio: 1376 / 768; background: #1a1408; }
+      .x-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-banner__num { position: absolute; left: 14px; bottom: 12px; font: 300 clamp(44px, 12vw, 96px)/1 Fraunces, serif; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
+      .x-banner__today { position: absolute; top: 12px; left: 12px; display: none; padding: 6px 12px; border-radius: 40px; background: var(--x-gold); color: var(--x-ink); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      .x-day.is-today .x-banner__today { display: inline-block; }
+      .x-day__head { margin-top: 20px; }
+      .x-day__head h3 { font: 300 clamp(28px, 5vw, 42px)/1.12 Fraunces, serif; margin-top: 6px; }
+      .x-day__route { margin-top: 10px; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.8); }
+      .x-day__wx { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .x-day__go { margin-top: 18px; }
+      .x-plan { list-style: none; margin: 26px 0 0; padding: 0; position: relative; }
+      .x-plan::before { content: ""; position: absolute; left: 21px; top: 20px; bottom: 20px; border-left: 1.5px dashed rgba(246,199,122,.4); }
+      .x-item { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 14px; align-items: start; padding: 10px 0; }
+      .x-item__ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: #141b2a; border: 1px solid rgba(246,199,122,.4); position: relative; z-index: 1; }
+      .x-item__body { padding: 10px 14px 12px; border-radius: 14px; border: 1px solid transparent; transition: background var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out), opacity var(--dur-quick) var(--ease-out); }
+      .x-item__time { font-size: 13px; font-weight: 800; color: var(--x-gold); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .x-item__title { font-size: 16px; line-height: 1.4; margin-top: 2px; font-weight: 600; }
+      .x-item__title a { color: #fff; text-decoration: underline; text-decoration-color: rgba(246,199,122,.6); text-underline-offset: 3px; }
+      .x-item__title a:hover { color: var(--x-gold); }
+      .x-item__detail { font-size: 13px; color: rgba(255,255,255,.68); margin-top: 3px; line-height: 1.5; }
+      .x-tag { display: none; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 2px 9px; border-radius: 40px; }
+      .x-item.is-now .x-item__body { background: rgba(246,199,122,.12); border-color: rgba(246,199,122,.6); }
+      .x-item.is-now .x-item__ic { background: var(--x-gold); border-color: var(--x-gold); box-shadow: 0 0 0 6px rgba(246,199,122,.2), 0 0 30px rgba(255,190,110,.8); animation: x-glow 2.8s ease-in-out infinite; }
+      .x-item.is-now .x-tag--now { display: inline-block; background: var(--x-gold); color: var(--x-ink); }
+      .x-item.is-next .x-item__body { border-color: rgba(255,255,255,.22); border-style: dashed; }
+      .x-item.is-next .x-tag--next { display: inline-block; border: 1px solid rgba(246,199,122,.6); color: var(--x-gold); }
+      .x-tick { width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; display: grid; place-items: center; cursor: pointer; padding: 0; }
+      .x-tick::before { content: "✓"; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(246,199,122,.7); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: transparent; transition: background var(--dur-quick) var(--ease-out); }
+      .x-tick[aria-pressed="true"]::before { color: var(--x-ink); background: radial-gradient(circle at 35% 30%, #fff7e6, var(--x-gold) 45%, #a8682a); border-color: var(--x-gold); box-shadow: 0 0 14px rgba(255,190,110,.6); }
+      .x-item.is-done .x-item__body { opacity: .5; }
+      .x-item.is-done .x-item__title { text-decoration: line-through; text-decoration-color: rgba(246,199,122,.8); }
+      .x-taste { margin-top: 20px; display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; background: #141b2a; border: 1px solid rgba(246,199,122,.35); }
+      .x-taste span { font-size: 22px; line-height: 1; }
+      .x-taste p { font-size: 15px; line-height: 1.5; }
+      .x-taste b { display: block; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--x-gold); margin-bottom: 4px; }
+      @media (min-width: 900px) { .x-item__title { font-size: 17px; } }
+
+      /* ---------- church passport ---------- */
+      .x-passhead { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
+      .x-ring { position: relative; width: 84px; height: 84px; flex: none; }
+      .x-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+      .x-ring circle { fill: none; stroke-width: 6; }
+      .x-ring .x-ring__bg { stroke: rgba(255,255,255,.12); }
+      .x-ring .x-ring__fg { stroke: var(--x-gold); stroke-linecap: round; transition: stroke-dashoffset .6s var(--ease-out); }
+      .x-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 600 24px/1 Fraunces, serif; color: var(--x-gold); }
+      .x-ringtxt { font-size: 15px; } .x-ringtxt b { font: 300 26px/1.2 Fraunces, serif; display: block; }
+      .x-stamps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+      .x-sc { position: relative; display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--x-line); border-radius: 18px; overflow: hidden; background: #0f1626; color: #fff; cursor: pointer; font: inherit; transition: border-color var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out); }
+      .x-sc:hover { border-color: rgba(246,199,122,.5); }
+      .x-sc img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: filter .4s var(--ease-out); }
+      .x-sc__t { padding: 12px 14px 14px; display: grid; gap: 4px; }
+      .x-sc__t b { font: 600 16px/1.25 Fraunces, serif; }
+      .x-sc__t span { font-size: 12px; color: rgba(255,255,255,.7); }
+      .x-sc__t i { font-style: normal; font-size: 12px; color: var(--x-gold); font-weight: 800; }
+      .x-sc__stamp { position: absolute; top: 14px; right: 12px; width: 92px; height: 92px; border-radius: 50%; border: 3px double var(--x-gold-deep); color: #7a3e0c; background: rgba(255,226,170,.94); display: grid; place-items: center; text-align: center; font: 800 12px/1.1 Manrope, sans-serif; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-12deg); opacity: 0; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+      .x-sc__stamp em { display: block; font: italic 600 18px/1 Fraunces, serif; letter-spacing: .02em; text-transform: none; margin: 3px 0; }
+      .x-sc.is-visited { border-color: rgba(246,199,122,.7); }
+      .x-sc.is-visited img { filter: sepia(.45) saturate(1.1); }
+      .x-sc.is-visited .x-sc__stamp { opacity: 1; animation: x-stamp .55s cubic-bezier(.2,1.4,.4,1) both; }
+      @keyframes x-stamp { 0% { opacity: 0; transform: scale(2.4) rotate(-30deg); } 60% { opacity: 1; transform: scale(.9) rotate(-10deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+      @media (min-width: 700px) { .x-stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (min-width: 1100px) { .x-stamps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+      /* ---------- eat & shop ---------- */
+      .x-tabs { margin-top: 24px; }
+      .x-panel { margin-top: 20px; }
+      .x-foods { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+      .x-food { padding: 18px; border-radius: 18px; border: 1px solid var(--x-line); background: #0f1626; }
+      .x-food h3 { font: 600 20px/1.2 Fraunces, serif; }
+      .x-food .x-ml { color: #ffe2b8; font-size: 16px; margin-top: 6px; }
+      .x-food p:last-child { font-size: 14px; color: rgba(255,255,255,.75); margin-top: 8px; line-height: 1.5; }
+      .x-eats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 28px; }
+      .x-eats li { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); display: grid; gap: 3px; }
+      .x-eats small { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--x-gold); font-weight: 800; }
+      .x-eats a { font: 600 18px/1.3 Fraunces, serif; color: #fff; text-decoration: underline; text-decoration-color: rgba(246,199,122,.5); text-underline-offset: 3px; }
+      .x-eats a:hover { color: var(--x-gold); }
+      .x-eats span { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.5; }
+
+      /* ---------- culture ---------- */
+      .x-swipe { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 24px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+      .x-swipe::-webkit-scrollbar { display: none; }
+      .x-cult { flex: none; width: min(82vw, 340px); scroll-snap-align: start; padding: 24px 22px; border-radius: 22px; background: linear-gradient(160deg, #1b2540, #0f1626); border: 1px solid rgba(246,199,122,.3); display: grid; gap: 12px; align-content: start; min-height: 220px; }
+      .x-cult span { font: 300 40px/1 Fraunces, serif; color: var(--x-gold); }
+      .x-cult h3 { font: 600 22px/1.2 Fraunces, serif; }
+      .x-cult p { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82); }
+      .x-swnav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+      .x-swnav .x-fbtn { width: var(--tap); padding: 0; font-size: 18px; }
+
+      /* keep wide scroll rows and grids from widening the page */
+      .x-sec, .x-pass, .x-mapwrap > *, .x-day, .x-tabs { min-width: 0; }
+      .x-passes, .x-mapwrap, .x-dayset { grid-template-columns: minmax(0, 1fr); }
+      .x-filters, .x-swipe { contain: inline-size; }
+      .x-places b { background-color: var(--x-gold); }
+      .x-item__title a, .x-eats a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-pass__inner, .x-ring .x-ring__fg { transition: none; }
+        .x-sc.is-visited .x-sc__stamp, .x-item.is-now .x-item__ic { animation: none; }
       }
 
       /* ---------- SOS ---------- */
@@ -236,14 +363,8 @@
       .x-tool--gold, .x-call--gold { background-color: var(--x-gold); }
       .x-board .x-label, .x-tix .x-label { color: #5a3f14; }
       .x-next { background: #141b2a; }
-      .x-day { background-color: #0f1626; }
-      .x-pill { background: #161d2c; }
-      .x-pill--today { background: var(--x-gold); }
-      .x-night { background: #161d2c; }
-      .x-tag { background: #182030; min-height: 44px; }
-      .x-map { min-height: 44px; min-width: 56px; }
-      .x-map::after { content: none; }
-      .x-pend { background: #f3dcc6; color: #7a3410; }
+      .x-bead span { font-size: 18px; }
+      @media (min-width: 1100px) { .x-bead { width: 210px; } }
     </style>
   </head>
   <body>
@@ -257,7 +378,7 @@
           <div class="x-head">
             <div class="x-top">
               <div class="x-brand"><i aria-hidden="true">K</i>Travel Kahani · Trip Hub</div>
-              <div class="x-tripchip">Pilgrimage 2026 · TK-KL-2612</div>
+              <div class="x-tripchip">Pilgrimage 2026</div>
             </div>
             <p class="x-mlline x-ml" lang="ml">ദൈവത്തിന്റെ സ്വന്തം നാട്</p>
             <p class="x-kicker">Five pilgrims · Five days · One reflection</p>
@@ -270,24 +391,24 @@
         <nav class="x-ros" aria-label="The five days">
           <svg viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M150 70 C 360 150, 520 20, 720 70 S 1080 150, 1290 70" fill="none" stroke="rgba(246,199,122,.55)" stroke-width="1.5" stroke-dasharray="2 7" vector-effect="non-scaling-stroke" /></svg>
           <ol>
-            <li><a class="x-bead" data-day="1" href="#day-1" style="left:10.4%;top:35%"><b></b><small>Day 1 · Sat</small><span>Alleppey</span><u>Coimbatore → the lake</u></a></li>
-            <li><a class="x-bead" data-day="2" href="#day-2" style="left:29.9%;top:48%"><b></b><small>Day 2 · Sun</small><span>Kuttanad</span><u>Shikara at dawn · Kreupasanam</u></a></li>
-            <li><a class="x-bead" data-day="3" href="#day-3" style="left:50%;top:35%"><b></b><small>Day 3 · Mon</small><span>Munnar</span><u>Into the tea hills</u></a></li>
-            <li><a class="x-bead" data-day="4" href="#day-4" style="left:69.8%;top:48%"><b></b><small>Day 4 · Tue</small><span>Kochi</span><u>Basilicas · Fort Kochi sunset</u></a></li>
-            <li><a class="x-bead" data-day="5" href="#day-5" style="left:88.2%;top:35%"><b></b><small>Day 5 · Wed</small><span>Malayattoor</span><u>The climb · Thrissur · home</u></a></li>
+            <li><a class="x-bead" data-day="1" href="#day-1" style="left:10.4%;top:35%"><b></b><small>Day 1 · Sat 26</small><span>Hyderabad to the Backwaters</span><u>Arthunkal · Kreupasanam</u></a></li>
+            <li><a class="x-bead" data-day="2" href="#day-2" style="left:29.9%;top:48%"><b></b><small>Day 2 · Sun 27</small><span>Churches, Coir &amp; the Backwaters</span><u>Alappuzha</u></a></li>
+            <li><a class="x-bead" data-day="3" href="#day-3" style="left:50%;top:35%"><b></b><small>Day 3 · Mon 28</small><span>St Alphonsa, Edappally &amp; Marine Drive</span></a></li>
+            <li><a class="x-bead" data-day="4" href="#day-4" style="left:69.8%;top:48%"><b></b><small>Day 4 · Tue 29</small><span>A Full Day in Fort Kochi</span></a></li>
+            <li><a class="x-bead" data-day="5" href="#day-5" style="left:88.2%;top:35%"><b></b><small>Day 5 · Wed 30</small><span>The Mount, Thrissur &amp; Home</span></a></li>
           </ol>
         </nav>
         <div class="x-crewboard">
           <div class="x-crew">
             <p class="x-label">The crew</p>
-            <div class="x-faces" aria-hidden="true"><span>S</span><span>A</span><span>S</span><span>N</span><span>A</span></div>
-            <p class="x-names">Sushanth <small>(trip guide)</small> · Akhila · Sudheer · Nikhila · Allen <small>(child)</small></p>
+            <div class="x-faces" aria-hidden="true"><span>S</span><span>A</span><span>S</span><span>R</span><span>A</span></div>
+            <p class="x-names">Sushanth <small>(trip guide)</small> · Akhila · Sudheer Anna · Raja Nikhila Akka · Allen</p>
           </div>
           <div class="x-board" role="group" aria-label="Boarding pass">
             <div class="x-board__l">
               <p class="x-label" id="x-cd-label">Wheels up in</p>
               <p class="x-board__n" id="x-cd" aria-live="off">— <i>d</i>— <i>h</i>— <i>m</i></p>
-              <p class="x-board__f">IndiGo 6E 6646 · HYD 07:30 → CJB 09:00</p>
+              <p class="x-board__f">IndiGo 6E 6646 · HYD 7:30 am → CJB 9:00 am</p>
             </div>
             <div class="x-board__r">
               <p class="x-label">PNR</p>
@@ -315,144 +436,157 @@
 
         <div class="x-orn" aria-hidden="true">✦</div>
 
+        <section class="x-sec" id="passes">
+          <p class="x-eyebrow">Boarding passes</p>
+          <h2 class="x-h2">Two flights, <em>five seats each.</em></h2>
+          <p class="x-sub">Tap a pass to turn it over for the stays and the car.</p>
+          <div class="x-passes">
+            <div class="x-pass" role="button" tabindex="0" aria-pressed="false" aria-label="Outbound boarding pass, IndiGo 6E 6646. Tap to turn over for stays and car">
+              <div class="x-pass__inner">
+                <div class="x-pass__face x-pass__front">
+                  <div class="x-pass__band"><p class="x-pass__air">IndiGo</p><p class="x-pass__kind">Boarding pass · Out</p></div>
+                  <div class="x-pass__main">
+                    <div class="x-route">
+                      <p class="x-route__end"><b>HYD</b><small>Hyderabad</small><i>7:30 am</i></p>
+                      <span class="x-route__line" aria-hidden="true"></span>
+                      <p class="x-route__end"><b>CJB</b><small>Coimbatore</small><i>9:00 am</i></p>
+                    </div>
+                    <dl class="x-fields">
+                      <div><dt>Flight</dt><dd>6E 6646</dd></div>
+                      <div><dt>Date</dt><dd>Sat 26 Dec 2026</dd></div>
+                      <div class="is-warn"><dt>Bag drop closes</dt><dd>6:30 am</dd></div>
+                      <div class="is-warn"><dt>Gate closes</dt><dd>7:05 am</dd></div>
+                    </dl>
+                    <div class="x-paxl"><p class="x-lbl">Passengers</p><ol><li><span>01</span>Mr Sushanth Mallavarapu</li><li><span>02</span>Ms Bala Akhila Sabbineni</li><li><span>03</span>Mr Sudheer Kumar Ravela</li><li><span>04</span>Ms Raja Nikhila Ravela</li><li><span>05</span>Master Allen Ravela</li></ol></div>
+                  </div>
+                  <div class="x-stub">
+                    <div><p class="x-lbl">PNR</p><p class="x-stub__pnr">IB2V5Z</p></div>
+                    <div class="x-stub__row"><span>6E 6646</span><span>HYD → CJB</span></div>
+                    <div class="x-stub__row"><span>Sat 26 Dec 2026</span><span>5 pax</span></div>
+                    <div class="x-barcode" aria-hidden="true"></div>
+                    <p class="x-flip">↻ Tap to see stays &amp; car</p>
+                  </div>
+                </div>
+                <div class="x-pass__face x-pass__back" aria-hidden="true">
+                  <div class="x-back">
+                    <h3>Stays &amp; car</h3>
+                    <dl>
+                      <div><dt class="x-lbl">Stay · 26 &amp; 27 Dec</dt><dd><b>Kudaram Lake View, Kuttanad</b></dd></div>
+                      <div><dt class="x-lbl">Stay · 28 &amp; 29 Dec</dt><dd><b>Ernakulam hotel near Marine Drive (name to be added)</b></dd></div>
+                    </dl>
+                    <dl>
+                      <div><dt class="x-lbl">Car</dt><dd>Self-drive Swift AMT; pick up Coimbatore Airport Sat 26 Dec 9:00 am; return at Coimbatore Airport by 6:50 pm Wed 30 Dec</dd></div>
+                    </dl>
+                    <p class="x-flip">↻ Tap to turn back</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="x-pass" role="button" tabindex="0" aria-pressed="false" aria-label="Return boarding pass, IndiGo 6E 6307. Tap to turn over for stays and car">
+              <div class="x-pass__inner">
+                <div class="x-pass__face x-pass__front">
+                  <div class="x-pass__band"><p class="x-pass__air">IndiGo</p><p class="x-pass__kind">Boarding pass · Home</p></div>
+                  <div class="x-pass__main">
+                    <div class="x-route">
+                      <p class="x-route__end"><b>CJB</b><small>Coimbatore</small><i>9:30 pm</i></p>
+                      <span class="x-route__line" aria-hidden="true"></span>
+                      <p class="x-route__end"><b>HYD</b><small>Hyderabad</small><i>10:50 pm</i></p>
+                    </div>
+                    <dl class="x-fields">
+                      <div><dt>Flight</dt><dd>6E 6307</dd></div>
+                      <div><dt>Date</dt><dd>Wed 30 Dec 2026</dd></div>
+                      <div class="is-warn"><dt>Bag drop closes</dt><dd>8:30 pm</dd></div>
+                      <div class="is-warn"><dt>Gate closes</dt><dd>9:05 pm</dd></div>
+                    </dl>
+                    <div class="x-paxl"><p class="x-lbl">Passengers</p><ol><li><span>01</span>Mr Sushanth Mallavarapu</li><li><span>02</span>Ms Bala Akhila Sabbineni</li><li><span>03</span>Mr Sudheer Kumar Ravela</li><li><span>04</span>Ms Raja Nikhila Ravela</li><li><span>05</span>Master Allen Ravela</li></ol></div>
+                  </div>
+                  <div class="x-stub">
+                    <div><p class="x-lbl">PNR</p><p class="x-stub__pnr">IB2V5Z</p></div>
+                    <div class="x-stub__row"><span>6E 6307</span><span>CJB → HYD</span></div>
+                    <div class="x-stub__row"><span>Wed 30 Dec 2026</span><span>5 pax</span></div>
+                    <div class="x-barcode" aria-hidden="true"></div>
+                    <p class="x-flip">↻ Tap to see stays &amp; car</p>
+                  </div>
+                </div>
+                <div class="x-pass__face x-pass__back" aria-hidden="true">
+                  <div class="x-back">
+                    <h3>Stays &amp; car</h3>
+                    <dl>
+                      <div><dt class="x-lbl">Stay · 26 &amp; 27 Dec</dt><dd><b>Kudaram Lake View, Kuttanad</b></dd></div>
+                      <div><dt class="x-lbl">Stay · 28 &amp; 29 Dec</dt><dd><b>Ernakulam hotel near Marine Drive (name to be added)</b></dd></div>
+                    </dl>
+                    <dl>
+                      <div><dt class="x-lbl">Car</dt><dd>Self-drive Swift AMT; pick up Coimbatore Airport Sat 26 Dec 9:00 am; return at Coimbatore Airport by 6:50 pm Wed 30 Dec</dd></div>
+                    </dl>
+                    <p class="x-flip">↻ Tap to turn back</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="x-orn" aria-hidden="true">✦</div>
+
+        <section class="x-sec" id="route">
+          <p class="x-eyebrow">Route map</p>
+          <h2 class="x-h2">Twenty-one stops, <em>one loop.</em></h2>
+          <p class="x-sub">Tap the map to open it full screen. Pinch or scroll to zoom, drag to move.</p>
+          <div class="x-mapwrap">
+            <button class="x-mapbtn" id="x-mapbtn" type="button" aria-label="Open the route map full screen">
+              <img id="x-mapimg" src="route_map_mural.jpg" alt="Route map in a Kerala mural frame: a loop from Coimbatore down to Alappuzha and Kuttanad, up through Kochi and Thrissur, with numbered pins for each stop" />
+              <span class="x-mapbtn__hint" aria-hidden="true">⤢ Tap to zoom</span>
+            </button>
+            <div>
+              <div class="x-filters" id="x-placefilter" role="group" aria-label="Show places by day">
+                <button class="x-fbtn" type="button" data-f="0" aria-pressed="true">All</button>
+                <button class="x-fbtn" type="button" data-f="1" aria-pressed="false">Day 1</button>
+                <button class="x-fbtn" type="button" data-f="2" aria-pressed="false">Day 2</button>
+                <button class="x-fbtn" type="button" data-f="3" aria-pressed="false">Day 3</button>
+                <button class="x-fbtn" type="button" data-f="4" aria-pressed="false">Day 4</button>
+                <button class="x-fbtn" type="button" data-f="5" aria-pressed="false">Day 5</button>
+              </div>
+              <ol class="x-places" id="x-places" aria-live="polite"></ol>
+            </div>
+          </div>
+        </section>
+
+        <div class="x-orn" aria-hidden="true">✦</div>
+
         <section class="x-sec" id="days">
           <p class="x-eyebrow">Day by day</p>
           <h2 class="x-h2">Five days, <em>one chapter each.</em></h2>
-          <p class="x-sub">Tap any stop's Map to open it in Google Maps.</p>
-          <div class="x-days">
-            <article class="x-day" id="day-1">
-              <a class="x-day__head" href="#day-1">
-                <p class="x-day__num">1<small>of 5</small></p>
-                <p class="x-eyebrow x-day__date">Sat 26 Dec</p>
-                <h3>Coimbatore → Alleppey</h3>
-                <div class="x-day__meta"><span class="x-pill">~270 km</span><span class="x-pill x-pill--today">Today</span></div>
-              </a>
-              <div class="x-day__body">
-                <ol class="x-stops">
-<li><span class="x-stop__time">07:30</span><span class="x-stop__name">Fly HYD → CJB <small>6E 6646 · land 09:00</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Rajiv%20Gandhi%20International%20Airport%20Hyderabad" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">09:30</span><span class="x-stop__name">Pick up car at Coimbatore Airport</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Coimbatore%20International%20Airport" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">~13:00</span><span class="x-stop__name">Lunch on the way <small>Near Thrissur / Chalakudy</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Chalakudy" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">~16:00</span><span class="x-stop__name">Reach Alleppey, check in</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">Evening</span><span class="x-stop__name">Mount Carmel Cathedral, Alappuzha</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Mount%20Carmel%20Cathedral%20Alappuzha" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">Evening</span><span class="x-stop__name">Alappuzha beach and old pier</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha%20Beach" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">Evening</span><span class="x-stop__name">Karimeen (pearl spot) dinner</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Karimeen%20restaurant%20Alappuzha" target="_blank" rel="noopener">Map</a></li>
-                </ol>
-                <p class="x-night"><span aria-hidden="true">☾</span> Night in Alleppey</p>
-                <div class="x-near"><p>Also nearby</p><div class="x-tags">
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Marari%20beach%20Alappuzha" target="_blank" rel="noopener">Marari beach</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha%20lighthouse" target="_blank" rel="noopener">Alappuzha lighthouse</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Revi%20Karunakaran%20Museum%20Alappuzha" target="_blank" rel="noopener">Revi Karunakaran Museum</a>
-                </div></div>
-              </div>
+          <p class="x-sub">Tap a stop's name for its map. Tick each one off as we go; during the trip, Now and Next follow the clock in Kerala.</p>
+          <nav class="x-switch" aria-label="Jump to a day">
+            <div class="x-filters" id="x-switch">
+              <button class="x-fbtn" type="button" data-day="1" aria-pressed="false">Day 1<small>Sat 26</small></button>
+              <button class="x-fbtn" type="button" data-day="2" aria-pressed="false">Day 2<small>Sun 27</small></button>
+              <button class="x-fbtn" type="button" data-day="3" aria-pressed="false">Day 3<small>Mon 28</small></button>
+              <button class="x-fbtn" type="button" data-day="4" aria-pressed="false">Day 4<small>Tue 29</small></button>
+              <button class="x-fbtn" type="button" data-day="5" aria-pressed="false">Day 5<small>Wed 30</small></button>
+            </div>
+          </nav>
+          <div class="x-dayset">
+            <article class="x-day" id="day-1" data-i="0">
+              <figure class="x-banner"><img src="mural_day1.jpg" alt="Kerala mural: a plane over palm groves, a winding road, backwaters and a white church by the sea under a star lantern" /><span class="x-banner__num" aria-hidden="true">01</span><span class="x-banner__today">Today</span></figure>
+              <div class="x-day__fill"></div>
             </article>
-
-            <article class="x-day" id="day-2">
-              <a class="x-day__head" href="#day-2">
-                <p class="x-day__num">2<small>of 5</small></p>
-                <p class="x-eyebrow x-day__date">Sun 27 Dec</p>
-                <h3>Kuttanad shrines</h3>
-                <div class="x-day__meta"><span class="x-pill">Shikara at dawn</span><span class="x-pill x-pill--today">Today</span></div>
-              </a>
-              <div class="x-day__body">
-                <ol class="x-stops">
-<li><span class="x-stop__time">07:00–10:00</span><span class="x-stop__name">Shikara ride on the Kuttanad backwaters <small>3 hours</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kuttanad%20backwaters" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Kalloorkad St Mary’s Basilica, Champakulam</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kalloorkad%20St%20Mary%27s%20Basilica%20Champakulam" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">St Mary’s Forane Church, Pulinkunnoo</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Mary%27s%20Forane%20Church%20Pulinkunnoo" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">~15:00</span><span class="x-stop__name">Kreupasanam Marian Shrine, Kalavoor</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kreupasanam%20Marian%20Shrine%20Kalavoor" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">Sunset</span><span class="x-stop__name">St Andrew’s Basilica, Arthunkal</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Andrew%27s%20Basilica%20Arthunkal" target="_blank" rel="noopener">Map</a></li>
-                </ol>
-                <p class="x-night"><span aria-hidden="true">☾</span> Night in Alleppey</p>
-                <div class="x-near"><p>Also nearby</p><div class="x-tags">
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Vembanad%20Lake" target="_blank" rel="noopener">Vembanad Lake</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Pathiramanal%20island" target="_blank" rel="noopener">Pathiramanal island</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Punnamada%20Alappuzha" target="_blank" rel="noopener">Punnamada</a>
-                </div></div>
-              </div>
+            <article class="x-day" id="day-2" data-i="1">
+              <figure class="x-banner"><img src="mural_day2.jpg" alt="Kerala mural: a water-transport boat on a canal between paddy fields, a lighthouse and a white church with star lanterns" loading="lazy" /><span class="x-banner__num" aria-hidden="true">02</span><span class="x-banner__today">Today</span></figure>
+              <div class="x-day__fill"></div>
             </article>
-
-            <article class="x-day" id="day-3">
-              <a class="x-day__head" href="#day-3">
-                <p class="x-day__num">3<small>of 5</small></p>
-                <p class="x-eyebrow x-day__date">Mon 28 Dec</p>
-                <h3>Alleppey → Munnar</h3>
-                <div class="x-day__meta"><span class="x-pill">~5 hours</span><span class="x-pill x-pill--today">Today</span></div>
-              </a>
-              <div class="x-day__body">
-                <ol class="x-stops">
-<li><span class="x-stop__time">07:00</span><span class="x-stop__name">Leave Alleppey</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Alappuzha" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">On the way</span><span class="x-stop__name">Cheeyappara waterfalls</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Cheeyappara%20Waterfalls" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">On the way</span><span class="x-stop__name">Valara waterfalls</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Valara%20Waterfalls" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Mount Carmel Church, Munnar</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Mount%20Carmel%20Church%20Munnar" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Mattupetty Dam</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Mattupetty%20Dam%20Munnar" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Echo Point</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Echo%20Point%20Munnar" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Kundala Lake</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kundala%20Lake%20Munnar" target="_blank" rel="noopener">Map</a></li>
-                </ol>
-                <p class="x-night"><span aria-hidden="true">☾</span> Night in Munnar</p>
-                <div class="x-near"><p>Also nearby</p><div class="x-tags">
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Eravikulam%20National%20Park%20Munnar" target="_blank" rel="noopener">Eravikulam National Park (Nilgiri tahr)</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Tata%20Tea%20Museum%20Munnar" target="_blank" rel="noopener">Tata Tea Museum</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Top%20Station%20Munnar" target="_blank" rel="noopener">Top Station</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Pothamedu%20viewpoint%20Munnar" target="_blank" rel="noopener">Pothamedu viewpoint</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Attukad%20waterfalls%20Munnar" target="_blank" rel="noopener">Attukad waterfalls</a>
-                </div></div>
-              </div>
+            <article class="x-day" id="day-3" data-i="2">
+              <figure class="x-banner"><img src="mural_day3.jpg" alt="Kerala mural: a basilica on an island across the water, a lamp-lit promenade bridge and a tall Gothic church at sunset" loading="lazy" /><span class="x-banner__num" aria-hidden="true">03</span><span class="x-banner__today">Today</span></figure>
+              <div class="x-day__fill"></div>
             </article>
-
-            <article class="x-day" id="day-4">
-              <a class="x-day__head" href="#day-4">
-                <p class="x-day__num">4<small>of 5</small></p>
-                <p class="x-eyebrow x-day__date">Tue 29 Dec</p>
-                <h3>Munnar → Kochi</h3>
-                <div class="x-day__meta"><span class="x-pill">~4 hours</span><span class="x-pill x-pill--today">Today</span></div>
-              </a>
-              <div class="x-day__body">
-                <ol class="x-stops">
-<li><span class="x-stop__time">By 10:00</span><span class="x-stop__name">Leave Munnar</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Munnar" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">St George Forane Church, Edappally</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20George%20Forane%20Church%20Edappally" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Vallarpadam Basilica <small>Our Lady of Ransom</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Vallarpadam%20Basilica" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Santa Cruz Basilica, Fort Kochi</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Cruz%20Basilica%20Fort%20Kochi" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">~18:05</span><span class="x-stop__name">Sunset at Fort Kochi beach <small>And the Chinese fishing nets</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Chinese%20Fishing%20Nets%20Fort%20Kochi" target="_blank" rel="noopener">Map</a></li>
-                </ol>
-                <p class="x-night"><span aria-hidden="true">☾</span> Night on the Edappally / Aluva side</p>
-                <div class="x-near"><p>Also nearby</p><div class="x-tags">
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Mattancherry%20Palace%20Kochi" target="_blank" rel="noopener">Mattancherry Palace</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Paradesi%20Synagogue%20Jew%20Town%20Kochi" target="_blank" rel="noopener">Jew Town and Paradesi Synagogue</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Kochi%20Water%20Metro" target="_blank" rel="noopener">Kochi Water Metro</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Marine%20Drive%20Kochi" target="_blank" rel="noopener">Marine Drive</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Kathakali%20show%20Kochi" target="_blank" rel="noopener">Kathakali show</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Cochin%20Carnival%20Fort%20Kochi" target="_blank" rel="noopener">Cochin Carnival lights</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Lulu%20Mall%20Kochi" target="_blank" rel="noopener">Lulu Mall</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Hill%20Palace%20Museum%20Kochi" target="_blank" rel="noopener">Hill Palace Museum</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Cherai%20beach" target="_blank" rel="noopener">Cherai beach</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Wonderla%20Kochi" target="_blank" rel="noopener">Wonderla</a>
-                </div></div>
-              </div>
+            <article class="x-day" id="day-4" data-i="3">
+              <figure class="x-banner"><img src="mural_day4.jpg" alt="Kerala mural: Chinese fishing nets against an orange sunset, a white church and a ferry on the water" loading="lazy" /><span class="x-banner__num" aria-hidden="true">04</span><span class="x-banner__today">Today</span></figure>
+              <div class="x-day__fill"></div>
             </article>
-
-            <article class="x-day" id="day-5">
-              <a class="x-day__head" href="#day-5">
-                <p class="x-day__num">5<small>of 5</small></p>
-                <p class="x-eyebrow x-day__date">Wed 30 Dec</p>
-                <h3>Malayattoor → Thrissur → home</h3>
-                <div class="x-day__meta"><span class="x-pill">The climb at 05:00</span><span class="x-pill x-pill--today">Today</span></div>
-              </a>
-              <div class="x-day__body">
-                <ol class="x-stops">
-<li><span class="x-stop__time">05:00</span><span class="x-stop__name">Malayattoor Kurisumudi climb <small>St Thomas Mount</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Malayattoor%20Kurisumudi" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">St Thomas Church at the foothill</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Thomas%20Church%20Malayattoor" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">By 12:00</span><span class="x-stop__name">Our Lady of Dolours Basilica, Thrissur <small>Puthanpally</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Our%20Lady%20of%20Dolours%20Basilica%20Thrissur" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time" aria-hidden="true">·</span><span class="x-stop__name">Our Lady of Lourdes Cathedral, Thrissur</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Our%20Lady%20of%20Lourdes%20Cathedral%20Thrissur" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">15:30</span><span class="x-stop__name">Leave Thrissur</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Thrissur" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">19:00</span><span class="x-stop__name">Return car at Coimbatore Airport</span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Coimbatore%20International%20Airport" target="_blank" rel="noopener">Map</a></li>
-<li><span class="x-stop__time">21:30</span><span class="x-stop__name">Fly CJB → HYD <small>6E 6307 · land 22:50</small></span><a class="x-map" href="https://www.google.com/maps/search/?api=1&amp;query=Coimbatore%20International%20Airport" target="_blank" rel="noopener">Map</a></li>
-                </ol>
-                <p class="x-night"><span aria-hidden="true">☾</span> Home in Hyderabad</p>
-                <div class="x-near"><p>Also nearby</p><div class="x-tags">
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Athirappilly%20Falls" target="_blank" rel="noopener">Athirappilly falls</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Shakthan%20Thampuran%20Palace%20Thrissur" target="_blank" rel="noopener">Shakthan Thampuran Palace</a>
-<a class="x-tag" href="https://www.google.com/maps/search/?api=1&amp;query=Vilangan%20Kunnu%20Thrissur" target="_blank" rel="noopener">Vilangan Kunnu</a>
-                </div></div>
-              </div>
+            <article class="x-day" id="day-5" data-i="4">
+              <figure class="x-banner"><img src="mural_day5.jpg" alt="Kerala mural: pilgrims climbing a forest hill to a cross, a river and a Gothic cathedral below, and a plane heading home" loading="lazy" /><span class="x-banner__num" aria-hidden="true">05</span><span class="x-banner__today">Today</span></figure>
+              <div class="x-day__fill"></div>
             </article>
           </div>
           <p class="x-note">Mass times to be confirmed with each parish. St Francis Church, Fort Kochi is CSI, not Catholic.</p>
@@ -460,67 +594,63 @@
 
         <div class="x-orn" aria-hidden="true">✦</div>
 
-        <section class="x-sec" id="bookings">
-          <p class="x-eyebrow">Bookings</p>
-          <h2 class="x-h2">Tickets, wheels <em>and beds.</em></h2>
-          <p class="x-sub">Flights are booked. The car and shikara need confirming, and the stays are still to book.</p>
-          <div class="x-tix">
-            <article class="x-ticket x-ticket--wide">
-              <div class="x-ticket__main">
-                <p class="x-label">IndiGo · PNR IB2V5Z</p>
-                <h3>Flights</h3>
-                <dl class="x-rows">
-                  <div><dt>Out</dt><dd><b>6E 6646</b> HYD 07:30 → CJB 09:00 <small>Sat 26 Dec</small></dd></div>
-                  <div><dt>Back</dt><dd><b>6E 6307</b> CJB 21:30 → HYD 22:50 <small>Wed 30 Dec</small></dd></div>
-                  <div><dt>Passengers</dt><dd><ul class="x-pax"><li>Mr Sushanth Mallavarapu</li><li>Ms Bala Akhila Sabbineni</li><li>Mr Sudheer Kumar Ravela</li><li>Ms Raja Nikhila Ravela</li><li>Master Allen Ravela</li></ul></dd></div>
-                </dl>
-              </div>
-              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">✈</span><span class="x-status x-status--booked">Booked</span></div>
-            </article>
-            <article class="x-ticket">
-              <div class="x-ticket__main">
-                <p class="x-label">Self-drive</p>
-                <h3>Car</h3>
-                <dl class="x-rows">
-                  <div><dt>Pick up</dt><dd>Coimbatore Airport <small>Sat 26 Dec, 09:30</small></dd></div>
-                  <div><dt>Return</dt><dd>Coimbatore Airport <small>Wed 30 Dec, 19:00</small></dd></div>
-                  <div><dt>Car</dt><dd>7-seater, Ertiga or similar, preferred <small>For 5 people and bags</small></dd></div>
-                </dl>
-              </div>
-              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">🚗</span><span class="x-status x-status--confirm">To confirm</span></div>
-            </article>
-            <article class="x-ticket">
-              <div class="x-ticket__main">
-                <p class="x-label">Four nights</p>
-                <h3>Stays</h3>
-                <dl class="x-rows">
-                  <div><dt>Alleppey</dt><dd>Sat 26 &amp; Sun 27, 2 nights <span class="x-pend">Pending</span></dd></div>
-                  <div><dt>Munnar</dt><dd>Mon 28, 1 night <span class="x-pend">Pending</span></dd></div>
-                  <div><dt>Kochi</dt><dd>Edappally side, Tue 29, 1 night <span class="x-pend">Pending</span></dd></div>
-                </dl>
-              </div>
-              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">☾</span><span class="x-status x-status--book">To book</span></div>
-            </article>
-            <article class="x-ticket x-ticket--wide">
-              <div class="x-ticket__main">
-                <p class="x-label">Kuttanad backwaters</p>
-                <h3>Shikara</h3>
-                <dl class="x-rows">
-                  <div><dt>When</dt><dd>Sun 27 Dec, 07:00–10:00</dd></div>
-                  <div><dt>Where</dt><dd>Kuttanad</dd></div>
-                </dl>
-              </div>
-              <div class="x-ticket__stub"><span class="x-ticket__ic" aria-hidden="true">⛵</span><span class="x-status x-status--confirm">To confirm</span></div>
-            </article>
+        <section class="x-sec" id="passport">
+          <p class="x-eyebrow">Church passport</p>
+          <h2 class="x-h2">Twelve churches, <em>a stamp for each.</em></h2>
+          <p class="x-sub">Tap a church when we've been to stamp it Visited. Tap again to undo.</p>
+          <div class="x-passhead">
+            <div class="x-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="x-ring__bg" cx="32" cy="32" r="26" /><circle class="x-ring__fg" id="x-ringfg" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" /></svg><b id="x-ringn">0</b></div>
+            <p class="x-ringtxt" aria-live="polite"><b id="x-ringtxt">0 of 12 visited</b>Kerala pilgrimage, December 2026</p>
+          </div>
+          <div class="x-stamps" id="x-stamps">
+            <button class="x-sc" type="button" data-i="0" aria-pressed="false"><img src="church_01.jpg" alt="St Andrew's Basilica, Arthunkal" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="1" aria-pressed="false"><img src="church_02.jpg" alt="Kreupasanam Marian Shrine, Kalavoor" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="2" aria-pressed="false"><img src="church_03.jpg" alt="St Mary's Forane Church, Pulinkunnu" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="3" aria-pressed="false"><img src="church_04.jpg" alt="Mount Carmel Cathedral, Alappuzha" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="4" aria-pressed="false"><img src="church_05.jpg" alt="St Alphonsa Shrine, Bharananganam" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="5" aria-pressed="false"><img src="church_06.jpg" alt="St George Forane Church, Edappally" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="6" aria-pressed="false"><img src="church_07.jpg" alt="Vallarpadam Basilica" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="7" aria-pressed="false"><img src="church_08.jpg" alt="St Francis Church, Fort Kochi" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="8" aria-pressed="false"><img src="church_09.jpg" alt="Santa Cruz Cathedral Basilica, Fort Kochi" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="9" aria-pressed="false"><img src="church_10.jpg" alt="Malayattoor Kurisumudi, St Thomas Mount" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="10" aria-pressed="false"><img src="church_11.jpg" alt="Our Lady of Lourdes Metropolitan Cathedral, Thrissur" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
+            <button class="x-sc" type="button" data-i="11" aria-pressed="false"><img src="church_12.jpg" alt="Puthanpally Basilica, Thrissur" loading="lazy" /><span class="x-sc__t"></span><span class="x-sc__stamp" aria-hidden="true">Visited<em>Kerala</em>2026</span></button>
           </div>
         </section>
 
         <div class="x-orn" aria-hidden="true">✦</div>
 
+        <section class="x-sec" id="eat">
+          <p class="x-eyebrow">Eat &amp; shop</p>
+          <h2 class="x-h2">What to taste, <em>what to bring home.</em></h2>
+          <p class="x-sub">Tap a café, restaurant or shop to open it in Google Maps.</p>
+          <div class="x-tabs">
+            <div class="x-filters" role="tablist" aria-label="Eat and shop">
+              <button class="x-fbtn" type="button" role="tab" id="x-t-food" aria-controls="x-p-food" aria-selected="true">Must-try foods</button>
+              <button class="x-fbtn" type="button" role="tab" id="x-t-rest" aria-controls="x-p-rest" aria-selected="false" tabindex="-1">Cafés &amp; restaurants</button>
+              <button class="x-fbtn" type="button" role="tab" id="x-t-shop" aria-controls="x-p-shop" aria-selected="false" tabindex="-1">Shopping</button>
+            </div>
+            <div class="x-panel" role="tabpanel" id="x-p-food" aria-labelledby="x-t-food"><div class="x-foods" id="x-foods"></div></div>
+            <div class="x-panel" role="tabpanel" id="x-p-rest" aria-labelledby="x-t-rest" hidden><ul class="x-eats" id="x-rest"></ul></div>
+            <div class="x-panel" role="tabpanel" id="x-p-shop" aria-labelledby="x-t-shop" hidden><ul class="x-eats" id="x-shop"></ul></div>
+          </div>
+        </section>
+
+        <div class="x-orn" aria-hidden="true">✦</div>
+
+        <section class="x-sec" id="culture">
+          <p class="x-eyebrow">Kerala in a few lines</p>
+          <h2 class="x-h2">Stories to tell <em>on the drive.</em></h2>
+          <p class="x-sub">Swipe through.</p>
+          <div class="x-swipe" id="x-swipe" tabindex="0" aria-label="Kerala stories, swipe sideways"></div>
+          <div class="x-swnav"><button class="x-fbtn" type="button" id="x-swprev" aria-label="Previous story">←</button><button class="x-fbtn" type="button" id="x-swnext" aria-label="Next story">→</button></div>
+        </section>
+        <div class="x-orn" aria-hidden="true">✦</div>
+
         <section class="x-sec" id="sos">
           <p class="x-eyebrow">Stays &amp; SOS</p>
           <h2 class="x-h2">Help is <em>one tap away.</em></h2>
-          <p class="x-sub">Tap a number to call. Stays are listed under Bookings.</p>
+          <p class="x-sub">Tap a number to call. Stays are on the back of the boarding passes.</p>
           <div class="x-sos">
             <a class="x-call x-call--red" href="tel:112"><small>Emergency</small><b>112</b></a>
             <a class="x-call" href="tel:108"><small>Ambulance</small><b>108</b></a>
@@ -536,10 +666,9 @@
             <li><label><input type="checkbox" /><span>ID for all adults <small>Aadhaar or other photo ID, and Allen's ID</small></span></label></li>
             <li><label><input type="checkbox" /><span>Power banks in cabin bag only <small>Never in checked luggage; no use during the flight</small></span></label></li>
             <li><label><input type="checkbox" /><span>Modest clothes for churches</span></label></li>
-            <li><label><input type="checkbox" /><span>Comfortable shoes and a torch <small>For the Malayattoor night climb</small></span></label></li>
-            <li><label><input type="checkbox" /><span>Light jacket for Munnar</span></label></li>
+            <li><label><input type="checkbox" /><span>Comfortable shoes <small>For the Malayattoor climb</small></span></label></li>
             <li><label><input type="checkbox" /><span>Rain cover</span></label></li>
-            <li><label><input type="checkbox" /><span>Medicines and motion-sickness tablets <small>For the ghat roads</small></span></label></li>
+            <li><label><input type="checkbox" /><span>Medicines and motion-sickness tablets <small>For the long drives</small></span></label></li>
             <li><label><input type="checkbox" /><span>Cash <small>For small shops and parking</small></span></label></li>
           </ul>
         </section>
@@ -549,6 +678,16 @@
         <p class="x-foot__brand">Travel Kahani · Trip guided by Sushanth</p>
         <p class="x-ml" lang="ml">ദൈവത്തിന്റെ സ്വന്തം നാട്</p>
       </footer>
+      <div class="x-lb" id="x-lb" role="dialog" aria-modal="true" aria-label="Route map, zoomable">
+        <div class="x-lb__stage" id="x-lbstage"></div>
+        <div class="x-lb__bar">
+          <button type="button" data-z="in" aria-label="Zoom in">+</button>
+          <button type="button" data-z="out" aria-label="Zoom out">−</button>
+          <button type="button" data-z="reset" aria-label="Fit to screen">⤢</button>
+          <button type="button" data-z="close" aria-label="Close map">✕</button>
+        </div>
+        <p class="x-lb__tip">Pinch or scroll to zoom · drag to move</p>
+      </div>
     </div>
     <script src="app.js"></script>
     <script>
@@ -577,8 +716,9 @@
             b.classList.toggle("is-now", on);
             if (on) b.setAttribute("aria-current", "date"); else b.removeAttribute("aria-current");
           });
+          var inTrip = Date.now() >= Date.parse("2026-12-26T00:00:00+05:30") && Date.now() < Date.parse("2026-12-31T00:00:00+05:30");
           [].forEach.call(document.querySelectorAll(".x-day"), function (c) {
-            c.classList.toggle("is-today", c.id === "day-" + day);
+            c.classList.toggle("is-today", inTrip && c.id === "day-" + day);
           });
           var link = document.getElementById("x-today-link");
           if (link) link.setAttribute("href", "#day-" + (day || 5));
@@ -637,6 +777,1227 @@
             requestAnimationFrame(frame);
           })(0);
         }
+      })();
+    </script>
+    <script type="application/json" id="trip-data">{
+ "travellers": [
+  "Sushanth",
+  "Akhila",
+  "Sudheer Anna (Sudheer Kumar Ravela)",
+  "Raja Nikhila Akka (Raja Nikhila Ravela)",
+  "Allen Ravela (child)"
+ ],
+ "flights": [
+  {
+   "flight": "IndiGo 6E 6646",
+   "from": "HYD Hyderabad",
+   "to": "CJB Coimbatore",
+   "date": "Sat 26 Dec 2026",
+   "dep": "7:30 am",
+   "arr": "9:00 am",
+   "bag_drop_closes": "6:30 am",
+   "gate_closes": "7:05 am"
+  },
+  {
+   "flight": "IndiGo 6E 6307",
+   "from": "CJB Coimbatore",
+   "to": "HYD Hyderabad",
+   "date": "Wed 30 Dec 2026",
+   "dep": "9:30 pm",
+   "arr": "10:50 pm",
+   "bag_drop_closes": "8:30 pm",
+   "gate_closes": "9:05 pm"
+  }
+ ],
+ "pnr": "IB2V5Z",
+ "stays": [
+  {
+   "name": "Kudaram Lake View, Kuttanad",
+   "nights": "26 & 27 Dec"
+  },
+  {
+   "name": "Ernakulam hotel near Marine Drive (name to be added)",
+   "nights": "28 & 29 Dec"
+  }
+ ],
+ "car": "Self-drive Swift AMT; pick up Coimbatore Airport Sat 26 Dec 9:00 am; return at Coimbatore Airport by 6:50 pm Wed 30 Dec",
+ "days": [
+  {
+   "id": "d1",
+   "n": "01",
+   "date": "Saturday · 26 December 2026",
+   "title": "Hyderabad to the Backwaters",
+   "route": "Hyderabad → Coimbatore → Arthunkal → Kreupasanam → Kuttanad",
+   "weather": [
+    {
+     "place": "Hyderabad, dawn",
+     "temp": "15°C",
+     "note": "Cool & dry"
+    },
+    {
+     "place": "Coimbatore",
+     "temp": "29° / 19°C",
+     "note": "Sunny"
+    },
+    {
+     "place": "Alappuzha",
+     "temp": "30° / 24°C",
+     "note": "Humid, warm"
+    }
+   ],
+   "google_maps_route": "https://www.google.com/maps/dir/?api=1&origin=Coimbatore%20International%20Airport&destination=Kudaram%20Lake%20View%20Kainakary&waypoints=Hotel%20Aryaas%20Veg%20Paliyekkara%7CSt%20Andrew%27s%20Basilica%20Arthunkal%7CKreupasanam%20Marian%20Shrine%20Kalavoor&travelmode=driving",
+   "taste_of_the_day": "Karimeen and appam at the stay — ask in the afternoon so it's ready.",
+   "plan": [
+    {
+     "time": "3:30 am",
+     "title": "Wake up — Sushanth & Akhila",
+     "detail": "Macha Bolarum",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "3:50 am",
+     "title": "Wake up — Sudheer Anna, Raja Nikhila Akka & Allen",
+     "detail": "Turkayamjal",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "4:15 am",
+     "title": "Leave Macha Bolarum for the airport",
+     "detail": "About 50 km · 1 hour",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "4:35 am",
+     "title": "Leave Infant Jesus Shrine, Turkayamjal",
+     "detail": "About 28 km on the ORR · 35–40 min",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Infant%20Jesus%20Shrine%20Turkayamjal",
+     "kind": null
+    },
+    {
+     "time": "5:15 am",
+     "title": "Meet at RGIA Departures",
+     "detail": "Bag drop closes 6:30 am · gate closes 7:05 am",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Rajiv%20Gandhi%20International%20Airport%20Hyderabad",
+     "kind": "fly"
+    },
+    {
+     "time": "7:30 am",
+     "title": "IndiGo 6E 6646 · HYD → CJB",
+     "detail": "Lands 9:00 am",
+     "map_link": null,
+     "kind": "fly"
+    },
+    {
+     "time": "9:00 am",
+     "title": "Land at Coimbatore, collect the Swift AMT",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Coimbatore%20International%20Airport",
+     "kind": "go"
+    },
+    {
+     "time": "9:45 am",
+     "title": "Leave the airport",
+     "detail": "Towards Walayar and Kerala",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "10:35 am",
+     "title": "Fuel stop",
+     "detail": "Tamil Nadu side, before Walayar",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "12:35 – 1:20 pm",
+     "title": "Lunch · Hotel Aryaas Veg, Paliyekkara",
+     "detail": "Next to the toll plaza, NH544",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Hotel%20Aryaas%20Veg%20Paliyekkara",
+     "kind": "eat"
+    },
+    {
+     "time": "1:20 pm",
+     "title": "Drive to Arthunkal",
+     "detail": "About 102 km · 2 h 15 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "3:35 – 4:50 pm",
+     "title": "St Andrew's Basilica, Arthunkal",
+     "detail": "St Sebastian shrine and Rosary Park",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=St%20Andrew%27s%20Basilica%20Arthunkal",
+     "kind": "see"
+    },
+    {
+     "time": "5:15 – 6:05 pm",
+     "title": "Kreupasanam Marian Shrine, Kalavoor",
+     "detail": "14 km from Arthunkal",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Kreupasanam%20Marian%20Shrine%20Kalavoor",
+     "kind": "see"
+    },
+    {
+     "time": "6:45 pm",
+     "title": "Check in · Kudaram Lake View",
+     "detail": "Pallathuruthy, West Chennamkary · dinner at the stay",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Kudaram%20Lake%20View%20Kainakary",
+     "kind": "stay"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "n": "02",
+   "date": "Sunday · 27 December 2026",
+   "title": "Churches, Coir & the Backwaters",
+   "route": "Kuttanad → Pulinkunnu → Alappuzha → Kalavoor → Alappuzha Beach",
+   "weather": [
+    {
+     "place": "Alappuzha",
+     "temp": "30° / 24°C",
+     "note": "Warm, a passing shower"
+    },
+    {
+     "place": "Sunset",
+     "temp": "~6:10 pm",
+     "note": "Alappuzha Beach"
+    }
+   ],
+   "google_maps_route": "https://www.google.com/maps/dir/?api=1&origin=Kudaram%20Lake%20View%20Kainakary&destination=Vijaya%20Beach%20Park%20Alappuzha&waypoints=St%20Mary%27s%20Forane%20Church%20Pulinkunnu%7CAlappuzha%20boat%20jetty%7CInternational%20Coir%20Museum%20Kalavoor%7CMount%20Carmel%20Cathedral%20Alappuzha%7CAlappuzha%20Lighthouse&travelmode=driving",
+   "taste_of_the_day": "Karimeen pollichathu and duck roast — Kuttanad's Christmas table.",
+   "plan": [
+    {
+     "time": "7:30 am",
+     "title": "Breakfast at the stay",
+     "detail": "Appam & stew if they make it",
+     "map_link": null,
+     "kind": "eat"
+    },
+    {
+     "time": "8:30 am",
+     "title": "Drive to Pulinkunnu",
+     "detail": "9 km · 20 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "9:00 – 9:45 am",
+     "title": "St Mary's Forane Church (Valiyapally), Pulinkunnu",
+     "detail": "Built 1557, on the Pampa river",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=St%20Mary%27s%20Forane%20Church%20Pulinkunnu",
+     "kind": "see"
+    },
+    {
+     "time": "9:45 am",
+     "title": "Drive to Alappuzha",
+     "detail": "About 25 km · 40 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "10:30 am – 1:00 pm",
+     "title": "Kerala backwaters boat ride",
+     "detail": "2.5 hours through the canals, paddy and village life",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Alappuzha%20boat%20jetty",
+     "kind": "see"
+    },
+    {
+     "time": "1:00 – 2:00 pm",
+     "title": "Lunch in Alappuzha",
+     "detail": "Thaff or Kream Korner (opposite the Coir Museum)",
+     "map_link": null,
+     "kind": "eat"
+    },
+    {
+     "time": "2:20 – 3:05 pm",
+     "title": "International Coir Museum, Kalavoor",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=International%20Coir%20Museum%20Kalavoor",
+     "kind": "see"
+    },
+    {
+     "time": "3:25 – 3:55 pm",
+     "title": "Mount Carmel Cathedral, Alappuzha",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Mount%20Carmel%20Cathedral%20Alappuzha",
+     "kind": "see"
+    },
+    {
+     "time": "4:00 – 4:40 pm",
+     "title": "Alappuzha Lighthouse",
+     "detail": "Climb for the coastline view",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Alappuzha%20Lighthouse",
+     "kind": "see"
+    },
+    {
+     "time": "4:50 – 6:15 pm",
+     "title": "Alappuzha Beach, old pier & Vijaya Beach Park",
+     "detail": "Sunset on the sand",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Vijaya%20Beach%20Park%20Alappuzha",
+     "kind": "see"
+    },
+    {
+     "time": "6:30 – 7:30 pm",
+     "title": "Dinner in town",
+     "detail": "Chakara (rooftop) or Thaff",
+     "map_link": null,
+     "kind": "eat"
+    },
+    {
+     "time": "8:00 pm",
+     "title": "Back to the room at Kudaram",
+     "detail": "13 km · 30 min",
+     "map_link": null,
+     "kind": "stay"
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "n": "03",
+   "date": "Monday · 28 December 2026",
+   "title": "St Alphonsa, Edappally & Marine Drive",
+   "route": "Kuttanad → Bharananganam → Ernakulam → Edappally → Vallarpadam → Marine Drive",
+   "weather": [
+    {
+     "place": "Bharananganam",
+     "temp": "30° / 22°C",
+     "note": "Green and pleasant"
+    },
+    {
+     "place": "Ernakulam",
+     "temp": "31° / 23°C",
+     "note": "Sunset ~6:12 pm"
+    }
+   ],
+   "google_maps_route": "https://www.google.com/maps/dir/?api=1&origin=Kudaram%20Lake%20View%20Kainakary&destination=Marine%20Drive%20Kochi&waypoints=St%20Alphonsa%20Shrine%20Bharananganam%7CSt%20George%20Forane%20Church%20Edappally%7CVallarpadam%20Basilica&travelmode=driving",
+   "taste_of_the_day": "Grand Pavilion on MG Road for fish curry meals, or beef fry and parotta.",
+   "plan": [
+    {
+     "time": "8:45 am",
+     "title": "Check out of Kudaram",
+     "detail": "Drive 71 km to Bharananganam",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "10:30 – 11:30 am",
+     "title": "St Alphonsa Shrine & Tomb, Bharananganam",
+     "detail": "The tomb and the convent room where she lived",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=St%20Alphonsa%20Shrine%20Bharananganam",
+     "kind": "see"
+    },
+    {
+     "time": "11:30 am",
+     "title": "Drive to Ernakulam",
+     "detail": "71 km · about 2 hours with lunch",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "12:15 – 1:00 pm",
+     "title": "Lunch on the way",
+     "detail": "",
+     "map_link": null,
+     "kind": "eat"
+    },
+    {
+     "time": "2:00 pm",
+     "title": "Check in at the Ernakulam hotel",
+     "detail": "Park the car · rest till 3:30",
+     "map_link": null,
+     "kind": "stay"
+    },
+    {
+     "time": "3:30 pm",
+     "title": "Auto or cab to Edappally",
+     "detail": "10 km · 25 min · the car stays at the hotel",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "4:00 – 4:40 pm",
+     "title": "St George Syro-Malabar Forane Church, Edappally",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=St%20George%20Forane%20Church%20Edappally",
+     "kind": "see"
+    },
+    {
+     "time": "4:40 pm",
+     "title": "Cab to Vallarpadam",
+     "detail": "12 km · 30 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "5:10 – 5:45 pm",
+     "title": "Vallarpadam Basilica",
+     "detail": "Our Lady of Ransom",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Vallarpadam%20Basilica",
+     "kind": "see"
+    },
+    {
+     "time": "6:00 – 7:00 pm",
+     "title": "Marine Drive walkway & Rainbow Bridge",
+     "detail": "Sunset boat ride from the Marine Drive jetty",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Marine%20Drive%20Kochi",
+     "kind": "see"
+    },
+    {
+     "time": "7:00 – 8:30 pm",
+     "title": "Broadway market & dinner",
+     "detail": "Spices, chips, then walk back to the hotel",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Broadway%20Market%20Ernakulam",
+     "kind": "eat"
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "n": "04",
+   "date": "Tuesday · 29 December 2026",
+   "title": "A Full Day in Fort Kochi",
+   "route": "High Court Jetty → Fort Kochi → Mattancherry → Jew Town → Fort Kochi Beach",
+   "weather": [
+    {
+     "place": "Fort Kochi",
+     "temp": "31° / 23°C",
+     "note": "Sea breeze"
+    },
+    {
+     "place": "Sunset",
+     "temp": "~6:12 pm",
+     "note": "At the fishing nets"
+    }
+   ],
+   "google_maps_route": "https://www.google.com/maps/dir/?api=1&origin=High%20Court%20Water%20Metro%20Station%20Kochi&destination=Fort%20Kochi%20Beach&waypoints=Chinese%20Fishing%20Nets%20Fort%20Kochi%7CSt%20Francis%20Church%20Fort%20Kochi%7CSanta%20Cruz%20Cathedral%20Basilica%20Fort%20Kochi%7CIndo-Portuguese%20Museum%20Fort%20Kochi%7CMattancherry%20Palace%7CParadesi%20Synagogue%20Kochi&travelmode=driving",
+   "taste_of_the_day": "Kashi Art Café for coffee and chocolate cake; Fort House for fish molee by the water.",
+   "plan": [
+    {
+     "time": "7:30 am",
+     "title": "Auto to High Court Water Metro terminal",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=High%20Court%20Water%20Metro%20Station%20Kochi",
+     "kind": "go"
+    },
+    {
+     "time": "8:00 am",
+     "title": "Water Metro to Fort Kochi",
+     "detail": "About 20 min",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Fort%20Kochi%20Water%20Metro%20Terminal",
+     "kind": "go"
+    },
+    {
+     "time": "8:30 – 9:00 am",
+     "title": "Chinese fishing nets & beach front",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Chinese%20Fishing%20Nets%20Fort%20Kochi",
+     "kind": "see"
+    },
+    {
+     "time": "9:00 – 9:40 am",
+     "title": "St Francis Church",
+     "detail": "Vasco da Gama's first burial place",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=St%20Francis%20Church%20Fort%20Kochi",
+     "kind": "see"
+    },
+    {
+     "time": "9:50 – 10:35 am",
+     "title": "Santa Cruz Cathedral Basilica",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Santa%20Cruz%20Cathedral%20Basilica%20Fort%20Kochi",
+     "kind": "see"
+    },
+    {
+     "time": "10:45 – 11:30 am",
+     "title": "Indo-Portuguese Museum",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Indo-Portuguese%20Museum%20Fort%20Kochi",
+     "kind": "see"
+    },
+    {
+     "time": "11:30 am",
+     "title": "Auto to Mattancherry",
+     "detail": "",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "11:45 am – 12:30 pm",
+     "title": "Mattancherry (Dutch) Palace",
+     "detail": "Kerala murals",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Mattancherry%20Palace",
+     "kind": "see"
+    },
+    {
+     "time": "12:30 – 1:00 pm",
+     "title": "Paradesi Synagogue, Jew Town",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Paradesi%20Synagogue%20Kochi",
+     "kind": "see"
+    },
+    {
+     "time": "1:00 – 2:00 pm",
+     "title": "Lunch · Kayees Rahmathulla Café",
+     "detail": "Biryani — go early",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Kayees%20Rahmathulla%20Cafe%20Mattancherry",
+     "kind": "eat"
+    },
+    {
+     "time": "2:00 – 4:30 pm",
+     "title": "Shopping",
+     "detail": "Jew Town antiques & spices, Princess Street, café stop",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Princess%20Street%20Fort%20Kochi",
+     "kind": "see"
+    },
+    {
+     "time": "4:30 – 6:30 pm",
+     "title": "Fort Kochi beach & sunset at the nets",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Fort%20Kochi%20Beach",
+     "kind": "see"
+    },
+    {
+     "time": "6:30 – 7:30 pm",
+     "title": "Dinner in Fort Kochi",
+     "detail": "Fort House (waterfront)",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Fort%20House%20Restaurant%20Fort%20Kochi",
+     "kind": "eat"
+    },
+    {
+     "time": "7:45 pm",
+     "title": "Water Metro back to High Court",
+     "detail": "Auto to the hotel · rest",
+     "map_link": null,
+     "kind": "stay"
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "n": "05",
+   "date": "Wednesday · 30 December 2026",
+   "title": "The Mount, Thrissur & Home",
+   "route": "Ernakulam → Malayattoor → Thrissur → Coimbatore → Hyderabad",
+   "weather": [
+    {
+     "place": "Malayattoor, dawn",
+     "temp": "23°C",
+     "note": "Cool for the climb"
+    },
+    {
+     "place": "Thrissur",
+     "temp": "31° / 22°C",
+     "note": "Sunny"
+    },
+    {
+     "place": "Coimbatore",
+     "temp": "29° / 19°C",
+     "note": "Pleasant"
+    },
+    {
+     "place": "Hyderabad, night",
+     "temp": "~17°C",
+     "note": "Cool"
+    }
+   ],
+   "google_maps_route": "https://www.google.com/maps/dir/?api=1&origin=Malayattoor%20Kurisumudi&destination=Coimbatore%20International%20Airport&waypoints=Our%20Lady%20of%20Lourdes%20Metropolitan%20Cathedral%20Thrissur%7COur%20Lady%20of%20Dolours%20Basilica%20Thrissur%7CGedee%20Car%20Museum%20Coimbatore&travelmode=driving",
+   "taste_of_the_day": "Masala dosa and filter coffee at Hotel Bharath, Thrissur.",
+   "plan": [
+    {
+     "time": "5:45 am",
+     "title": "Check out, drive to Malayattoor",
+     "detail": "42 km · about 1 h 10 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "7:00 – 9:30 am",
+     "title": "Malayattoor Kurisumudi (St Thomas Mount)",
+     "detail": "Hill climb and time at the top",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Malayattoor%20Kurisumudi",
+     "kind": "see"
+    },
+    {
+     "time": "9:30 – 10:00 am",
+     "title": "Breakfast at the foothill",
+     "detail": "",
+     "map_link": null,
+     "kind": "eat"
+    },
+    {
+     "time": "10:00 am",
+     "title": "Drive to Thrissur",
+     "detail": "58 km · about 1 h 30 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "11:30 am – 12:10 pm",
+     "title": "Our Lady of Lourdes Metropolitan Cathedral",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Our%20Lady%20of%20Lourdes%20Metropolitan%20Cathedral%20Thrissur",
+     "kind": "see"
+    },
+    {
+     "time": "12:15 – 12:55 pm",
+     "title": "Puthanpally Basilica & Bible Tower",
+     "detail": "Our Lady of Dolours",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Our%20Lady%20of%20Dolours%20Basilica%20Thrissur",
+     "kind": "see"
+    },
+    {
+     "time": "12:55 – 1:30 pm",
+     "title": "Quick lunch · Hotel Bharath or Pathans",
+     "detail": "Pure veg, fast service",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Hotel%20Bharath%20Thrissur",
+     "kind": "eat"
+    },
+    {
+     "time": "1:30 pm",
+     "title": "Drive to Coimbatore via Walayar",
+     "detail": "121 km · about 2 h 45 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "4:15 – 5:30 pm",
+     "title": "Gedee Car Museum, Avinashi Road",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Gedee%20Car%20Museum%20Coimbatore",
+     "kind": "see"
+    },
+    {
+     "time": "5:30 pm",
+     "title": "Drive to the airport, refuel",
+     "detail": "8.5 km · 25 min",
+     "map_link": null,
+     "kind": "go"
+    },
+    {
+     "time": "by 6:50 pm",
+     "title": "Return the car at Coimbatore Airport",
+     "detail": "",
+     "map_link": "https://www.google.com/maps/search/?api=1&query=Coimbatore%20International%20Airport",
+     "kind": "go"
+    },
+    {
+     "time": "9:30 pm",
+     "title": "IndiGo 6E 6307 · CJB → HYD",
+     "detail": "Lands 10:50 pm",
+     "map_link": null,
+     "kind": "fly"
+    },
+    {
+     "time": "11:50 pm",
+     "title": "Home — Turkayamjal",
+     "detail": "About 35 min from RGIA after bags",
+     "map_link": null,
+     "kind": "stay"
+    },
+    {
+     "time": "12:15 am",
+     "title": "Home — Macha Bolarum",
+     "detail": "About 1 hour from RGIA after bags",
+     "map_link": null,
+     "kind": "stay"
+    }
+   ]
+  }
+ ],
+ "churches": [
+  {
+   "name": "St Andrew's Basilica",
+   "where": "Arthunkal",
+   "when": "Sat 26 · 3:35 pm",
+   "photo": "church_01.jpg"
+  },
+  {
+   "name": "Kreupasanam Marian Shrine",
+   "where": "Kalavoor",
+   "when": "Sat 26 · 5:15 pm",
+   "photo": "church_02.jpg"
+  },
+  {
+   "name": "St Mary's Forane Church (Valiyapally)",
+   "where": "Pulinkunnu",
+   "when": "Sun 27 · 9:00 am",
+   "photo": "church_03.jpg"
+  },
+  {
+   "name": "Mount Carmel Cathedral",
+   "where": "Alappuzha",
+   "when": "Sun 27 · 3:25 pm",
+   "photo": "church_04.jpg"
+  },
+  {
+   "name": "St Alphonsa Shrine & Tomb",
+   "where": "Bharananganam",
+   "when": "Mon 28 · 10:30 am",
+   "photo": "church_05.jpg"
+  },
+  {
+   "name": "St George Syro-Malabar Forane Church",
+   "where": "Edappally",
+   "when": "Mon 28 · 4:00 pm",
+   "photo": "church_06.jpg"
+  },
+  {
+   "name": "Vallarpadam Basilica",
+   "where": "Vallarpadam",
+   "when": "Mon 28 · 5:10 pm",
+   "photo": "church_07.jpg"
+  },
+  {
+   "name": "St Francis Church",
+   "where": "Fort Kochi",
+   "when": "Tue 29 · 9:00 am",
+   "photo": "church_08.jpg"
+  },
+  {
+   "name": "Santa Cruz Cathedral Basilica",
+   "where": "Fort Kochi",
+   "when": "Tue 29 · 9:50 am",
+   "photo": "church_09.jpg"
+  },
+  {
+   "name": "Malayattoor Kurisumudi (St Thomas Mount)",
+   "where": "Malayattoor",
+   "when": "Wed 30 · 7:00 am",
+   "photo": "church_10.jpg"
+  },
+  {
+   "name": "Our Lady of Lourdes Metropolitan Cathedral",
+   "where": "Thrissur",
+   "when": "Wed 30 · 11:30 am",
+   "photo": "church_11.jpg"
+  },
+  {
+   "name": "Puthanpally Basilica (Our Lady of Dolours)",
+   "where": "Thrissur",
+   "when": "Wed 30 · 12:15 pm",
+   "photo": "church_12.jpg"
+  }
+ ],
+ "places": [
+  {
+   "num": 1,
+   "name": "Coimbatore Airport",
+   "type": "Start & end",
+   "day": "Day 1 · 5"
+  },
+  {
+   "num": 2,
+   "name": "Hotel Aryaas, Paliyekkara",
+   "type": "Lunch",
+   "day": "Day 1"
+  },
+  {
+   "num": 3,
+   "name": "St Andrew's Basilica, Arthunkal",
+   "type": "Church",
+   "day": "Day 1"
+  },
+  {
+   "num": 4,
+   "name": "Kreupasanam Marian Shrine, Kalavoor",
+   "type": "Church",
+   "day": "Day 1"
+  },
+  {
+   "num": 5,
+   "name": "Kudaram Lake View, Kuttanad",
+   "type": "Stay · 2 nights",
+   "day": "Day 1 – 3"
+  },
+  {
+   "num": 6,
+   "name": "St Mary's Forane Church, Pulinkunnu",
+   "type": "Church",
+   "day": "Day 2"
+  },
+  {
+   "num": 7,
+   "name": "Alappuzha backwaters ride",
+   "type": "Boat",
+   "day": "Day 2"
+  },
+  {
+   "num": 8,
+   "name": "International Coir Museum, Kalavoor",
+   "type": "Museum",
+   "day": "Day 2"
+  },
+  {
+   "num": 9,
+   "name": "Mount Carmel Cathedral, Alappuzha",
+   "type": "Church",
+   "day": "Day 2"
+  },
+  {
+   "num": 10,
+   "name": "Alappuzha Lighthouse",
+   "type": "Landmark",
+   "day": "Day 2"
+  },
+  {
+   "num": 11,
+   "name": "Alappuzha Beach & Vijaya Beach Park",
+   "type": "Beach",
+   "day": "Day 2"
+  },
+  {
+   "num": 12,
+   "name": "St Alphonsa Shrine, Bharananganam",
+   "type": "Church",
+   "day": "Day 3"
+  },
+  {
+   "num": 13,
+   "name": "Ernakulam hotel & Marine Drive",
+   "type": "Stay · 2 nights",
+   "day": "Day 3 – 5"
+  },
+  {
+   "num": 14,
+   "name": "St George Forane Church, Edappally",
+   "type": "Church",
+   "day": "Day 3"
+  },
+  {
+   "num": 15,
+   "name": "Vallarpadam Basilica",
+   "type": "Church",
+   "day": "Day 3"
+  },
+  {
+   "num": 16,
+   "name": "Fort Kochi — St Francis, Santa Cruz, fishing nets, museum",
+   "type": "Churches & sights",
+   "day": "Day 4"
+  },
+  {
+   "num": 17,
+   "name": "Mattancherry Palace & Jew Town",
+   "type": "Palace & market",
+   "day": "Day 4"
+  },
+  {
+   "num": 18,
+   "name": "Malayattoor Kurisumudi",
+   "type": "Church · hill climb",
+   "day": "Day 5"
+  },
+  {
+   "num": 19,
+   "name": "Our Lady of Lourdes Cathedral, Thrissur",
+   "type": "Church",
+   "day": "Day 5"
+  },
+  {
+   "num": 20,
+   "name": "Puthanpally Basilica & Bible Tower, Thrissur",
+   "type": "Church",
+   "day": "Day 5"
+  },
+  {
+   "num": 21,
+   "name": "Gedee Car Museum, Coimbatore",
+   "type": "Museum",
+   "day": "Day 5"
+  }
+ ],
+ "foods": [
+  {
+   "name": "Karimeen pollichathu",
+   "malayalam": "കരിമീൻ പൊള്ളിച്ചത്",
+   "what": "Pearl-spot fish roasted in banana leaf."
+  },
+  {
+   "name": "Appam & stew",
+   "malayalam": "അപ്പം & സ്റ്റ്യൂ",
+   "what": "Lacy rice hoppers with mild coconut stew."
+  },
+  {
+   "name": "Tharavu roast",
+   "malayalam": "താറാവ് റോസ്റ്റ്",
+   "what": "Spiced Kuttanad duck roast."
+  },
+  {
+   "name": "Puttu & kadala",
+   "malayalam": "പുട്ട് കടല",
+   "what": "Steamed rice cylinders with black chickpea curry."
+  },
+  {
+   "name": "Kerala sadya",
+   "malayalam": "സദ്യ",
+   "what": "Vegetarian feast on a banana leaf."
+  },
+  {
+   "name": "Pazham pori",
+   "malayalam": "പഴംപൊരി",
+   "what": "Banana fritters with evening chai."
+  }
+ ],
+ "restaurants": [
+  {
+   "area": "Alappuzha",
+   "place": "Thaff",
+   "order": "Fish curry meals, prawn roast, biryani",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Thaff%20Restaurant%20Alappuzha"
+  },
+  {
+   "area": "Alappuzha",
+   "place": "Chakara (rooftop)",
+   "order": "Karimeen, seafood — book ahead",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Chakara%20Restaurant%20Raheem%20Residency%20Alappuzha"
+  },
+  {
+   "area": "Kalavoor",
+   "place": "Kream Korner Garden",
+   "order": "Kerala & Chinese, kids' park, opposite the Coir Museum",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Kream%20Korner%20Garden%20Restaurant%20Kalavoor"
+  },
+  {
+   "area": "Fort Kochi",
+   "place": "Kashi Art Café",
+   "order": "Breakfast, coffee, chocolate cake",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Kashi%20Art%20Cafe%20Fort%20Kochi"
+  },
+  {
+   "area": "Fort Kochi",
+   "place": "Fort House",
+   "order": "Karimeen pollichathu, fish molee by the water",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Fort%20House%20Restaurant%20Fort%20Kochi"
+  },
+  {
+   "area": "Mattancherry",
+   "place": "Kayees Rahmathulla Café",
+   "order": "Mutton or chicken biryani — go early",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Kayees%20Rahmathulla%20Cafe%20Mattancherry"
+  },
+  {
+   "area": "Fort Kochi",
+   "place": "Loafer's Corner",
+   "order": "Coffee and snacks on a balcony over Princess Street",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Loafer%27s%20Corner%20Fort%20Kochi"
+  },
+  {
+   "area": "Ernakulam",
+   "place": "Grand Pavilion",
+   "order": "Fish curry meals, beef fry & parotta",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Grand%20Pavilion%20Restaurant%20MG%20Road%20Ernakulam"
+  },
+  {
+   "area": "Edappally",
+   "place": "Paragon, Lulu Mall",
+   "order": "Malabar biryani, elaneer pudding",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Paragon%20Restaurant%20Lulu%20Mall%20Kochi"
+  },
+  {
+   "area": "Edappally",
+   "place": "Dhe Puttu",
+   "order": "Every kind of puttu — fun for kids",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Dhe%20Puttu%20Edappally"
+  },
+  {
+   "area": "Thrissur",
+   "place": "Hotel Bharath",
+   "order": "Masala dosa, sadya, filter coffee (pure veg)",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Hotel%20Bharath%20Thrissur"
+  },
+  {
+   "area": "Thrissur",
+   "place": "Hotel Pathans",
+   "order": "Curd vada, dosa, meals (pure veg)",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Hotel%20Pathans%20Thrissur"
+  }
+ ],
+ "shopping": [
+  {
+   "area": "Alappuzha",
+   "shop": "Coirfed showroom & Coir Museum shop",
+   "buy": "Coir door mats, bath mats, coir crafts",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Coirfed%20Showroom%20Alappuzha"
+  },
+  {
+   "area": "Jew Town, Mattancherry",
+   "shop": "Crafters, spice shops",
+   "buy": "Antiques, brass urulis & lamps, spices, tea",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Crafters%20Jew%20Town%20Mattancherry"
+  },
+  {
+   "area": "Princess Street, Fort Kochi",
+   "shop": "Boutiques & curio shops",
+   "buy": "Kathakali masks, art, souvenirs",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Princess%20Street%20Fort%20Kochi"
+  },
+  {
+   "area": "Broadway, Ernakulam",
+   "shop": "Old market lanes",
+   "buy": "Cardamom, pepper, tea, banana chips",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Broadway%20Market%20Ernakulam"
+  },
+  {
+   "area": "MG Road, Ernakulam",
+   "shop": "Seematti · Jayalakshmi",
+   "buy": "Kasavu sarees, set-mundu",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Seematti%20MG%20Road%20Ernakulam"
+  },
+  {
+   "area": "Any Hantex store",
+   "shop": "Kerala govt handloom",
+   "buy": "Authentic cotton kasavu",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Hantex%20showroom%20Ernakulam"
+  },
+  {
+   "area": "Thrissur",
+   "shop": "Kalyan Silks, Round North",
+   "buy": "Kerala sarees, kasavu",
+   "map_link": "https://www.google.com/maps/search/?api=1&query=Kalyan%20Silks%20Thrissur%20Round%20North"
+  }
+ ],
+ "culture": [
+  {
+   "title": "Chinese fishing nets",
+   "text": "Fort Kochi's giant cantilevered nets are dated to around 1350–1450 and credited to traders from the court of Zheng He."
+  },
+  {
+   "title": "Vasco da Gama",
+   "text": "He died in Kochi on Christmas Eve 1524 and was first buried in St Francis Church."
+  },
+  {
+   "title": "St Thomas & Malayattoor",
+   "text": "Tradition holds St Thomas the Apostle prayed on the Malayattoor hilltop; pilgrims still climb it."
+  },
+  {
+   "title": "Christmas in Kerala",
+   "text": "Paper star lanterns — nakshatram — glow outside every Christian home, and plum cake is shared everywhere. India's first was baked in Thalassery in 1883."
+  },
+  {
+   "title": "Kasavu",
+   "text": "The cream-and-gold handloom saree and mundu worn for every festival."
+  },
+  {
+   "title": "Snake boats",
+   "text": "Chundan vallam — over 100 ft long, rowed by dozens — race on Alappuzha's waters each August."
+  }
+ ]
+}</script>
+    <script>
+      (function () {
+        var D = JSON.parse(document.getElementById("trip-data").textContent);
+        var IST = 330 * 60000;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function $(id) { return document.getElementById(id); }
+        function all(sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); }
+        function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+        function istNow() { var d = new Date(Date.now() + IST); return { key: d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(), min: d.getUTCHours() * 60 + d.getUTCMinutes() }; }
+        function tripDay() { var k = istNow().key; return k >= 20261226 && k <= 20261230 ? k - 20261225 : 0; }
+        function go(el) { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+        function link(href, text) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
+
+        /* boarding passes: tap to flip */
+        all(".x-pass").forEach(function (p) {
+          function flip() {
+            var on = !p.classList.contains("is-flipped");
+            p.classList.toggle("is-flipped", on);
+            p.setAttribute("aria-pressed", String(on));
+            p.querySelector(".x-pass__front").setAttribute("aria-hidden", String(on));
+            p.querySelector(".x-pass__back").setAttribute("aria-hidden", String(!on));
+          }
+          p.addEventListener("click", flip);
+          p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+        });
+
+        /* places list with day filter */
+        function placeDays(s) {
+          var n = (s.match(/\d+/g) || []).map(Number);
+          if (/[–-]/.test(s) && n.length === 2) { var r = []; for (var i = n[0]; i <= n[1]; i++) r.push(i); return r; }
+          return n;
+        }
+        $("x-places").innerHTML = D.places.map(function (p) {
+          return '<li data-days=" ' + placeDays(p.day).join(" ") + ' "><b>' + esc(p.num) + "</b><span>" + esc(p.name) + "</span><small>" + esc(p.type) + " · <i>" + esc(p.day) + "</i></small></li>";
+        }).join("");
+        all("#x-placefilter .x-fbtn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var f = b.getAttribute("data-f");
+            all("#x-placefilter .x-fbtn").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+            all("#x-places li").forEach(function (li) { li.hidden = f !== "0" && li.getAttribute("data-days").indexOf(" " + f + " ") < 0; });
+          });
+        });
+
+        /* full-screen zoomable map */
+        var lb = $("x-lb"), stage = $("x-lbstage"), img = $("x-mapimg"), mbtn = $("x-mapbtn"), hint = mbtn.querySelector(".x-mapbtn__hint");
+        var NW = 1195, NH = 1600, s = 1, tx = 0, ty = 0, minS = 1;
+        function apply() { img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")"; }
+        function clampT() {
+          var W = stage.clientWidth, H = stage.clientHeight, w = NW * s, h = NH * s;
+          tx = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, tx));
+          ty = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, ty));
+        }
+        function fit() { minS = Math.min(stage.clientWidth / NW, stage.clientHeight / NH); s = minS; clampT(); apply(); }
+        function zoomAt(ns, px, py) {
+          ns = Math.max(minS, Math.min(minS * 6, ns));
+          var lx = (px - tx) / s, ly = (py - ty) / s;
+          s = ns; tx = px - s * lx; ty = py - s * ly; clampT(); apply();
+        }
+        function openMap() { stage.appendChild(img); lb.classList.add("is-open"); document.body.style.overflow = "hidden"; fit(); lb.querySelector('[data-z="close"]').focus(); }
+        function closeMap() { lb.classList.remove("is-open"); document.body.style.overflow = ""; img.style.transform = ""; mbtn.insertBefore(img, hint); mbtn.focus(); }
+        mbtn.addEventListener("click", openMap);
+        all(".x-lb__bar button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var z = b.getAttribute("data-z"), cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
+            if (z === "in") zoomAt(s * 1.6, cx, cy);
+            else if (z === "out") zoomAt(s / 1.6, cx, cy);
+            else if (z === "reset") fit();
+            else closeMap();
+          });
+        });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("is-open")) closeMap(); });
+        window.addEventListener("resize", function () { if (lb.classList.contains("is-open")) fit(); });
+        var pts = {}, pinch = null;
+        function ptList() { return Object.keys(pts).map(function (k) { return pts[k]; }); }
+        stage.addEventListener("pointerdown", function (e) { try { stage.setPointerCapture(e.pointerId); } catch (err) {} pts[e.pointerId] = { x: e.clientX, y: e.clientY }; pinch = null; stage.classList.add("is-drag"); });
+        stage.addEventListener("pointermove", function (e) {
+          var prev = pts[e.pointerId]; if (!prev) return;
+          pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+          var a = ptList();
+          if (a.length === 1) { tx += e.clientX - prev.x; ty += e.clientY - prev.y; clampT(); apply(); }
+          else if (a.length >= 2) {
+            var r = stage.getBoundingClientRect();
+            var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), cx = (a[0].x + a[1].x) / 2 - r.left, cy = (a[0].y + a[1].y) / 2 - r.top;
+            if (pinch) { tx += cx - pinch.cx; ty += cy - pinch.cy; zoomAt(s * d / pinch.d, cx, cy); }
+            pinch = { d: d, cx: cx, cy: cy };
+          }
+        });
+        function lift(e) { delete pts[e.pointerId]; pinch = null; if (!ptList().length) stage.classList.remove("is-drag"); }
+        stage.addEventListener("pointerup", lift);
+        stage.addEventListener("pointercancel", lift);
+        stage.addEventListener("wheel", function (e) { e.preventDefault(); var r = stage.getBoundingClientRect(); zoomAt(s * Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+        stage.addEventListener("dblclick", function (e) { var r = stage.getBoundingClientRect(); zoomAt(s > minS * 1.5 ? minS : s * 2.5, e.clientX - r.left, e.clientY - r.top); });
+
+        /* day by day */
+        var ICON = { go: "🚗", see: "📍", eat: "🍽", stay: "☾", fly: "✈" };
+        var KLABEL = { go: "Travel", see: "Visit", eat: "Food", stay: "Stay", fly: "Flight" };
+        function one(str) { var m = /(\d{1,2}):(\d{2})\s*(am|pm)?/i.exec(str); return m ? { h: +m[1], m: +m[2], p: m[3] ? m[3].toLowerCase() : null } : null; }
+        function toMin(o, p) { var h = o.h % 12; if ((o.p || p) === "pm") h += 12; return h * 60 + o.m; }
+        function range(t) {
+          var parts = t.split(/\s[–-]\s/), a = one(parts[0]), b = parts[1] ? one(parts[1]) : null;
+          if (!a) return null;
+          var end = b ? toMin(b, null) : null, start = toMin(a, b ? b.p : null);
+          if (!a.p && end != null && start > end) start -= 720;
+          return { start: start, end: end };
+        }
+        D.days.forEach(function (day, i) {
+          var art = $("day-" + (i + 1)); if (!art) return;
+          var off = 0, prev = -1;
+          var items = day.plan.map(function (it) {
+            var r = range(it.time) || { start: prev, end: null };
+            if (r.start + off < prev - 120) off += 1440;
+            var st = r.start + off, en = r.end == null ? "" : r.end + off;
+            if (en !== "" && en < st) en += 1440;
+            prev = st;
+            var k = ICON[it.kind] ? it.kind : "go";
+            var title = it.map_link ? link(it.map_link, it.title) : esc(it.title);
+            return '<li class="x-item" data-s="' + st + '" data-e="' + en + '">' +
+              '<span class="x-item__ic" role="img" aria-label="' + KLABEL[k] + '">' + ICON[k] + "</span>" +
+              '<div class="x-item__body"><p class="x-item__time"><span>' + esc(it.time) + '</span><span class="x-tag x-tag--now">Now</span><span class="x-tag x-tag--next">Next</span></p>' +
+              '<p class="x-item__title">' + title + "</p>" +
+              (it.detail ? '<p class="x-item__detail">' + esc(it.detail) + "</p>" : "") + "</div>" +
+              '<button class="x-tick" type="button" aria-pressed="false" aria-label="Done: ' + esc(it.title) + '"></button></li>';
+          }).join("");
+          art.querySelector(".x-day__fill").innerHTML =
+            '<div class="x-day__head"><p class="x-eyebrow">Day ' + esc(day.n) + " · " + esc(day.date) + "</p>" +
+            "<h3>" + esc(day.title) + "</h3>" +
+            '<p class="x-day__route">' + esc(day.route) + "</p>" +
+            '<div class="x-day__wx">' + day.weather.map(function (w) { return '<span class="x-chip">' + esc(w.place) + " <b>" + esc(w.temp) + "</b> " + esc(w.note) + "</span>"; }).join("") + "</div>" +
+            '<p class="x-day__go"><a class="x-gbtn" href="' + esc(day.google_maps_route) + '" target="_blank" rel="noopener">Open today\u2019s route in Google Maps <span aria-hidden="true">↗</span></a></p></div>' +
+            '<ol class="x-plan">' + items + "</ol>" +
+            '<div class="x-taste"><span aria-hidden="true">🍛</span><p><b>Taste of the day</b>' + esc(day.taste_of_the_day) + "</p></div>";
+        });
+        document.addEventListener("click", function (e) {
+          var t = e.target.closest && e.target.closest(".x-tick"); if (!t) return;
+          var on = t.getAttribute("aria-pressed") !== "true";
+          t.setAttribute("aria-pressed", String(on));
+          t.closest(".x-item").classList.toggle("is-done", on);
+        });
+        function updateNow() {
+          all(".x-item.is-now, .x-item.is-next").forEach(function (li) { li.classList.remove("is-now", "is-next"); });
+          var td = tripDay(); if (!td) return;
+          var now = istNow().min, items = all("#day-" + td + " .x-item"), cur = -1;
+          items.forEach(function (li, i) { if (+li.getAttribute("data-s") <= now) cur = i; });
+          if (cur >= 0) {
+            var li = items[cur], e = li.getAttribute("data-e"), endAt = e === "" ? +li.getAttribute("data-s") + 60 : +e;
+            if (cur < items.length - 1 || now <= endAt) li.classList.add("is-now");
+          }
+          if (items[cur + 1]) items[cur + 1].classList.add("is-next");
+        }
+        updateNow();
+        setInterval(updateNow, 30000);
+
+        /* sticky day switcher */
+        var sw = all("#x-switch .x-fbtn"), td = tripDay();
+        function setActive(n) { sw.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-day") === n)); }); }
+        var startDay = td || (istNow().key < 20261226 ? 1 : 5);
+        setActive(startDay);
+        if (td) sw[td - 1].classList.add("is-today");
+        sw.forEach(function (b) { b.addEventListener("click", function () { var n = +b.getAttribute("data-day"); setActive(n); go($("day-" + n)); }); });
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { if (en.isIntersecting) setActive(+en.target.id.slice(4)); });
+          }, { rootMargin: "-35% 0px -60% 0px" });
+          all(".x-day").forEach(function (a) { io.observe(a); });
+        }
+        var todayLink = $("x-today-link");
+        if (todayLink) todayLink.addEventListener("click", function (e) { e.preventDefault(); var n = tripDay() || (istNow().key < 20261226 ? 1 : 5); setActive(n); go($("day-" + n)); });
+
+        /* church passport */
+        var C = 2 * Math.PI * 26, cards = all(".x-sc");
+        cards.forEach(function (c, i) {
+          var ch = D.churches[i]; if (!ch) return;
+          c.querySelector(".x-sc__t").innerHTML = "<b>" + esc(ch.name) + "</b><span>" + esc(ch.where) + "</span><i>" + esc(ch.when) + "</i>";
+          c.addEventListener("click", function () {
+            var on = !c.classList.contains("is-visited");
+            c.classList.toggle("is-visited", on);
+            c.setAttribute("aria-pressed", String(on));
+            var n = all(".x-sc.is-visited").length;
+            $("x-ringfg").setAttribute("stroke-dashoffset", (C * (1 - n / cards.length)).toFixed(2));
+            $("x-ringn").textContent = n;
+            $("x-ringtxt").textContent = n + " of " + cards.length + " visited";
+          });
+        });
+
+        /* eat & shop */
+        $("x-foods").innerHTML = D.foods.map(function (f) { return '<article class="x-food"><h3>' + esc(f.name) + '</h3><p class="x-ml" lang="ml">' + esc(f.malayalam) + "</p><p>" + esc(f.what) + "</p></article>"; }).join("");
+        $("x-rest").innerHTML = D.restaurants.map(function (r) { return "<li><small>" + esc(r.area) + "</small>" + link(r.map_link, r.place) + "<span>" + esc(r.order) + "</span></li>"; }).join("");
+        $("x-shop").innerHTML = D.shopping.map(function (r) { return "<li><small>" + esc(r.area) + "</small>" + link(r.map_link, r.shop) + "<span>" + esc(r.buy) + "</span></li>"; }).join("");
+        var tabs = all('#eat [role="tab"]');
+        function pick(t) {
+          tabs.forEach(function (o) {
+            var on = o === t;
+            o.setAttribute("aria-selected", String(on));
+            o.tabIndex = on ? 0 : -1;
+            $(o.getAttribute("aria-controls")).hidden = !on;
+          });
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () { pick(t); });
+          t.addEventListener("keydown", function (e) {
+            var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+            var n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
+          });
+        });
+
+        /* culture cards */
+        var swipe = $("x-swipe");
+        swipe.innerHTML = D.culture.map(function (c, i) { return '<article class="x-cult"><span aria-hidden="true">' + (i < 9 ? "0" : "") + (i + 1) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.text) + "</p></article>"; }).join("");
+        function step(d) { var card = swipe.querySelector(".x-cult"); swipe.scrollBy({ left: d * (card ? card.offsetWidth + 14 : 300), behavior: reduce ? "auto" : "smooth" }); }
+        $("x-swprev").addEventListener("click", function () { step(-1); });
+        $("x-swnext").addEventListener("click", function () { step(1); });
       })();
     </script>
   </body>
