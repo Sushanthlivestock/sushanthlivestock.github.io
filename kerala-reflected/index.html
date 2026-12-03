@@ -535,7 +535,7 @@
           <p class="x-sub">Tap the map to open it full screen. Pinch or scroll to zoom, drag to move.</p>
           <div class="x-mapwrap">
             <button class="x-mapbtn" id="x-mapbtn" type="button" aria-label="Open the route map full screen">
-              <img id="x-mapimg" src="route_map_mural.jpg" alt="Route map in a Kerala mural frame: a loop from Coimbatore down to Alappuzha and Kuttanad, up through Kochi and Thrissur, with numbered pins for each stop" />
+              <img id="x-mapimg" src="route-map-v2.jpg" width="1195" height="1600" decoding="async" alt="Route map in a Kerala mural frame: a loop from Coimbatore down to Alappuzha and Kuttanad, up through Kochi and Thrissur, with numbered pins for each stop" />
               <span class="x-mapbtn__hint" aria-hidden="true">⤢ Tap to zoom</span>
             </button>
             <div>
@@ -1831,7 +1831,8 @@
         });
 
         /* full-screen zoomable map */
-        var lb = $("x-lb"), stage = $("x-lbstage"), img = $("x-mapimg"), mbtn = $("x-mapbtn"), hint = mbtn.querySelector(".x-mapbtn__hint");
+        var lb = $("x-lb"), stage = $("x-lbstage"), thumb = $("x-mapimg"), mbtn = $("x-mapbtn"), hint = mbtn.querySelector(".x-mapbtn__hint");
+        var img = new Image(); img.src = "route-map-v2.jpg"; img.alt = thumb.alt; img.draggable = false; stage.appendChild(img);
         var NW = 1195, NH = 1600, s = 1, tx = 0, ty = 0, minS = 1;
         function apply() { img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")"; }
         function clampT() {
@@ -1845,8 +1846,8 @@
           var lx = (px - tx) / s, ly = (py - ty) / s;
           s = ns; tx = px - s * lx; ty = py - s * ly; clampT(); apply();
         }
-        function openMap() { stage.appendChild(img); lb.classList.add("is-open"); document.body.style.overflow = "hidden"; fit(); lb.querySelector('[data-z="close"]').focus(); }
-        function closeMap() { lb.classList.remove("is-open"); document.body.style.overflow = ""; img.style.transform = ""; mbtn.insertBefore(img, hint); mbtn.focus(); }
+        function openMap() { lb.classList.add("is-open"); document.body.style.overflow = "hidden"; fit(); lb.querySelector('[data-z="close"]').focus(); }
+        function closeMap() { lb.classList.remove("is-open"); document.body.style.overflow = ""; mbtn.focus(); }
         mbtn.addEventListener("click", openMap);
         all(".x-lb__bar button").forEach(function (b) {
           b.addEventListener("click", function () {
