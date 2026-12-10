@@ -16,15 +16,13 @@ const UI = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- saves ----------
-  const IDX = 'skyhub_index_v1', PREF = 'skyhub_prefs_v1';
+  const PREF = 'skyhub_prefs_v1';
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
-  function index() { return ls(IDX) || []; }
   let S = null;
   let prefs = Object.assign({ lang: 'en', music: 0.6, sfx: 0.8, mute: false }, ls(PREF) || {});
   LANG = prefs.lang;
-  function save() { if (!S) return; S.saved = Date.now(); ls('skyhub_save_' + S.name, S); const ix = index(); if (!ix.includes(S.name)) { ix.push(S.name); ls(IDX, ix); } }
-  function loadSave(n) { const s = ls('skyhub_save_' + n); return s ? migrate(s) : null; }
-  function delSave(n) { ls('skyhub_save_' + n, null); ls(IDX, index().filter(x => x !== n)); }
+  // the save lives online under the signed-in manager, cached on this device
+  function save(now) { if (!S || !Cloud.user) return; S.saved = Date.now(); Cloud.persist(S, now === true); }
   function newSave(name, diff) {
     return migrate({
       v: 1, name, diff, cash: 1000000, airport: 0, day: 1, unlocked: 1, rating: 3.2, stars: {}, week: [], album: ['a00'], trophies: {},
@@ -101,44 +99,117 @@ const UI = (() => {
     const o = { rev: Math.round(rev), fuel: Math.round(fuel), fees: Math.round(fees), crew, lease }; o.profit = o.rev - o.fuel - o.fees - o.crew - o.lease; return o;
   }
 
-  // ---------- title ----------
+  // ---------- title / managers ----------
+  function busyBtn(b, on) { if (on) { b.dataset.l = b.textContent; b.textContent = '⏳ ' + T('working'); b.setAttribute('disabled', 'true'); } else { b.removeAttribute('disabled'); if (b.dataset.l) b.textContent = b.dataset.l; } }
+  function errBox() { return h('div', { cls: 'err', role: 'alert' }); }
+  function sayErr(box, key) { box.textContent = key ? '⚠️ ' + T(key) : ''; if (key) { SFX.play('deny'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); } }
+  function pwField(ph, auto) {
+    const inp = h('input', { type: 'password', maxlength: '64', placeholder: ph, autocomplete: auto, autocapitalize: 'off', spellcheck: 'false' });
+    const eye = h('button', { cls: 'eye', type: 'button', 'aria-label': T('showPw'), onclick: () => { const sh = inp.type === 'password'; inp.type = sh ? 'text' : 'password'; eye.textContent = sh ? '🙈' : '👁️'; inp.focus(); } }, '👁️');
+    const w = h('div', { cls: 'pwrap' }, inp, eye); w.input = inp; return w;
+  }
+  function nameField(val) { return h('input', { type: 'text', maxlength: '16', placeholder: T('mgrName'), autocomplete: 'username', autocapitalize: 'off', spellcheck: 'false', value: val || null }); }
   function title() {
-    G.stop(); hudOff(); SFX.music('menu'); SFX.loop('amb', false); S = null; applySettings();
-    const ix = index();
-    const list = ix.length ? ix.map(n => { const s = loadSave(n); if (!s) return null; const ap = AIRPORTS[s.airport];
-      return h('div', { cls: 'card slot' }, h('div', { cls: 'info' }, h('div', { cls: 'nm' }, '👤 ' + s.name), h('div', { cls: 'meta' }, `✈️ ${apName(ap)} · ${T('day')} ${s.day} · ⭐ ${totalStars(s)} · ${inr(s.cash)}`), h('div', { cls: 'meta' }, rankName(rankOf(s)) + (s.diff === 'easy' ? ' · 🧸 ' + T('easy') : ''))),
-        h('div', null, h('button', { cls: 'btn sm', onclick: () => openSave(n) }, '▶ ' + T('cont')), h('button', { cls: 'btn sm red', style: 'margin-top:6px', onclick: () => confirmDel(n) }, '🗑 ' + T('del'))));
-    }).filter(Boolean) : [h('div', { cls: 'card', style: 'text-align:center;font-weight:800' }, T('noMgr'))];
+    G.stop(); hudOff(); SFX.music('menu'); SFX.loop('amb', false); S = null; G.S = null; applySettings();
+    const u = Cloud.user, olds = Cloud.oldSaves();
+    const acct = u ? [
+      h('div', { cls: 'card signed' }, h('div', { cls: 'muted' }, T('signedAs')), h('div', { cls: 'nm' }, '👤 ' + u.name),
+        !Cloud.online ? h('div', { cls: 'muted' }, '📴 ' + T('offline')) : null,
+        h('button', { cls: 'btn gold', onclick: openMine }, '▶ ' + T('cont')),
+        h('div', { cls: 'row' }, h('button', { cls: 'btn ghost sm', onclick: () => doSignOut(title) }, '🚪 ' + T('signOut')), h('button', { cls: 'btn blue sm', onclick: () => doSignOut(signInScr) }, '🔄 ' + T('switchMgr'))))
+    ] : [
+      h('button', { cls: 'btn gold', onclick: () => signInScr() }, '🔑 ' + T('signIn')),
+      h('button', { cls: 'btn', onclick: () => newMgr() }, '＋ ' + T('newMgr')),
+      h('div', { cls: 'muted', style: 'text-align:center;margin:4px 0 12px' }, '🔒 ' + T('privateTxt'))
+    ];
     show(h('div', { cls: 'scr' },
       h('div', { cls: 'logo' }, h('div', { cls: 't1' }, 'SKY HUB'), h('div', { cls: 't2' }, T('sub'))),
       h('div', { cls: 'hero' }, h('img', { cls: 'ph1', src: 'img/allen/a00.jpg', alt: 'Captain Allen' }), h('img', { cls: 'plane', src: 'img/spr/a320.webp', alt: '' }), h('div', { cls: 'cap' }, '👨‍✈️ ' + T('captain'))),
-      h('button', { cls: 'btn gold', onclick: newMgr }, '＋ ' + T('newMgr')),
-      h('h3', null, T('managers')), ...list,
+      ...acct,
       h('div', { cls: 'row' }, h('button', { cls: 'btn blue sm', onclick: () => settings(title) }, '⚙️ ' + T('settings')), h('button', { cls: 'btn blue sm', onclick: () => credits(title) }, 'ℹ️ ' + T('credits'))),
+      olds.length ? h('button', { cls: 'linkbtn', onclick: oldList }, '📦 ' + T('oldSaves') + ' (' + olds.length + ')') : null,
       h('div', { cls: 'credit' }, STR.en.created)
     ), 'title');
   }
-  function confirmDel(n) {
-    show(h('div', { cls: 'scr' }, h('div', { cls: 'card', style: 'margin-top:30vh;text-align:center' }, h('h2', null, T('del') + ' "' + n + '"?'), h('div', { cls: 'muted' }, 'This removes all progress for this manager.'),
-      h('div', { cls: 'row', style: 'margin-top:12px' }, h('button', { cls: 'btn ghost sm', onclick: title }, T('back')), h('button', { cls: 'btn red sm', onclick: () => { delSave(n); title(); } }, '🗑 ' + T('del'))))), 'del');
+  async function doSignOut(next) {
+    const st = Cloud.status();
+    if (st.dirty) { await Cloud.flush(); }
+    if (Cloud.status().dirty && !confirm(T('unsynced'))) return;
+    await Cloud.signOut(); S = null; G.S = null; const cv = $('cv'); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); toast('👋 ' + T('signOut')); next();
   }
-  function newMgr() {
+  function openMine() {
+    const c = Cloud.cached();
+    S = migrate(c || newSave(Cloud.user.name, 'normal')); S.name = Cloud.user.name; G.S = S; applySettings();
+    if (!c) { save(true); intro(); } else hq();
+  }
+  function signInScr(pre) {
+    const nm = nameField(pre), pw = pwField(T('pw'), 'current-password'), err = errBox();
+    const go = h('button', { cls: 'btn gold', onclick: async () => {
+      const n = Cloud.cleanName(nm.value), p = pw.input.value;
+      const k = n ? null : 'errNameEmpty'; if (k) return sayErr(err, k);
+      if (!p) return sayErr(err, 'errPwEmpty');
+      if (!navigator.onLine) return sayErr(err, 'errOffline');
+      sayErr(err, null); busyBtn(go, true);
+      try { const r = await Cloud.signIn(n, p); SFX.play('success'); S = migrate(r.save || newSave(r.user.name, 'normal')); S.name = r.user.name; G.S = S; applySettings(); toast('👋 ' + r.user.name);
+        if (!r.save) { save(true); intro(); } else hq(); }
+      catch (e) { busyBtn(go, false); sayErr(err, Cloud.errKey(e)); }
+    } }, '🔑 ' + T('signIn'));
+    [nm, pw.input].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); }));
+    show(h('div', { cls: 'scr' }, h('h2', null, '🔑 ' + T('signIn')),
+      h('div', { cls: 'card' }, h('label', null, T('mgrName')), nm, h('label', null, T('pw')), pw, err),
+      go,
+      h('button', { cls: 'linkbtn', onclick: () => { const box = h('div', { cls: 'card note' }, '🔐 ' + T('forgotTxt'), h('button', { cls: 'btn sm', style: 'margin-top:8px', onclick: () => newMgr() }, '＋ ' + T('newMgr'))); err.after(box); SFX.play('chime'); } }, T('forgot')),
+      h('button', { cls: 'btn ghost', onclick: title }, T('back'))), 'signin');
+    setTimeout(() => nm.focus(), 300);
+  }
+  // shared form for a new manager or claiming an old save
+  function newMgr(claim) {
     let diff = 'normal';
-    const inp = h('input', { type: 'text', maxlength: '16', placeholder: T('enterName') });
+    const nm = nameField(claim ? Cloud.cleanName(claim.save.name).replace(/[^A-Za-z0-9 _]/g, '').slice(0, 16) : ''), pw = pwField(T('pw'), 'new-password'), pw2 = pwField(T('pw2'), 'new-password'), err = errBox();
     const o1 = h('div', { cls: 'opt', onclick: () => sel('easy') }, h('b', null, '🧸 ' + T('easy')), h('div', null, T('easyD')));
     const o2 = h('div', { cls: 'opt sel', onclick: () => sel('normal') }, h('b', null, '🛫 ' + T('normal')), h('div', null, T('normalD')));
-    function sel(d) { diff = d; o1.classList.toggle('sel', d === 'easy'); o2.classList.toggle('sel', d === 'normal'); }
-    const err = h('div', { style: 'color:#ff8080;font-weight:800;min-height:18px' });
-    show(h('div', { cls: 'scr' }, h('h2', null, '👤 ' + T('newMgr')), h('div', { cls: 'card' }, inp, err, h('h3', null, T('diff')), o1, o2),
-      h('button', { cls: 'btn gold', onclick: () => {
-        let n = inp.value.trim().replace(/\s+/g, ' ');
-        if (!n) { err.textContent = '✏️ ' + T('enterName'); SFX.play('deny'); return; }
-        let base = n, k = 2; while (index().includes(n)) n = base + ' ' + k++;
-        S = newSave(n, diff); save(); applySettings(); G.S = S; intro();
-      } }, '✈️ ' + T('start')), h('button', { cls: 'btn ghost', onclick: title }, T('back'))), 'new');
-    setTimeout(() => inp.focus(), 300);
+    function sel(d) { diff = d; o1.classList.toggle('sel', d === 'easy'); o2.classList.toggle('sel', d === 'normal'); SFX.play('click'); }
+    const go = h('button', { cls: 'btn gold', onclick: async () => {
+      const k = Cloud.checkNew(nm.value, pw.input.value, pw2.input.value); if (k) return sayErr(err, k);
+      if (!navigator.onLine) return sayErr(err, 'errOffline');
+      sayErr(err, null); busyBtn(go, true);
+      try {
+        if (claim) { await Cloud.claimOld(claim.key, nm.value, pw.input.value); S = migrate(Cloud.cached()); }
+        else { const fresh = newSave(Cloud.cleanName(nm.value), diff); await Cloud.create(nm.value, pw.input.value, fresh); S = migrate(Cloud.cached() || fresh); }
+        S.name = Cloud.user.name; G.S = S; applySettings(); SFX.play('success'); confetti(60);
+        if (claim) { toast('📦 ✅ ' + S.name); hq(); } else intro();
+      } catch (e) { busyBtn(go, false); sayErr(err, Cloud.errKey(e)); }
+    } }, claim ? '📦 ' + T('claim') : '✈️ ' + T('create'));
+    show(h('div', { cls: 'scr' }, h('h2', null, claim ? '📦 ' + T('claim') : '👤 ' + T('newMgr')),
+      claim ? h('div', { cls: 'card note' }, T('claimTxt'), h('div', { cls: 'muted', style: 'margin-top:6px' }, `✈️ ${apName(AIRPORTS[claim.save.airport] || AIRPORTS[0])} · ${T('day')} ${claim.save.day} · ⭐ ${totalStars(migrate(claim.save))}`)) : null,
+      h('div', { cls: 'card' }, h('label', null, T('mgrName')), nm, h('div', { cls: 'fhint' }, T('nameHint')),
+        h('label', null, T('pw')), pw, h('label', null, T('pw2')), pw2, h('div', { cls: 'fhint' }, '🔒 ' + T('pwHint') + ' ' + T('forgotTxt')), err,
+        claim ? null : [h('h3', null, T('diff')), o1, o2]),
+      go, h('button', { cls: 'btn ghost', onclick: claim ? oldList : title }, T('back'))), 'new');
+    setTimeout(() => nm.focus(), 300);
   }
-  function openSave(n) { S = loadSave(n); if (!S) return title(); G.S = S; applySettings(); hq(); }
+  function oldList() {
+    const olds = Cloud.oldSaves();
+    show(h('div', { cls: 'scr' }, h('h2', null, '📦 ' + T('oldSaves')),
+      h('div', { cls: 'card note' }, T('claimTxt')),
+      ...(olds.length ? olds.map(o => { const sv = migrate(o.save), ap = AIRPORTS[sv.airport] || AIRPORTS[0];
+        return h('div', { cls: 'card slot' }, h('div', { cls: 'info' }, h('div', { cls: 'nm' }, '👤 ' + sv.name), h('div', { cls: 'meta' }, `✈️ ${apName(ap)} · ${T('day')} ${sv.day} · ⭐ ${totalStars(sv)}`)),
+          h('button', { cls: 'btn sm gold', onclick: () => Cloud.user ? doSignOut(() => newMgr(o)) : newMgr(o) }, '📦 ' + T('claim'))); })
+        : [h('div', { cls: 'card', style: 'text-align:center;font-weight:800' }, T('noOld'))]),
+      h('button', { cls: 'btn ghost', onclick: title }, T('back'))), 'old');
+  }
+  function delMgrScr(back) {
+    const pw = pwField(T('pw'), 'current-password'), err = errBox();
+    const go = h('button', { cls: 'btn red', onclick: async () => {
+      if (!pw.input.value) return sayErr(err, 'errPwEmpty');
+      if (!navigator.onLine || !Cloud.online) return sayErr(err, 'errOffline');
+      sayErr(err, null); busyBtn(go, true);
+      try { await Cloud.deleteManager(pw.input.value); S = null; G.S = null; SFX.play('success'); toast('🗑 ' + T('delDone')); title(); }
+      catch (e) { busyBtn(go, false); const k = Cloud.errKey(e); sayErr(err, k === 'errCred' || k === 'errNoUser' ? 'errWrongPw' : k); }
+    } }, '🗑 ' + T('delMgr'));
+    show(h('div', { cls: 'scr' }, h('div', { cls: 'card', style: 'margin-top:12vh;text-align:center' }, h('h2', null, '🗑 ' + T('delMgr') + ' "' + (S ? S.name : '') + '"?'), h('div', { cls: 'muted', style: 'font-size:14px;margin-bottom:10px' }, T('delTxt')), pw, err),
+      go, h('button', { cls: 'btn ghost', onclick: back }, T('back'))), 'del');
+  }
   function intro() {
     show(h('div', { cls: 'scr' }, h('div', { cls: 'card', style: 'margin-top:8vh' },
       h('div', { cls: 'allenrow' }, h('img', { src: 'img/allen/a00.jpg' }), h('div', { cls: 'say' }, (LANG === 'te' ? `హాయ్ ${S.name}! ` : `Hi ${S.name}! `) + allenLine('hello'))),
@@ -297,7 +368,7 @@ const UI = (() => {
       h('button', { cls: 'btn', onclick: () => { hide(); G.pause(false); } }, '▶ ' + T('resume')),
       h('button', { cls: 'btn blue', onclick: () => settings(pauseMenu) }, '⚙️ ' + T('settings')),
       h('button', { cls: 'btn blue', onclick: () => { G.D.ended = true; G.stop(); dayIntro(); } }, '🔁 ' + T('tryAgain')),
-      h('button', { cls: 'btn red', onclick: () => { G.D.ended = true; save(); title(); } }, '🏠 ' + T('quit')),
+      h('button', { cls: 'btn red', onclick: () => { G.D.ended = true; save(true); title(); } }, '🏠 ' + T('quit')),
       h('div', { cls: 'muted', style: 'text-align:center' }, LANG === 'te' ? 'బయటకు వెళ్తే ఈ రోజు మళ్ళీ మొదలవుతుంది.' : 'Quitting restarts today next time. Money and upgrades are saved.'))), 'pause');
   }
 
@@ -312,7 +383,8 @@ const UI = (() => {
       h('div', { cls: 'card' }, mk('music', '🎵 ' + T('music')), mk('sfx', '🔔 ' + T('sfx')), h('div', { cls: 'row', style: 'margin-top:8px' }, h('b', null, '🔇 ' + T('mute')), muteB)),
       h('div', { cls: 'card' }, h('b', null, '🌐 ' + T('lang')), h('div', { cls: 'row', style: 'margin-top:8px' }, lang('en', 'English'), lang('te', 'తెలుగు'))),
       S ? h('div', { cls: 'muted', style: 'text-align:center' }, (LANG === 'te' ? 'ఈ సెట్టింగ్స్ ఈ మేనేజర్ కోసం సేవ్ అవుతాయి: ' : 'Saved for manager: ') + S.name) : null,
-      h('button', { cls: 'btn', onclick: () => back() }, T('back'))), 'settings');
+      h('button', { cls: 'btn', onclick: () => back() }, T('back')),
+      S && Cloud.user && !(G.D && !G.D.ended) ? h('div', { cls: 'card danger' }, h('b', null, '🗑 ' + T('delMgr')), h('div', { cls: 'muted' }, T('delTxt').split('. ')[0] + '.'), h('button', { cls: 'btn red sm', style: 'margin-top:8px', onclick: () => delMgrScr(() => settings(back)) }, T('delMgr'))) : null), 'settings');
   }
   function credits(back) {
     show(h('div', { cls: 'scr' }, h('div', { cls: 'logo' }, h('div', { cls: 't1' }, 'SKY HUB'), h('div', { cls: 't2' }, T('sub'))),
@@ -354,7 +426,7 @@ const UI = (() => {
     const dayWas = S.day; let weekEnd = false;
     if (passed) { S.day++; if (S.day > 7) weekEnd = true; }
     const bankrupt = S.cash < -5000000;
-    save();
+    save(true);
     // report
     SFX.music(null); setTimeout(() => SFX.play('victory'), 300); setTimeout(() => SFX.music('menu'), 3800);
     if (stars >= 2) setTimeout(() => confetti(), 500);
@@ -550,9 +622,10 @@ const UI = (() => {
     show(h('div', { cls: 'scr', style: 'display:flex;flex-direction:column;justify-content:center' }, h('div', { cls: 'logo' }, h('div', { cls: 't1' }, 'SKY HUB'), h('div', { cls: 't2' }, T('sub'))),
       h('div', { cls: 'unlock', style: 'margin:24px 0' }, h('img', { src: 'img/allen/a00.jpg', style: 'width:46%' })), h('div', { style: 'text-align:center;font-weight:900' }, '👨‍✈️ ' + T('captain')), h('div', { cls: 'loadbar' }, bar), h('div', { cls: 'credit' }, STR.en.created)), 'boot');
     const t0 = Date.now();
-    G.loadCore(v => bar.style.width = Math.round(v * 100) + '%').then(() => setTimeout(title, Math.max(0, 900 - (Date.now() - t0))));
+    Promise.all([G.loadCore(v => bar.style.width = Math.round(v * 100) + '%'), Cloud.init().catch(() => null)]).then(() => setTimeout(title, Math.max(0, 900 - (Date.now() - t0))));
+    Cloud.onChange(() => { if (curScreen === 'title') title(); });
   }
-  const api = { allen, review, banner, toast, panel: () => panel(false), tick, dayEnd, trophy, photo, save, cashPos, cashBounce: () => bounce('hCash'), latePax, tutDone, title, hq };
+  const api = { allen, review, banner, toast, panel: () => panel(false), tick, dayEnd, trophy, photo, save, cashPos, signInScr, newMgr, oldList, cashBounce: () => bounce('hCash'), latePax, tutDone, title, hq };
   window.UI = api;
   boot();
   return api;

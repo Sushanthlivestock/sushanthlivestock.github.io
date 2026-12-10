@@ -16,7 +16,20 @@ const STR = {
     rain: 'Rain', fog: 'Fog', xmas: 'Christmas Rush', diwali: 'Diwali Rush', sankranti: 'Sankranti Rush',
     fleet: 'Fleet', routes: 'Routes', finance: 'Finance', livery: 'Livery', buy: 'Buy', lease: 'Lease', hire: 'Hire', owned: 'Owned', startDay: 'Start Day',
     challenge: 'Challenge', goal: 'Goal', loading: 'Loading', locked: 'Locked', unlocked: 'New photo unlocked!', newAirport: 'New airport unlocked!',
-    queued: 'Waiting', busy: 'busy', done: 'Done', speed: 'Speed', tutorial: 'Tutorial'
+    queued: 'Waiting', busy: 'busy', done: 'Done', speed: 'Speed', tutorial: 'Tutorial',
+    signIn: 'Sign In', signedAs: 'Signed in as', signOut: 'Sign out', switchMgr: 'Switch manager', pw: 'Password', pw2: 'Confirm password',
+    showPw: 'Show password', forgot: 'Forgot password?', forgotTxt: "Passwords can't be recovered – create a new manager.",
+    nameHint: '3–16 English letters, numbers, spaces or _. Names are unique worldwide.', pwHint: 'Password: at least 6 characters.',
+    errNameEmpty: 'Type a manager name.', errNameChars: 'Use only English letters, numbers, spaces or _.', errNameLen: 'Name must be 3 to 16 characters.',
+    errPwShort: 'Password needs at least 6 characters.', errPwMatch: "Passwords don't match.", errTaken: 'That name is already taken. Try another.',
+    errCred: 'Wrong manager name or password.', errWrongPw: 'Wrong password. Try again.', errNoUser: 'No manager with that name.',
+    errTooMany: 'Too many tries. Wait a few minutes, then try again.', errOffline: "You're offline. Connect to the internet and try again.",
+    errDisabled: 'This manager is blocked.', errUnknown: 'Something went wrong. Please try again.', errPwEmpty: 'Type your password.',
+    oldSaves: 'Old saves on this phone', claim: 'Claim old save', claimTxt: 'Pick an online name and password for this save. It moves into your account and is removed from this phone.',
+    delMgr: 'Delete Manager', delTxt: 'This deletes the manager and all progress forever, and frees the name. Type your password to confirm.', delDone: 'Manager deleted',
+    working: 'Please wait…', offline: 'Offline – progress will sync later', synced: 'Saved online', privateTxt: 'Managers are private: only you can see yours.',
+    unsynced: 'Some progress has not reached the cloud yet (you are offline). Sign out anyway and lose it?', mgrName: 'Manager name', noOld: 'No old saves left on this phone.',
+    signOutQ: 'Sign out?', create: 'Create Manager'
   },
   te: {
     title: 'స్కై హబ్', sub: 'గ్రౌండ్ ఆపరేషన్స్', captain: 'కెప్టెన్ అలెన్', created: 'Created by Akhila Sushanth',
@@ -34,7 +47,20 @@ const STR = {
     rain: 'వర్షం', fog: 'పొగమంచు', xmas: 'క్రిస్మస్ రద్దీ', diwali: 'దీపావళి రద్దీ', sankranti: 'సంక్రాంతి రద్దీ',
     fleet: 'ఫ్లీట్', routes: 'మార్గాలు', finance: 'ఆర్థికం', livery: 'లివరీ', buy: 'కొనండి', lease: 'లీజు', hire: 'నియమించు', owned: 'సొంతం', startDay: 'రోజు ప్రారంభించు',
     challenge: 'సవాలు', goal: 'లక్ష్యం', loading: 'లోడ్ అవుతోంది', locked: 'లాక్', unlocked: 'కొత్త ఫోటో వచ్చింది!', newAirport: 'కొత్త ఎయిర్‌పోర్ట్ తెరుచుకుంది!',
-    queued: 'వేచి ఉంది', busy: 'బిజీ', done: 'పూర్తి', speed: 'వేగం', tutorial: 'శిక్షణ'
+    queued: 'వేచి ఉంది', busy: 'బిజీ', done: 'పూర్తి', speed: 'వేగం', tutorial: 'శిక్షణ',
+    signIn: 'సైన్ ఇన్', signedAs: 'సైన్ ఇన్ అయ్యారు:', signOut: 'సైన్ అవుట్', switchMgr: 'మేనేజర్ మార్చు', pw: 'పాస్‌వర్డ్', pw2: 'పాస్‌వర్డ్ మళ్ళీ',
+    showPw: 'పాస్‌వర్డ్ చూపించు', forgot: 'పాస్‌వర్డ్ మర్చిపోయారా?', forgotTxt: 'పాస్‌వర్డ్‌ను తిరిగి పొందలేము – కొత్త మేనేజర్‌ను సృష్టించండి.',
+    nameHint: '3–16 ఇంగ్లీష్ అక్షరాలు, అంకెలు, ఖాళీ లేదా _. పేరు ప్రపంచంలో ఒక్కరికే.', pwHint: 'పాస్‌వర్డ్: కనీసం 6 అక్షరాలు.',
+    errNameEmpty: 'మేనేజర్ పేరు టైప్ చేయండి.', errNameChars: 'ఇంగ్లీష్ అక్షరాలు, అంకెలు, ఖాళీ లేదా _ మాత్రమే.', errNameLen: 'పేరు 3 నుండి 16 అక్షరాలు ఉండాలి.',
+    errPwShort: 'పాస్‌వర్డ్‌కు కనీసం 6 అక్షరాలు కావాలి.', errPwMatch: 'పాస్‌వర్డ్‌లు సరిపోలలేదు.', errTaken: 'ఆ పేరు ఇప్పటికే తీసుకున్నారు. వేరే పేరు ప్రయత్నించండి.',
+    errCred: 'మేనేజర్ పేరు లేదా పాస్‌వర్డ్ తప్పు.', errWrongPw: 'పాస్‌వర్డ్ తప్పు. మళ్ళీ ప్రయత్నించండి.', errNoUser: 'ఆ పేరుతో మేనేజర్ లేరు.',
+    errTooMany: 'చాలా ప్రయత్నాలు. కొన్ని నిమిషాలు ఆగి మళ్ళీ ప్రయత్నించండి.', errOffline: 'ఇంటర్నెట్ లేదు. కనెక్ట్ అయ్యి మళ్ళీ ప్రయత్నించండి.',
+    errDisabled: 'ఈ మేనేజర్ బ్లాక్ అయ్యారు.', errUnknown: 'ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.', errPwEmpty: 'మీ పాస్‌వర్డ్ టైప్ చేయండి.',
+    oldSaves: 'ఈ ఫోన్‌లో పాత సేవ్‌లు', claim: 'పాత సేవ్ తీసుకోండి', claimTxt: 'ఈ సేవ్ కోసం ఆన్‌లైన్ పేరు, పాస్‌వర్డ్ ఎంచుకోండి. ఇది మీ ఖాతాలోకి వెళ్తుంది, ఈ ఫోన్ నుండి తీసివేయబడుతుంది.',
+    delMgr: 'మేనేజర్ తొలగించు', delTxt: 'ఇది మేనేజర్‌ను, మొత్తం ప్రోగ్రెస్‌ను శాశ్వతంగా తొలగిస్తుంది. పేరు ఇతరులకు ఖాళీ అవుతుంది. నిర్ధారించడానికి పాస్‌వర్డ్ టైప్ చేయండి.', delDone: 'మేనేజర్ తొలగించబడ్డారు',
+    working: 'దయచేసి ఆగండి…', offline: 'ఆఫ్‌లైన్ – తర్వాత సింక్ అవుతుంది', synced: 'ఆన్‌లైన్‌లో సేవ్ అయింది', privateTxt: 'మేనేజర్లు ప్రైవేట్: మీది మీకు మాత్రమే కనిపిస్తుంది.',
+    unsynced: 'కొంత ప్రోగ్రెస్ ఇంకా క్లౌడ్‌కు చేరలేదు (ఆఫ్‌లైన్). అయినా సైన్ అవుట్ చేసి దాన్ని కోల్పోతారా?', mgrName: 'మేనేజర్ పేరు', noOld: 'ఈ ఫోన్‌లో పాత సేవ్‌లు లేవు.',
+    signOutQ: 'సైన్ అవుట్ చేయాలా?', create: 'మేనేజర్‌ను సృష్టించు'
   }
 };
 let LANG = 'en';
