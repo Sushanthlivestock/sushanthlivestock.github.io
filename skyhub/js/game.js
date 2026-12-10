@@ -55,15 +55,44 @@ const G = (() => {
   function crewImg(k) { const v = S && S.livery.uniform; return tinted(k, 'vest', v && v !== DEF_VEST ? v : null); }
 
   // ---------- view ----------
+  // phone portrait keeps the original fixed camera; wide screens (landscape, >= 900px) get a side panel,
+  // mouse wheel zoom, drag to pan and sharper canvas scaling
+  let wide = false;
+  const view = { z: 1, px: 0, py: 0 };
+  function isWideNow() { return window.innerWidth >= 900 && window.innerWidth > window.innerHeight; }
+  function applyLayout() { const w = isWideNow(); document.documentElement.classList.toggle('wide', w); return w; }
+  function panelW() { return Math.max(320, Math.min(420, VW * 0.28)); }
   function resize() {
-    const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
-    VW = r.width; VH = r.height; cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr);
+    const was = wide; wide = applyLayout();
+    const r = cv.getBoundingClientRect(), raw = window.devicePixelRatio || 1;
+    VW = r.width; VH = r.height;
+    if (wide) { dpr = Math.min(3, raw); const maxPx = 8.3e6; if (VW * VH * dpr * dpr > maxPx) dpr = Math.max(1, Math.sqrt(maxPx / (VW * VH))); }
+    else dpr = Math.min(2, raw);
+    cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr);
+    if (was !== wide) { view.z = 1; view.px = 0; view.py = 0; hideTip(); }
+    if (wide) { layoutCam(); return; }
     const top = 112, bottom = 200, avail = Math.max(200, VH - top - bottom);
     const s = Math.min(VW / WW, avail / 860);
     cam.s = s; cam.x = (VW - WW * s) / 2;
     cam.y = top - 330 * s + Math.max(0, (avail - 860 * s) / 2);
   }
+  function layoutCam() {
+    const x1 = VW - panelW(), y0 = 108, y1 = VH - 8;
+    const s0 = Math.max(0.2, Math.min(x1 / 760, (y1 - y0) / 880));
+    view.z = clamp(view.z, 0.8, 2.6);
+    view.px = clamp(view.px, -380, 380); view.py = clamp(view.py, -460, 460);
+    cam.s = s0 * view.z;
+    cam.x = x1 / 2 - (360 + view.px) * cam.s;
+    cam.y = (y0 + y1) / 2 - (760 + view.py) * cam.s;
+  }
+  function zoomAt(mx, my, f) {
+    const [wx, wy] = s2w(mx, my); view.z = clamp(view.z * f, 0.8, 2.6); layoutCam();
+    const [sx, sy] = w2s(wx, wy); view.px += (sx - mx) / cam.s; view.py += (sy - my) / cam.s; layoutCam();
+  }
+  function resetView() { view.z = 1; view.px = 0; view.py = 0; if (wide) layoutCam(); }
   window.addEventListener('resize', resize);
+  // a move between screens with different pixel density changes devicePixelRatio without a resize
+  (function watchDpr() { try { const m = matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)'); const fn = () => { resize(); watchDpr(); }; m.addEventListener ? m.addEventListener('change', fn, { once: true }) : m.addListener(fn); } catch (e) {} })();
   const w2s = (x, y) => [cam.x + x * cam.s, cam.y + y * cam.s];
   const s2w = (x, y) => [(x - cam.x) / cam.s, (y - cam.y) / cam.s];
 
@@ -437,6 +466,13 @@ const G = (() => {
   }
 
   // ---------- input ----------
+  function planeSize(f) { const P = PLANES[f.type], im = IMG[P.img]; return [(im ? im.naturalWidth : 500) * P.scale, (im ? im.naturalHeight : 280) * P.scale]; }
+  function hitPlane(wx, wy) {
+    return D.planes.filter(f => f.st === 'park' || f.st === 'in').filter(f => {
+      const [w, h] = planeSize(f);
+      const dx = (wx - f.x) / (w * 0.48), dy = (wy - f.y) / (h * 0.5); return dx * dx + dy * dy < 1 || (Math.abs(wx - f.x) < 80 && wy < f.y - h * 0.3 && wy > f.y - h * 0.5 - 40);
+    }).sort((a, b) => b.y - a.y)[0];
+  }
   function onTap(ev) {
     if (!running || paused || !D) return;
     SFX.init();
@@ -453,13 +489,80 @@ const G = (() => {
       s.cleaning = true; s.v = v; v.st = 'go'; v.job = { spill: s }; v.path = mkPath(v.x, v.y, s.x + 10, s.y - 5, 'v'); SFX.play('pop'); return;
     }
     // planes (topmost by y)
-    const hit = D.planes.filter(f => f.st === 'park' || f.st === 'in').filter(f => {
-      const P = PLANES[f.type], im = IMG[P.img], w = (im ? im.naturalWidth : 500) * P.scale, h = (im ? im.naturalHeight : 280) * P.scale;
-      const dx = (wx - f.x) / (w * 0.48), dy = (wy - f.y) / (h * 0.5); return dx * dx + dy * dy < 1 || (Math.abs(wx - f.x) < 80 && wy < f.y - h * 0.3 && wy > f.y - h * 0.5 - 40);
-    }).sort((a, b) => b.y - a.y)[0];
+    const hit = hitPlane(wx, wy);
     if (hit) { D.sel = hit; hit.bounce = 1; SFX.play('select'); hooks().panel && hooks().panel(); return; }
   }
-  cv.addEventListener('pointerdown', onTap);
+  // touch and pen: select on touch, exactly as before. Mouse on a wide screen: drag pans, a click (no drag) selects.
+  let drag = null;
+  cv.addEventListener('pointerdown', ev => {
+    if (wide && ev.pointerType === 'mouse') {
+      if (ev.button !== 0) return;
+      drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: false };
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      return;
+    }
+    onTap(ev);
+  });
+  cv.addEventListener('pointermove', ev => {
+    if (!wide || ev.pointerType !== 'mouse') return;
+    if (drag && drag.id === ev.pointerId) {
+      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+      if (!drag.moved) { drag.moved = true; cv.classList.add('drag'); hideTip(); }
+      view.px -= dx / cam.s; view.py -= dy / cam.s; drag.x = ev.clientX; drag.y = ev.clientY; layoutCam();
+      return;
+    }
+    hover(ev);
+  });
+  function endDrag(ev, click) {
+    if (!drag || drag.id !== ev.pointerId) return;
+    const was = drag; drag = null; cv.classList.remove('drag');
+    try { cv.releasePointerCapture(ev.pointerId); } catch (e) {}
+    if (click && !was.moved) onTap(ev);
+  }
+  cv.addEventListener('pointerup', ev => endDrag(ev, true));
+  cv.addEventListener('pointercancel', ev => endDrag(ev, false));
+  cv.addEventListener('pointerleave', () => { lastHover = null; if (!drag) hideTip(); });
+  cv.addEventListener('wheel', ev => {
+    if (!wide || !running || !D) return;
+    ev.preventDefault();
+    const r = cv.getBoundingClientRect(), d = ev.deltaMode === 1 ? ev.deltaY * 33 : ev.deltaY;
+    zoomAt(ev.clientX - r.left, ev.clientY - r.top, Math.exp(-clamp(d, -300, 300) * 0.0015)); hideTip();
+  }, { passive: false });
+  cv.addEventListener('dblclick', ev => { if (wide) { resetView(); ev.preventDefault(); } });
+  // hover tooltip for aircraft, bags and spills
+  const tip = document.getElementById('tip');
+  function hideTip() { if (tip) tip.classList.add('hidden'); cv.classList.remove('hot'); }
+  let lastHover = null, hoverT = 0;
+  function hover(ev) {
+    lastHover = { clientX: ev.clientX, clientY: ev.clientY };
+    if (!tip || !running || !D || paused) { hideTip(); return; }
+    const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, [wx, wy] = s2w(mx, my);
+    let html = null;
+    const bag = D.bags.find(b => Math.hypot(wx - b.x, wy - b.y) < 46);
+    const spill = !bag && D.spills.find(s => !s.cleaning && Math.hypot(wx - s.x, wy - s.y) < 50);
+    const f = !bag && !spill && hitPlane(wx, wy);
+    if (bag) html = '🧳 <b>Lost bag</b><br>Click to return it (+' + inr(25000) + ')';
+    else if (spill) html = '🛢️ <b>Spill on the apron</b><br>Click to send the cleaning van';
+    else if (f) {
+      const P = PLANES[f.type];
+      html = '✈️ <b>' + f.num + '</b> → ' + f.to + '<br>' + P.name + (G_kindName(f) ? ' · ' + G_kindName(f) : '');
+      if (f.st === 'in') html += '<br>🛬 Taxiing to the gate';
+      else if (f.tasks) {
+        const left = f.dead - D.t;
+        html += '<br>' + T('ph' + Math.min(4, f.ph)) + (f.win > 900 ? '' : ' · ⏱ ' + (left < 0 ? 'late ' : '') + Math.ceil(Math.abs(left)) + 's');
+        const ready = Object.values(f.tasks).filter(t => t.st === 'ready').map(t => TASKS[t.k].ic + ' ' + taskLabel(f, t.k));
+        if (ready.length) html += '<br>👉 Ready: ' + ready.join(', ');
+        if (D.sel !== f) html += '<br><span style="opacity:.75">Click to manage</span>';
+      }
+    }
+    if (!html) { hideTip(); return; }
+    tip.innerHTML = html; tip.classList.remove('hidden'); cv.classList.add('hot');
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = mx + 16, y = my + 18; if (x + tw > VW - panelW() - 6) x = mx - tw - 12; if (y + th > VH - 6) y = my - th - 12;
+    tip.style.left = Math.max(6, x) + 'px'; tip.style.top = Math.max(6, y) + 'px';
+  }
+  function G_kindName(f) { return { vip: '👑 VIP', cargo: '📦 Cargo', med: '🚑 Priority', fest: D.fest === 'xmas' ? '🎁 Holiday' : '🎉 Festival' }[f.kind] || ''; }
 
   // vehicle job completion for spills (vehicle arrives -> 'work')
   // ---------- effects ----------
@@ -491,13 +594,24 @@ const G = (() => {
   let time = 0;
   function render() {
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (wide) { cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; }
     cx.fillStyle = '#0d1a33'; cx.fillRect(0, 0, VW, VH);
     if (!D) return;
     const sx = (Math.random() - 0.5) * shake, sy = (Math.random() - 0.5) * shake;
     cx.save(); cx.translate(cam.x + sx, cam.y + sy); cx.scale(cam.s, cam.s);
     // ground
-    cx.fillStyle = groundCol; cx.fillRect(-400, -400, WW + 800, WH + 1200);
-    const bg = IMG['bg_' + D.ap.bg]; if (bg && bg.naturalWidth) cx.drawImage(bg, 0, 0, WW, WH);
+    const bg = IMG['bg_' + D.ap.bg];
+    if (wide) {
+      cx.fillStyle = groundCol; cx.fillRect(-2400, -1200, WW + 4800, WH + 2600);
+      if (bg && bg.naturalWidth) { // mirrored copies either side make a wider terminal and apron; dimmed so the working stands stand out
+        cx.save(); cx.scale(-1, 1); cx.drawImage(bg, 0, 0, WW, WH); cx.restore();
+        cx.save(); cx.translate(WW * 2, 0); cx.scale(-1, 1); cx.drawImage(bg, 0, 0, WW, WH); cx.restore();
+        let g = cx.createLinearGradient(-WW, 0, 0, 0); g.addColorStop(0, 'rgba(6,16,40,0.42)'); g.addColorStop(0.7, 'rgba(6,16,40,0.26)'); g.addColorStop(1, 'rgba(6,16,40,0.06)'); cx.fillStyle = g; cx.fillRect(-WW, 0, WW, WH);
+        g = cx.createLinearGradient(WW, 0, WW * 2, 0); g.addColorStop(0, 'rgba(6,16,40,0.06)'); g.addColorStop(0.3, 'rgba(6,16,40,0.26)'); g.addColorStop(1, 'rgba(6,16,40,0.42)'); cx.fillStyle = g; cx.fillRect(WW, 0, WW, WH);
+        g = cx.createLinearGradient(0, WH - 60, 0, WH); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, groundCol); cx.fillStyle = g; cx.fillRect(-WW, WH - 60, WW * 3, 60);
+      }
+    } else cx.fillStyle = groundCol, cx.fillRect(-400, -400, WW + 800, WH + 1200);
+    if (bg && bg.naturalWidth) cx.drawImage(bg, 0, 0, WW, WH);
     // soft fade between bg and extension
     const gr = cx.createLinearGradient(0, WH - 60, 0, WH); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, groundCol); cx.fillStyle = gr; cx.fillRect(0, WH - 60, WW, 60);
     // service road + depot
@@ -658,6 +772,7 @@ const G = (() => {
     time += dt;
     if (running && !paused && D) { const sp = D.speed; for (let i = 0; i < sp; i++) update(dt); }
     stepFx(dt);
+    if (wide && lastHover && !drag && (hoverT += dt) > 0.25) { hoverT = 0; hover(lastHover); }
     if (running) render();
     hooks().tick && hooks().tick(dt);
     requestAnimationFrame(frame);
@@ -676,6 +791,7 @@ const G = (() => {
     latePaxChoice(f, ch) { f.latePax = ch; if (ch === 'go' && f.tasks.board && f.tasks.board.st === 'run') f.tasks.board.p = Math.max(f.tasks.board.p, 0.95); },
     screenOf: w2s, planeWH, resize, coinBurstScreen(x, y, n) { const [wx, wy] = s2w(x, y); coinBurst(wx, wy, n); },
     clearImgCache() { for (const k in imgCache) delete imgCache[k]; },
-    tinted, IMG
+    tinted, IMG,
+    get wide() { return wide; }, zoom(f) { if (wide) zoomAt((VW - panelW()) / 2, (108 + VH) / 2, f); }, resetView, hideTip
   };
 })();

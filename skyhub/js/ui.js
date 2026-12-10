@@ -46,8 +46,8 @@ const UI = (() => {
 
   // ---------- screen helpers ----------
   let curScreen = null;
-  function show(el, name) { scr.innerHTML = ''; scr.appendChild(el); scr.classList.add('on'); scr.scrollTop = 0; curScreen = name; }
-  function hide() { scr.classList.remove('on'); scr.innerHTML = ''; curScreen = null; }
+  function show(el, name) { scr.innerHTML = ''; scr.appendChild(el); scr.classList.add('on'); scr.scrollTop = 0; curScreen = name; scr.dataset.name = name || ''; closeKeys(); }
+  function hide() { scr.classList.remove('on'); scr.innerHTML = ''; curScreen = null; scr.dataset.name = ''; }
   function toast(t) { const e = h('div', { cls: 'tst' }, t); $('toast').appendChild(e); setTimeout(() => e.remove(), 2700); }
   let bannerT = 0;
   function banner(t) { const b = $('eventBanner'); b.textContent = t; b.classList.add('show'); SFX.play('chime'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('show'), 2600); }
@@ -291,22 +291,23 @@ const UI = (() => {
       const acts = h('div', { cls: 'acts' });
       Object.values(f.tasks).filter(t => TASKS[t.k].ph === Math.min(4, f.ph)).forEach(t => {
         const st = t.st; const cls = 'abtn ' + (st === 'ready' ? '' : st === 'queued' ? 'queued' : st === 'go' || st === 'run' ? 'run' : st === 'done' ? 'done' : 'lock');
-        const b = h('button', { cls: cls, 'data-k': t.k }, h('span', { cls: 'ic' }, st === 'done' ? '✅' : TASKS[t.k].ic), h('span', null, G.taskLabel(f, t.k)), h('span', { cls: 'cnt' }, st === 'queued' ? T('queued') : st === 'go' ? '🚚…' : ''), h('span', { cls: 'bar' }, h('i', { style: 'width:' + Math.round(t.p * 100) + '%' })));
+        const kk = KEYOF[t.k]; const b = h('button', { cls: cls, 'data-k': t.k, title: G.taskLabel(f, t.k) + (kk ? ' (key ' + kk + ')' : '') }, kk ? h('span', { cls: 'kb' }, kk) : null, h('span', { cls: 'ic' }, st === 'done' ? '✅' : TASKS[t.k].ic), h('span', null, G.taskLabel(f, t.k)), h('span', { cls: 'cnt' }, st === 'queued' ? T('queued') : st === 'go' ? '🚚…' : ''), h('span', { cls: 'bar' }, h('i', { style: 'width:' + Math.round(t.p * 100) + '%' })));
         b.addEventListener('pointerdown', e => { e.preventDefault(); SFX.init(); if (t.st === 'ready') { const r = G.request(f, t.k); b.style.transform = 'scale(.92)'; panel(); } else if (t.st === 'locked') { SFX.play('deny'); toast('🔒 ' + (LANG === 'te' ? 'ముందు పని పూర్తి చేయండి' : 'Finish the earlier step first')); } else SFX.play('click'); });
         acts.appendChild(b);
       });
       if (f.ph > 4) acts.appendChild(h('div', { cls: 'idle-msg' }, '🛫 ...'));
       p.appendChild(acts);
+      p.appendChild(h('div', { cls: 'pkeys' }, '⌨ 1 Fuel · 2 Bags · 3 Catering · 4 Cleaning · 5 Tug · Enter next job · Tab next plane'));
     } else if (f && f.st === 'in') {
       p.appendChild(h('div', { cls: 'idle-msg' }, `🛬 ${f.num} ${LANG === 'te' ? 'గేట్‌కు వస్తోంది…' : 'is taxiing to the gate…'}`));
     } else {
       p.appendChild(h('div', { cls: 'idle-msg' }, '👆 ' + T('tapPlane')));
-      const vr = h('div', { cls: 'vehrow' }); [['🚜', 'tug'], ['⛽', 'fuel'], ['🍱', 'catering'], ['🧳', 'belt'], ['🧽', 'van'], ['🪜', 'stairs']].forEach(([i, k]) => { const n = D.veh.filter(v => v.type === k), fr = n.filter(v => v.st === 'idle').length; vr.appendChild(h('span', null, `${i} ${fr}/${n.length}`)); }); vr.appendChild(h('span', null, `⚡ ${D.gpuFree}/${S.res.gpu}`)); p.appendChild(vr);
+      const vr = h('div', { cls: 'vehrow' }); [['🚜', 'tug'], ['⛽', 'fuel'], ['🍱', 'catering'], ['🧳', 'belt'], ['🧽', 'van'], ['🪜', 'stairs']].forEach(([i, k]) => { const n = D.veh.filter(v => v.type === k), fr = n.filter(v => v.st === 'idle').length; vr.appendChild(h('span', null, `${i} ${fr}/${n.length}`)); }); vr.appendChild(h('span', null, `⚡ ${D.gpuFree}/${S.res.gpu}`)); p.appendChild(vr); p.appendChild(h('div', { cls: 'pkeys' }, '⌨ Click a plane · scroll to zoom · drag to move · ? for keys'));
     }
     // crew bar
     const cb = h('div', { cls: 'crewbar' }, h('span', { cls: 'lbl' }, '👷 ' + T('crew')));
     D.crew.forEach(c => {
-      const e = h('div', { cls: 'cm' + (c.st === 'break' ? ' brk' : c.en < 30 ? ' tired' : c.st !== 'idle' ? ' busy' : ''), 'data-c': c.id }, c.st === 'break' ? '☕' : c.en < 30 ? '😓' : '👷', h('span', { cls: 'en' }, h('i', { style: 'width:' + c.en + '%' })));
+      const e = h('div', { cls: 'cm' + (c.st === 'break' ? ' brk' : c.en < 30 ? ' tired' : c.st !== 'idle' ? ' busy' : ''), 'data-c': c.id, title: c.st === 'break' ? T('onBreak') : c.en < 30 ? 'Tired: click for a tea break' : c.st !== 'idle' ? 'Busy' : 'Ready' }, c.st === 'break' ? '☕' : c.en < 30 ? '😓' : '👷', h('span', { cls: 'en' }, h('i', { style: 'width:' + c.en + '%' })));
       e.addEventListener('pointerdown', ev => { ev.preventDefault(); SFX.init(); if (c.st === 'break') { toast('☕ ' + T('onBreak')); return; } if (c.st !== 'idle') { SFX.play('deny'); toast(LANG === 'te' ? 'ఈ సిబ్బంది పనిలో ఉన్నారు' : 'This crew member is busy'); return; } if (c.en > 85) { SFX.play('deny'); toast(LANG === 'te' ? 'ఇంకా అలసిపోలేదు!' : 'Still full of energy!'); return; } G.restBreak(c); SFX.play('success'); toast('☕ ' + T('onBreak') + ' 12s'); lastSig = ''; panel(); });
       cb.appendChild(e);
     });
@@ -361,6 +362,97 @@ const UI = (() => {
   $('bMute').addEventListener('click', () => { SFX.init(); const st = S ? S.settings : prefs; st.mute = !st.mute; applySettings(); save(); ls(PREF, prefs); if (!st.mute) SFX.play('click'); });
   document.addEventListener('pointerdown', () => SFX.init(), { capture: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && G.running && !G.paused && G.D && !G.D.ended) pauseMenu(); });
+
+
+  // ---------- big screens: keyboard, fullscreen, shortcuts help ----------
+  const KEYOF = { fuel: '1', unload: '2', load: '2', catering: '3', clean: '4', push: '5' };
+  const KEYTASKS = { '1': ['fuel'], '2': ['unload', 'load'], '3': ['catering'], '4': ['clean'], '5': ['push'] };
+  [['bSpeed', 'Game speed'], ['bMute', 'Sound on/off (M)'], ['bPause', 'Pause (Space)']].forEach(([id, t]) => $(id).title = t);
+  const fsEl = document.documentElement;
+  const fsOk = !!(fsEl.requestFullscreen || fsEl.webkitRequestFullscreen);
+  const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function toggleFS() {
+    if (!fsOk) return;
+    try { if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const r = (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
+  }
+  function fsBtn() { $('bFull').textContent = fsOn() ? '🗗' : '⛶'; $('bFull').title = (fsOn() ? 'Exit fullscreen' : 'Fullscreen') + ' (F)'; }
+  if (!fsOk) $('bFull').style.display = 'none';
+  $('bFull').addEventListener('click', () => { SFX.init(); SFX.play('click'); toggleFS(); });
+  document.addEventListener('fullscreenchange', fsBtn); document.addEventListener('webkitfullscreenchange', fsBtn);
+  $('bKeys').addEventListener('click', () => { SFX.init(); SFX.play('click'); toggleKeys(); });
+  let keysEl = null;
+  function closeKeys() { if (keysEl) { keysEl.remove(); keysEl = null; } }
+  function toggleKeys() {
+    if (keysEl) { closeKeys(); return; }
+    const k = (key, what) => h('div', { cls: 'k' }, h('kbd', null, key), h('span', null, what));
+    keysEl = h('div', { cls: 'keys', onclick: e => { if (e.target === keysEl) closeKeys(); } }, h('div', { cls: 'box' }, h('h3', null, '⌨ Keyboard shortcuts'),
+      k('1', '⛽ Fuel'), k('2', '🧳 Bags (unload or load)'), k('3', '🍱 Catering'), k('4', '🧽 Cleaning'), k('5', '🚜 Pushback tug'),
+      k('Enter', '👉 Next ready job for the selected plane'), k('Tab', '✈️ Select the next plane'), k('Space', '⏸ Pause / resume'),
+      k('F', '⛶ Fullscreen'), k('M', '🔊 Sound on/off'), k('+  −  0', '🔍 Zoom in, out, reset'), k('Esc', '✖ Close menus'), k('?', '⌨ This help'),
+      h('div', { cls: 'muted' }, 'Mouse: click a plane to manage it, scroll to zoom, drag the apron to look around, double-click to reset.')));
+    $('app').appendChild(keysEl);
+  }
+  function inPlay() { const D = G.D; return !!(D && G.running && !D.ended && !curScreen); }
+  function taskKey(key) {
+    const D = G.D; if (!inPlay() || G.paused) return;
+    const f = D.sel && D.planes.includes(D.sel) ? D.sel : null;
+    if (!f || f.st !== 'park') { SFX.play('deny'); toast('👆 ' + (LANG === 'te' ? 'ముందు విమానాన్ని ఎంచుకోండి' : 'Select a plane first')); return; }
+    const ks = KEYTASKS[key].filter(k => f.tasks[k]);
+    if (!ks.length) { SFX.play('deny'); toast(LANG === 'te' ? 'ఈ విమానానికి ఈ పని లేదు' : 'Not needed for this flight'); return; }
+    const k = ks.find(k => f.tasks[k].st === 'ready') || ks.find(k => f.tasks[k].st !== 'done') || ks[0];
+    const b = document.querySelector('#panel .abtn[data-k="' + k + '"]');
+    if (b) { b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); return; }
+    if (f.tasks[k].st === 'done') { SFX.play('click'); return; }
+    SFX.play('deny'); toast('🔒 ' + (LANG === 'te' ? 'ముందు పని పూర్తి చేయండి' : 'Finish the earlier step first'));
+  }
+  function nextPlane() {
+    const D = G.D; if (!inPlay()) return;
+    const ps = D.planes.filter(f => f.st === 'park' || f.st === 'in').sort((a, b) => a.stand - b.stand); if (!ps.length) return;
+    const i = ps.indexOf(D.sel), f = ps[(i + 1) % ps.length]; D.sel = f; f.bounce = 1; SFX.play('select'); panel();
+  }
+  function escape() {
+    const v = document.querySelector('.viewer'); if (v) { v.remove(); return true; }
+    if (keysEl) { closeKeys(); return true; }
+    if (curScreen === 'pause') { hide(); G.pause(false); return true; }
+    if (curScreen) {
+      const back = [...scr.querySelectorAll('button')].reverse().find(b => b.textContent.trim() === T('back'));
+      if (back) { back.click(); return true; }
+      return false;
+    }
+    if (inPlay() && G.D.sel) { G.D.sel = null; panel(); return true; }
+    return false;
+  }
+  document.addEventListener('keydown', e => {
+    const tg = e.target, typing = tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable);
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') { if (typing) tg.blur(); if (escape()) e.preventDefault(); return; }
+    if (typing) return;
+    SFX.init();
+    const k = e.key;
+    if (KEYTASKS[k] && inPlay()) { e.preventDefault(); if (!e.repeat) taskKey(k); return; }
+    if (k === ' ' || k === 'Spacebar') {
+      if (curScreen !== 'pause' && !inPlay()) return;
+      e.preventDefault(); spaceEat = true; if (e.repeat) return;
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      if (curScreen === 'pause') { SFX.play('click'); hide(); G.pause(false); } else if (inPlay()) { SFX.play('click'); closeKeys(); pauseMenu(); }
+      return;
+    }
+    if (k === 'f' || k === 'F') { e.preventDefault(); toggleFS(); return; }
+    if (k === 'm' || k === 'M') { e.preventDefault(); $('bMute').click(); return; }
+    if (k === '?' || (k === '/' && e.shiftKey)) { e.preventDefault(); toggleKeys(); return; }
+    if (k === 'Enter' && inPlay() && !G.paused) {
+      const b = document.querySelector('#panel .abtn:not(.done):not(.lock):not(.run):not(.queued)');
+      if (b) { e.preventDefault(); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); }
+      return;
+    }
+    if (k === 'Tab' && inPlay()) { e.preventDefault(); nextPlane(); return; }
+    if ((k === '+' || k === '=') && inPlay()) { e.preventDefault(); G.zoom(1.2); return; }
+    if ((k === '-' || k === '_') && inPlay()) { e.preventDefault(); G.zoom(1 / 1.2); return; }
+    if (k === '0' && inPlay()) { e.preventDefault(); G.resetView(); return; }
+  });
+  let spaceEat = false;
+  document.addEventListener('keyup', e => { if (e.key === ' ' && spaceEat) { e.preventDefault(); spaceEat = false; } });
+  window.addEventListener('resize', () => { lastSig = ''; fingerOff(); if (G.D && G.running) panel(); });
 
   function pauseMenu() {
     if (!G.D || G.D.ended) return; G.pause(true);
@@ -513,7 +605,7 @@ const UI = (() => {
       h('div', { cls: 'row' }, h('div', null, h('div', { style: 'font-weight:900;font-size:20px' }, '🏢 ' + T('hq')), h('div', { cls: 'muted' }, T('mgr') + ': ' + S.name + ' · ' + rankName(rankOf(S)))), h('div', { style: 'text-align:right;font-weight:900;flex:none' }, h('div', { style: 'color:#ffd23a;font-size:18px' }, inr(S.cash)), h('div', null, '★ ' + S.rating.toFixed(1) + ' · ⭐' + totalStars(S)))),
       h('div', { cls: 'tabs' }, ...tabs.map(([k, l]) => h('button', { cls: 'tab' + (k === hqTab ? ' on' : ''), onclick: () => hq(k) }, l))),
       body,
-      h('div', { style: 'position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#061633 40%)' },
+      h('div', { cls: 'hqfoot', style: 'position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#061633 40%)' },
         h('div', { cls: 'row' }, h('button', { cls: 'btn ghost sm', style: 'flex:.35', onclick: title }, '🏠'), h('button', { cls: 'btn gold', style: 'margin:0', onclick: dayIntro }, '✈️ ' + T('startDay') + ' ' + S.day + ' · ' + ap.code)))
     ), 'hq');
   }

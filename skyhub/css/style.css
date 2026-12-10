@@ -190,3 +190,67 @@ input[type=text],input[type=password]{width:100%;padding:14px;border-radius:14px
 .card.signed .nm{font-weight:900;font-size:22px;margin:2px 0 4px;word-break:break-word}
 .card.signed .row{margin-top:4px}
 .card.danger{border-color:#ff6b6b66;background:linear-gradient(#ff6b6b22,#ff6b6b0a);margin-top:22px}
+
+/* ---------- widescreen layout (laptops, desktops, tablets in landscape, TVs) ---------- */
+.wideonly,.kb{display:none}
+#tip{position:absolute;z-index:30;pointer-events:none;background:#061633f0;border:1.5px solid #4d7ae0;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:800;line-height:1.35;max-width:280px;box-shadow:0 6px 18px #0008;white-space:normal}
+#tip b{color:#ffd23a}
+.keys{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:#03091acc;animation:fade .25s}
+.keys .box{background:linear-gradient(#173a85,#0d2457);border:2px solid #4d7ae0;border-radius:18px;padding:16px 20px;min-width:340px;max-width:92%;box-shadow:0 12px 40px #000a;animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+.keys h3{margin:0 0 10px;font-size:20px}
+.keys .k{display:flex;align-items:center;gap:12px;padding:5px 0;font-weight:800;font-size:14px;border-bottom:1px dashed #ffffff22}
+.keys .k:last-of-type{border:0}
+.keys kbd{display:inline-block;min-width:64px;text-align:center;font-family:inherit;font-weight:900;font-size:13px;background:#ffffff1f;border:1px solid #ffffff44;border-bottom-width:3px;border-radius:7px;padding:3px 7px}
+.keys .muted{margin-top:10px;text-align:center}
+.wide{--pw:clamp(320px,28vw,420px);--hh:66px}
+.wide #app{max-width:none}
+.wide .wideonly{display:inline-flex;align-items:center;justify-content:center}
+.wide #cv{cursor:grab}
+.wide #cv.drag{cursor:grabbing}
+.wide #cv.hot{cursor:pointer}
+/* HUD: one bar across the top */
+.wide #hud{display:flex;align-items:stretch;gap:8px;height:calc(var(--hh) + env(safe-area-inset-top));padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.wide .hrow{display:contents}
+.wide .hbox{display:flex;flex-direction:column;justify-content:center;padding:3px 14px}
+.wide .who{flex:0 1 250px}
+.wide .cash{flex:0 0 auto;flex-direction:row;min-width:170px;font-size:19px}
+.wide .rate{flex:0 0 auto;flex-direction:row;min-width:92px;font-size:19px}
+.wide .mgr{font-size:12px}.wide .clock{font-size:16px}
+.wide .goal{flex:1 1 auto;align-self:center;font-size:13px;line-height:1.35;min-width:0;border-radius:14px;padding:5px 12px;max-height:100%;overflow:hidden}
+.wide .hbtns{align-items:center}
+.wide .ib{width:44px;height:42px;font-size:17px}
+.wide .arrivals{position:absolute;left:12px;right:calc(var(--pw) + 12px);top:calc(100% + 2px);margin:0;flex-wrap:wrap}
+.wide .arr{font-size:12.5px;padding:3px 9px}
+.wide #eventBanner{top:calc(100% + 44px);left:calc((100% - var(--pw)) / 2);font-size:17px}
+/* flight and job controls in a side panel */
+.wide #panel{left:auto;right:0;top:calc(var(--hh) + env(safe-area-inset-top));bottom:0;width:var(--pw);min-height:0;border-top:3px solid #4d7ae0;border-left:3px solid #4d7ae0;border-radius:20px 0 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;display:flex;flex-direction:column}
+.wide .pc-head{margin-bottom:10px}
+.wide .fno{font-size:20px}.wide .route{font-size:13px}
+.wide .phases{flex-wrap:wrap;margin-bottom:12px}
+.wide .ph{height:26px;font-size:11px;min-width:56px}
+.wide .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wide .acts .idle-msg{grid-column:1/-1}
+.wide .abtn{min-height:96px;font-size:14px}
+.wide .abtn .ic{font-size:30px}
+.wide .kb{display:block;position:absolute;top:6px;left:8px;min-width:20px;height:20px;border-radius:6px;background:#00000055;border:1px solid #ffffff55;font-size:11px;line-height:18px;text-align:center}
+.wide .crewbar{margin-top:auto;padding-top:12px;flex-wrap:wrap;overflow:visible}
+.wide .vehrow{font-size:14px;gap:12px;margin:10px 0}
+.wide .idle-msg{font-size:17px;padding:18px 0 6px}
+.wide .pkeys{display:block;margin-top:12px;font-size:12px;font-weight:800;opacity:.7;text-align:center}
+.pkeys{display:none}
+.wide #allen{bottom:16px;left:16px}
+.wide #allen img{width:64px;height:64px}
+.wide #allen .bubble{max-width:360px;font-size:14px}
+.wide #reviews{right:calc(var(--pw) + 12px);top:calc(var(--hh) + 46px);width:230px}
+.wide #toast{left:calc((100% - var(--pw)) / 2);bottom:40px}
+.wide .evcard{left:calc((100% - var(--pw)) / 2 - 210px);right:auto;width:420px;top:calc(var(--hh) + 70px)}
+/* menus and screens: centred column, full-width background */
+.wide #screen .scr{padding-left:max(24px,calc(50% - 340px));padding-right:max(24px,calc(50% - 340px));padding-top:calc(24px + env(safe-area-inset-top))}
+.wide #screen[data-name=title] .scr,.wide #screen[data-name=signin] .scr,.wide #screen[data-name=new] .scr,.wide #screen[data-name=old] .scr,.wide #screen[data-name=del] .scr,.wide #screen[data-name=pause] .scr,.wide #screen[data-name=settings] .scr,.wide #screen[data-name=credits] .scr,.wide #screen[data-name=boot] .scr,.wide #screen[data-name=unlock] .scr{padding-left:max(24px,calc(50% - 250px));padding-right:max(24px,calc(50% - 250px))}
+.wide #screen[data-name=hq] .scr{padding-left:max(24px,calc(50% - 440px));padding-right:max(24px,calc(50% - 440px))}
+.wide .hqfoot{max-width:928px!important}
+.wide .grid{grid-template-columns:repeat(5,1fr)}
+.wide .tabs{flex-wrap:wrap}
+.wide .viewer img{max-height:80vh}
+.wide .btn:hover:not(:disabled),.wide .tab:hover,.wide .ib:hover,.wide .abtn:hover{filter:brightness(1.12)}
+.wide .opt:hover,.wide .ph-tile:hover{border-color:#ffd23a99}
