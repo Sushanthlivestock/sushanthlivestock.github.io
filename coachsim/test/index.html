@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Allen Travels Simulator · Realism Test (SP Road)</title>
+<meta name="description" content="Realism test scene for Allen Travels Simulator: drive the Allen Travels coach on 1 km of SP Road, Secunderabad.">
+<meta name="theme-color" content="#1d3f9e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3f9e'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='bold' fill='%23f0841a' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="gl"></div>
+
+<div id="boot"><div class="logo">A</div><div class="bt">Allen Travels Simulator</div><div class="bar"><i id="bootBar"></i></div><div id="bootMsg">Loading…</div></div>
+
+<div id="start" class="hidden">
+  <div class="card">
+    <div class="logo">A</div>
+    <h1>Allen Travels Simulator</h1>
+    <p class="sub">Realism test · SP Road, Secunderabad (about 1 km of real road)</p>
+    <button id="startBtn" class="big">▶ Start driving</button>
+    <div class="how">
+      <div><b>Phone:</b> hold <i>ACCEL</i>, drag the wheel to steer, <i>BRAKE</i> to stop.</div>
+      <div><b>Laptop:</b> W/↑ go · S/↓ brake · A/D or ←/→ steer · C camera · H horn</div>
+      <div>Stop at the red signal at the Minister's Road junction. Keep left.</div>
+    </div>
+    <div class="qrow">Graphics:
+      <button data-q="auto">Auto</button><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button>
+    </div>
+    <div class="credit">Created by Akhila Sushanth · Map data © OpenStreetMap contributors (ODbL)</div>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="speed"><b id="spd">0</b><span>km/h</span></div>
+    <div class="gearbox"><span id="gearShow">D</span></div>
+    <div id="sig" class="sig R"><i></i><span id="sigT">0</span></div>
+    <div class="spacer"></div>
+    <button class="tb" data-act="camera" title="Camera (C)">CAM</button>
+    <button class="tb" data-act="help" title="Help">?</button>
+    <button class="tb" id="qBtn" title="Graphics">⚙</button>
+  </div>
+  <div id="qMenu" class="hidden"><div id="qLabel"></div><button data-q="auto">Auto</button><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button><div id="fps">-- fps</div></div>
+  <div id="toast"></div>
+
+  <div id="left">
+    <div id="wheel"><svg id="wheelImg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="#15171a" stroke-width="11"/><circle cx="50" cy="50" r="43" fill="none" stroke="#3c424a" stroke-width="2.5"/><circle cx="50" cy="50" r="12" fill="#23272d"/><path d="M50 38 L50 8 M40 56 L12 68 M60 56 L88 68" stroke="#23272d" stroke-width="9" stroke-linecap="round"/><rect x="45.5" y="2" width="9" height="9" rx="2" fill="#f0841a"/><text x="50" y="54" font-size="10" text-anchor="middle" fill="#6d7a99" font-family="Arial" font-weight="bold">A</text></svg><span class="lbl">STEER</span></div>
+  </div>
+  <div id="right">
+    <div class="gears"><button data-gear="D">D</button><button data-gear="N">N</button><button data-gear="R">R</button></div>
+    <div class="pedals"><div id="brake" class="pedal brake"><span>BRAKE</span></div><div id="gas" class="pedal gas"><span>ACCEL</span></div></div>
+  </div>
+  <div id="bottom">
+    <button data-act="indL" title="Left indicator (Q)">◀</button>
+    <button data-act="horn" class="horn" title="Horn (H)">HORN</button>
+    <button data-act="indR" title="Right indicator (X)">▶</button>
+    <button data-act="lights" title="Lights (L)">Lights</button>
+    <button data-act="wipers" title="Wipers (V)">Wiper</button>
+    <button data-act="door" title="Door (F)">Door</button>
+    <button data-act="reset" title="Reset (Backspace)">Reset</button>
+  </div>
+  <div class="credit2">Created by Akhila Sushanth · © OpenStreetMap contributors (ODbL)</div>
+</div>
+
+<div id="help" class="hidden"><div class="card">
+  <h2>How to drive</h2>
+  <ul>
+    <li><b>Go:</b> hold ACCEL (or W / ↑). The coach is heavy, so it builds speed slowly.</li>
+    <li><b>Stop:</b> hold BRAKE (or S / ↓ / Space). Brake early.</li>
+    <li><b>Steer:</b> drag the wheel left/right (or A/D, ←/→). It centres itself when you let go.</li>
+    <li><b>Gear:</b> D = forward, N = neutral, R = reverse (stop first).</li>
+    <li><b>Camera:</b> CAM (or C) switches chase → driver cabin → junction camera. Drag the screen to look around.</li>
+    <li><b>Rules:</b> India drives on the LEFT. Stop at red, watch for people on the zebra crossing.</li>
+    <li>Horn H · Indicators Q / X · Lights L · Wipers V · Door F · Reset Backspace</li>
+  </ul>
+  <button id="helpClose" class="big">Got it</button>
+</div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
