@@ -14,10 +14,10 @@ export class Controls {
   key(e, down) {
     if (!this.enabled || /INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || '')) return;
     const k = e.key.toLowerCase();
-    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'backspace'].includes(k)) e.preventDefault();
     if (down) { if (this.keys.has(k)) return; this.keys.add(k); } else { this.keys.delete(k); if (k === 'h') this.act('hornOff'); return; }
     const map = { q: 'indL', e: 'indR', z: 'hazard', h: 'hornOn', p: 'park', ' ': 'park', o: 'doors', r: 'retUp', f: 'retOff', g: 'gearCycle', '1': 'gearD', '2': 'gearN', '3': 'gearR',
-      l: 'lights', k: 'high', v: 'wipers', c: 'camera', t: 'limiter', escape: 'pause', m: 'mirrors' };
+      l: 'lights', k: 'high', v: 'wipers', c: 'camera', t: 'limiter', escape: 'pause', m: 'mirrors', backspace: 'recover' };
     if (map[k]) this.act(map[k]);
   }
   bindTouch(el) {

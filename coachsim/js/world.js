@@ -203,6 +203,26 @@ export class World {
     }
     return false;
   }
+  // building penetration: for each test point inside a building, the vector to the nearest wall (out of the building).
+  // returns { d: summed depth, nx, nz: unit push-out direction } or null when clear
+  penetration(points) {
+    let sum = 0, vx = 0, vz = 0;
+    for (const [x, z] of points) {
+      const arr = this.grid.get(Math.floor(x / 25) + ',' + Math.floor(z / 25)); if (!arr) continue;
+      for (const e of arr) {
+        const b = e.box; if (x < b[0] || x > b[2] || z < b[1] || z > b[3]) continue; if (!inPoly(x, z, e.poly)) continue;
+        let bd = 1e9, ox = 0, oz = 0; const P = e.poly;
+        for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+          const ax = P[j][0], az = P[j][1], ex = P[i][0] - ax, ez = P[i][1] - az, L2 = ex * ex + ez * ez || 1e-9;
+          const t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / L2)), qx = ax + ex * t - x, qz = az + ez * t - z, d = Math.hypot(qx, qz);
+          if (d < bd) { bd = d; ox = qx; oz = qz; }
+        }
+        sum += bd; vx += ox; vz += oz; break;
+      }
+    }
+    if (sum <= 0) return null;
+    const n = Math.hypot(vx, vz) || 1; return { d: sum, nx: vx / n, nz: vz / n };
+  }
   setNight(n) { this.bldMat.emissiveIntensity = n * 0.9; }
 }
 export function inPoly(x, z, poly) {

@@ -4,7 +4,7 @@ import { Coach, SPEC } from './physics.js';
 import { buildCoach, COACH_DIMS } from './coach.js';
 import { World } from './world.js';
 import { Route } from './route.js';
-import { Traffic, satOverlap } from './traffic.js';
+import { Traffic, satMTV } from './traffic.js';
 import { Sound } from './audio.js';
 import { Controls } from './controls.js';
 import { Hud } from './hud.js';
@@ -251,8 +251,33 @@ function action(a) {
     case 'limiter': bus.limiter = !bus.limiter; SAVE.settings.limiter = bus.limiter; hud.toast('Speed limiter 80 km/h ' + (bus.limiter ? 'ON' : 'OFF'), '', 'info', 1.5); break;
     case 'mirrors': G.mirrors = !G.mirrors; break;
     case 'pause': pause(); break;
+    case 'recover': recover(); break;
   }
   void L;
+}
+// put the coach back on its lane at the nearest route point, facing the route, stopped (small fine)
+function recover() {
+  if (G.state === 'unload') return;
+  const keep = { limiter: bus.limiter, mu: bus.mu, fuel: bus.fuel, odo: bus.odo, air: bus.air };
+  const base = Math.max(3, Math.min(route.len - 3, G.s));
+  let placed = false;
+  for (const ds of [0, 6, -6, 12, -12, 18, 24, -18, 30]) {
+    const s = Math.max(3, Math.min(route.len - 3, base + ds)), r = route.road(s), lane = route.laneOffset(s, 0);
+    const off = r.ow ? lane + 0.6 : Math.min(-1.5, lane + 0.3);
+    const [x, z, A] = route.point(s, off);
+    bus.reset(x, z, Math.atan2(A.dx, -A.dz));
+    const C = contacts();
+    if (C.wall + C.obst > 1e-3) continue;
+    for (const k of C.cars) traffic.remove(k.car); // clear any vehicle sitting on the spot
+    G.s = s; placed = true; break;
+  }
+  if (!placed) { const [x, z, A] = route.point(base, route.laneOffset(base, 0)); bus.reset(x, z, Math.atan2(A.dx, -A.dz)); G.s = base; }
+  Object.assign(bus, keep); bus.v = 0; bus.park = false; bus.doorsOpen = false; bus.sel = 'D'; bus.retarder = 0;
+  controls.sw = 0; if (controls.touch) controls.touch.sw = 0; G.crashCd = 1;
+  for (const b of G.bumps) { b.fp = null; b.rp = null; }
+  const sFront = G.s + COACH_DIMS.NOSE; for (const sg of G.signals) if (sg.s - 4 < sFront + 1 && sg.s - 4 > sFront - 12) sg.passed = true;
+  G.fines += 200; sound.airBrake();
+  hud.toast('Coach recovered to the road. Fine ₹200', 'బస్సును రోడ్డు పైకి తెచ్చారు. జరిమానా ₹200', 'warn', 3);
 }
 function setSel(s) {
   if (s === 'R' && Math.abs(bus.v) > 1) { hud.toast('Stop the coach before selecting reverse', 'రివర్స్ ముందు బస్సు ఆపండి', 'warn', 2); return; }
@@ -313,27 +338,32 @@ function autoQuality() {
 function step(dt) {
   const sub = G.timeScale > 1 ? G.timeScale : 1, h = 1 / 120;
   controls.update(dt, bus.v);
-  let acc = dt * sub;
+  let acc = dt * sub, C0 = null;
   while (acc > 1e-6) {
     const d = Math.min(h, acc); acc -= d;
+    // collisions never freeze the coach: a step may stand if it does not deepen the overlap,
+    // and a coach that starts a step overlapping is pushed out along the shortest way clear.
+    if (!C0) C0 = contacts();
+    if (C0.pen > 1e-3) C0 = depenetrate(C0, d);
     const px = bus.x, pz = bus.z, ph = bus.h;
     bus.step(d, { throttle: controls.throttle, brake: controls.brake, sw: controls.sw });
-    // collisions: buildings, parked buses, traffic
-    const cs = bus.corners(0);
-    const pts = [...cs, ...edgeMid(cs)];
-    let hit = world.hit(pts) ? 'wall' : null;
-    if (!hit) for (const o of G.obst) if (satOverlap(cs, o)) { hit = 'bus'; break; }
-    const car = hit ? null : traffic.collide(cs, bus);
-    if (hit || car) {
-      const sp = Math.abs(bus.v);
-      bus.x = px; bus.z = pz; bus.h = ph; bus.v *= -0.08; bus.vy = 0; bus.r = 0;
-      if (car) { car.hit = 2; car.v = 0; }
-      if (G.crashCd <= 0 && sp > 0.8) {
+    let C1 = contacts();
+    if (C1.pen > C0.pen + 1e-3) {
+      const sp = Math.abs(bus.v), fresh = C0.pen <= 1e-3;
+      bus.x = px; bus.z = pz; bus.h = ph; bus.v *= fresh ? -0.08 : 0; bus.vy = 0; bus.r = 0;
+      // what we ran into: the contact that got deeper (fall back to whatever is touching)
+      const deeper = C1.cars.find(k => !C0.cars.some(j => j.car === k.car && j.d >= k.d - 1e-4));
+      const car = deeper ? deeper.car : null;
+      let finable = true;
+      for (const k of C1.cars) { const first = traffic.hitBy(k.car, -k.nx, -k.nz); if (k.car === car && !first) finable = false; }
+      if (G.crashCd <= 0 && sp > 0.8 && finable) {
         G.crashCd = 2; sound.thud(Math.min(1, sp / 8)); G.comfort -= Math.min(20, 4 + sp * 2); G.crashes++;
         const fine = car ? 500 : 300; G.fines += fine;
         hud.toast((car ? 'Collision with a ' + ({ auto: 'auto', bike: 'bike', car: 'car', bus: 'bus' }[car.type]) : 'You hit an obstacle') + `! Fine ₹${fine}`, car ? 'ప్రమాదం! జరిమానా ₹' + fine : 'అడ్డంకిని ఢీకొట్టారు! జరిమానా ₹' + fine, 'bad', 3);
       }
-    }
+      C1 = C0;
+    } else if (C1.cars.length) for (const k of C1.cars) traffic.hitBy(k.car, -k.nx, -k.nz);
+    C0 = C1;
   }
   G.crashCd -= dt;
   const simDt = dt * sub;
@@ -402,6 +432,25 @@ function step(dt) {
   hud.tick(dt);
   updateVisuals(dt);
   updateHud();
+}
+// everything the coach body currently overlaps, with depths and push-out directions
+function contacts() {
+  const cs = bus.corners(0), pts = [...cs, ...edgeMid(cs)];
+  const out = { pen: 0, wall: 0, obst: 0, cars: [], vx: 0, vz: 0, max: 0 };
+  const add = (m, w) => { out.pen += m.d; out.vx += m.nx * m.d; out.vz += m.nz * m.d; out.max = Math.max(out.max, m.d); return m.d * w; };
+  const b = world.penetration(pts); if (b) out.wall = add(b, 1);
+  for (const o of G.obst) { const m = satMTV(cs, o); if (m) out.obst += add(m, 1); }
+  for (const k of traffic.contacts(cs, bus)) { add(k, 1); out.cars.push(k); }
+  return out;
+}
+// push the coach a little way out of whatever it overlaps (about 3 m/s), keeping the move only if it helps
+function depenetrate(C, d) {
+  const n = Math.hypot(C.vx, C.vz); if (n < 1e-6) return C;
+  const step = Math.min(C.max + 0.02, 3 * d + 0.002), ux = C.vx / n, uz = C.vz / n, px = bus.x, pz = bus.z;
+  bus.x += ux * step; bus.z += uz * step;
+  const C2 = contacts();
+  if (C2.pen < C.pen - 1e-5) return C2;
+  bus.x = px; bus.z = pz; return C;
 }
 function edgeMid(c) { const o = []; for (let i = 0; i < 4; i++) { const a = c[i], b = c[(i + 1) % 4]; for (const t of [0.25, 0.5, 0.75]) o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } return o; }
 function sigState(sg) { const t = (G.time + sg.offset) % 60; return t < 26 ? 'green' : t < 30 ? 'amber' : 'red'; }
@@ -636,8 +685,8 @@ function helpScreen(back) {
   const s = show(`<div class="card wide"><h2>How to drive the coach</h2>
     <p class="sub" style="text-align:left">It is heavy: ~17 tonnes and 14 m long. Brake early, take turns wide (watch the tail swing), and keep passengers comfortable. Board at JBS, drive to MGBS, then reverse into the green bay and open the doors.</p>
     <div class="keys"><div><b>W / ↑</b> Accelerate</div><div><b>S / ↓</b> Brake</div><div><b>A D / ← →</b> Steer (Shift = faster)</div><div><b>P / Space</b> Parking brake</div><div><b>O</b> Doors</div><div><b>R / F</b> Retarder up / off</div>
-    <div><b>1 2 3 / G</b> Drive / Neutral / Reverse</div><div><b>Q / E</b> Indicators</div><div><b>Z</b> Hazards</div><div><b>H</b> Horn (hold for tune)</div><div><b>L / K</b> Lights / high beam</div><div><b>V</b> Wipers</div><div><b>C</b> Camera</div><div><b>T</b> Speed limiter</div><div><b>M</b> Mirrors</div><div><b>Esc</b> Pause</div></div>
-    <p class="sub" style="text-align:left">Phone: turn the on-screen wheel (several turns lock to lock), press the pedals (press lower for more), use the buttons for indicators, horn, doors, parking brake, retarder and gear. Drag the view to look around. USB wheels and gamepads work too (set up in Settings).</p>
+    <div><b>1 2 3 / G</b> Drive / Neutral / Reverse</div><div><b>Q / E</b> Indicators</div><div><b>Z</b> Hazards</div><div><b>H</b> Horn (hold for tune)</div><div><b>L / K</b> Lights / high beam</div><div><b>V</b> Wipers</div><div><b>C</b> Camera</div><div><b>T</b> Speed limiter</div><div><b>M</b> Mirrors</div><div><b>Esc</b> Pause</div><div><b>Backspace</b> Recover to the road (₹200)</div></div>
+    <p class="sub" style="text-align:left">Phone: turn the on-screen wheel (several turns lock to lock), press the pedals (press lower for more), use the buttons for indicators, horn, doors, parking brake, retarder and gear. Stuck? Press ⟲ (or Recover in the pause menu) to put the coach back on the road for a ₹200 fine. Drag the view to look around. USB wheels and gamepads work too (set up in Settings).</p>
     <button class="btn gold" id="back">OK</button></div>`);
   s.querySelector('#back').onclick = back;
 }
@@ -652,9 +701,10 @@ function aboutScreen() {
 function pause() {
   if (G.state === 'pause') return resume();
   G.prevState = G.state; G.state = 'pause'; sound.hornOff(); persist(false);
-  const s = show(`<div class="card"><h2>Paused</h2><button class="btn gold" id="res">Resume</button><button class="btn" id="set">Settings</button><button class="btn" id="help">Controls</button><button class="btn" id="restart">Restart trip</button><button class="btn" id="quit">Exit to menu</button></div>`);
+  const s = show(`<div class="card"><h2>Paused</h2><button class="btn gold" id="res">Resume</button><button class="btn" id="set">Settings</button><button class="btn" id="help">Controls</button><button class="btn" id="recover">Recover coach to road (₹200)</button><button class="btn" id="restart">Restart trip</button><button class="btn" id="quit">Exit to menu</button></div>`);
   s.querySelector('#res').onclick = resume; s.querySelector('#set').onclick = () => settingsScreen(() => { G.state = 'pause'; G.state = G.prevState; pause(); });
   s.querySelector('#help').onclick = () => helpScreen(() => { G.state = G.prevState; pause(); });
+  const rb = s.querySelector('#recover'); if (G.prevState === 'unload') rb.remove(); else rb.onclick = () => { resume(); action('recover'); };
   s.querySelector('#restart').onclick = () => { $('#ui').innerHTML = ''; beginTrip(); };
   s.querySelector('#quit').onclick = () => { persist(true); titleScreen(); };
 }
@@ -713,6 +763,7 @@ window.__cs = {
   park() { const B = G.bay; const h = Math.atan2(B.fx, -B.fz); bus.reset(0, 0, h); const off = COACH_DIMS.NOSE - SPEC.length / 2; bus.x = B.x - Math.sin(h) * off; bus.z = B.z + Math.cos(h) * off; bus.park = true; bus.doorsOpen = false; G.state = 'arrive'; G.s = route.len - 1; },
   startDrive() { G.pax = G.paxTarget; bus.doorsOpen = false; bus.park = false; G.state = 'drive'; },
   timeScale(n) { G.timeScale = n; },
+  contacts() { return contacts(); }, recover() { action('recover'); },
   info() { return { state: G.state, s: G.s, len: route.len, x: bus.x, z: bus.z, kmh: bus.speedKmh, gear: bus.gear, rpm: bus.rpm, comfort: G.comfort, fines: G.fines, off: G.offDist, fps: G.fps, tiles: world.tiles.size, pending: world.pending(), crashes: G.crashes, jumps: G.jumps, q: qName, loadMs: G.loadMs, y: coach.position.y, money: SAVE.money }; },
 };
 

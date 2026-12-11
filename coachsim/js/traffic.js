@@ -68,15 +68,26 @@ export class Traffic {
     const byLane = {};
     for (const c of this.cars) { const k = c.dir + ':' + c.lane; (byLane[k] || (byLane[k] = [])).push(c); }
     for (const k in byLane) byLane[k].sort((a, b) => a.dir * (a.s - b.s));
+    const bc = bus.corners(0), bvx = Math.sin(bus.h) * bus.v, bvz = -Math.cos(bus.h) * bus.v;
     for (const c of this.cars) {
+      if (c.hx == null) { const A0 = this.route.at(c.s); c.hx = A0.dx * c.dir; c.hz = A0.dz * c.dir; const p0 = this.route.point(c.s, this.offset(c)); c.x = p0[0]; c.z = p0[1]; }
       const lst = byLane[c.dir + ':' + c.lane], i = lst.indexOf(c);
       let gap = 1e9, vl = c.v0;
       const lead = lst[i + 1]; // next ahead in travel direction (sorted ascending by dir*s)
       if (lead) { gap = Math.abs(lead.s - c.s) - (lead.T.L + c.T.L) / 2; vl = lead.v; }
-      // the player's coach as an obstacle when it overlaps this lane
       const myOff = this.offset(c);
-      const dB = (sBus - c.s) * c.dir;
-      if (dB > 0 && Math.abs(busLat - myOff) < 2.4) { const g2 = dB - 7.5 - c.T.L / 2; if (g2 < gap) { gap = g2; vl = Math.abs(bus.v); } }
+      // a vehicle the coach hit: stop, slide clear of the coach, fade out and despawn after ~3 s
+      if (c.hitT != null) { this.hitMove(c, dt, myOff); continue; }
+      // the player's coach as an obstacle: measure it in this vehicle's own frame so traffic stops short of it
+      if (Math.abs(c.x - bus.x) < 70 && Math.abs(c.z - bus.z) < 70) {
+        const fx = c.hx, fz = c.hz, rx = -fz, rz = fx; let fmin = 1e9, fmax = -1e9, lmin = 1e9, lmax = -1e9;
+        for (const [px, pz] of bc) { const f = (px - c.x) * fx + (pz - c.z) * fz, l = (px - c.x) * rx + (pz - c.z) * rz; fmin = Math.min(fmin, f); fmax = Math.max(fmax, f); lmin = Math.min(lmin, l); lmax = Math.max(lmax, l); }
+        const band = c.T.W / 2 + 0.6;
+        if (fmax > 0 && lmax > -band && lmin < band) {
+          const g2 = Math.max(0.05, fmin - c.T.L / 2 - 1.5);
+          if (g2 < gap) { gap = g2; vl = Math.max(0, bvx * fx + bvz * fz); }
+        }
+      }
       // signals: stop for red/amber
       for (const sg of this.signals) {
         const d = (sg.s - c.s) * c.dir - 4;
@@ -88,32 +99,66 @@ export class Traffic {
       let acc = a * (1 - Math.pow(c.v / c.v0, 4) - Math.pow(ss / Math.max(0.1, gap), 2));
       if (c.hit > 0) { c.hit -= dt; acc = -6; }
       c.v = Math.max(0, Math.min(c.v0, c.v + Math.max(-7, acc) * dt));
+      const sOld = c.s;
       c.s += c.v * dt * c.dir;
       // place on road
-      const [x, z, A] = this.route.point(c.s, myOff + (c.type === 'bike' ? Math.sin(c.weave + c.s * 0.05) * 0.3 : 0));
+      let [x, z, A] = this.route.point(c.s, myOff + (c.type === 'bike' ? Math.sin(c.weave + c.s * 0.05) * 0.3 : 0));
+      let hx = A.dx * c.dir, hz = A.dz * c.dir;
+      // never drive into the coach: if this move would newly overlap it, stay put
+      if (c.x != null && c.v > 0 && Math.abs(x - bus.x) < 16 && Math.abs(z - bus.z) < 16 && satOverlap(box(x, z, hx, hz, c.T, 0.3), bc) && !satOverlap(box(c.x, c.z, c.hx, c.hz, c.T, 0.3), bc)) {
+        c.s = sOld; c.v = 0; x = c.x; z = c.z; hx = c.hx; hz = c.hz;
+      }
       c.mesh.position.set(x, 0, z);
-      const hx = A.dx * c.dir, hz = A.dz * c.dir; c.mesh.rotation.y = Math.atan2(-hx, -hz);
+      c.mesh.rotation.y = Math.atan2(-hx, -hz);
       c.x = x; c.z = z; c.hx = hx; c.hz = hz;
       const visible = c.dir > 0 || !this.route.road(c.s).ow; c.mesh.visible = visible; c.active = visible;
       c.mesh.userData.lights.emissiveIntensity = this.night * 2.5; c.mesh.userData.tail.emissiveIntensity = 0.15 + this.night * 1.2 + (acc < -1.5 ? 1 : 0);
     }
-    // recycle far vehicles
+    // recycle far vehicles and hit vehicles that have faded out
     for (let i = this.cars.length - 1; i >= 0; i--) {
       const c = this.cars[i];
-      if (Math.abs(c.s - sBus) > 650 || c.s < 1 || c.s > this.route.len - 1) { this.scene.remove(c.mesh); this.cars.splice(i, 1); }
+      if (Math.abs(c.s - sBus) > 650 || c.s < 1 || c.s > this.route.len - 1 || c.hitT >= 3) { this.scene.remove(c.mesh); this.cars.splice(i, 1); }
     }
+  }
+  // mark a vehicle as hit by the coach; (px,pz) = unit direction pointing away from the coach
+  hitBy(c, px, pz) {
+    if (c.hitT != null) return false;
+    c.hitT = 0; c.hit = 3; c.v = 0; c.ox = 0; c.oz = 0; const n = Math.hypot(px, pz) || 1; c.pdx = px / n; c.pdz = pz / n;
+    return true;
+  }
+  hitMove(c, dt, myOff) {
+    c.hitT += dt; c.v = 0;
+    const sp = Math.max(0, 2.6 - c.hitT * 1.3); // slides ~2.6 m clear over 2 s
+    c.ox += c.pdx * sp * dt; c.oz += c.pdz * sp * dt;
+    const [x, z, A] = this.route.point(c.s, myOff);
+    c.x = x + c.ox; c.z = z + c.oz; c.mesh.position.set(c.x, 0, c.z);
+    c.ghost = c.hitT > 1.6; // stops being solid while it fades
+    const op = Math.max(0, Math.min(1, (3 - c.hitT) / 1.4));
+    if (op < 1) c.mesh.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = op; o.material.depthWrite = op > 0.5; } });
+    c.mesh.userData.tail.emissiveIntensity = 0.15 + this.night * 1.2 + (Math.floor(c.hitT * 2.5) % 2 ? 1.2 : 0); // hazards
+    void A;
   }
   // oriented-box overlap test against the coach corners; returns the car hit or null
   collide(corners, bus) {
     for (const c of this.cars) {
-      if (!c.active) continue;
+      if (!c.active || c.ghost || c.x == null) continue;
       if (Math.hypot(c.x - bus.x, c.z - bus.z) > 14) continue;
-      const hl = c.T.L / 2, hw = c.T.W / 2, fx = c.hx, fz = c.hz, rx = -fz, rz = fx;
-      const mine = [[c.x + fx * hl + rx * hw, c.z + fz * hl + rz * hw], [c.x + fx * hl - rx * hw, c.z + fz * hl - rz * hw], [c.x - fx * hl - rx * hw, c.z - fz * hl - rz * hw], [c.x - fx * hl + rx * hw, c.z - fz * hl + rz * hw]];
-      if (satOverlap(corners, mine)) return c;
+      if (satOverlap(corners, box(c.x, c.z, c.hx, c.hz, c.T, 0))) return c;
     }
     return null;
   }
+  // every solid vehicle overlapping the coach, with the separation (MTV) that pushes the coach out of it
+  contacts(corners, bus) {
+    const out = [];
+    for (const c of this.cars) {
+      if (!c.active || c.ghost || c.x == null) continue;
+      if (Math.hypot(c.x - bus.x, c.z - bus.z) > 14) continue;
+      const m = satMTV(corners, box(c.x, c.z, c.hx, c.hz, c.T, 0));
+      if (m) out.push({ car: c, d: m.d, nx: m.nx, nz: m.nz });
+    }
+    return out;
+  }
+  remove(c) { const i = this.cars.indexOf(c); if (i >= 0) { this.scene.remove(c.mesh); this.cars.splice(i, 1); } }
   clear() { for (const c of this.cars) this.scene.remove(c.mesh); this.cars = []; this.first = true; }
 }
 export function satOverlap(A, B) {
@@ -125,4 +170,23 @@ export function satOverlap(A, B) {
     if (mx1 < mn2 || mx2 < mn1) return false;
   }
   return true;
+}
+function box(x, z, fx, fz, T, pad) {
+  const hl = T.L / 2 + pad, hw = T.W / 2 + pad, rx = -fz, rz = fx;
+  return [[x + fx * hl + rx * hw, z + fz * hl + rz * hw], [x + fx * hl - rx * hw, z + fz * hl - rz * hw], [x - fx * hl - rx * hw, z - fz * hl - rz * hw], [x - fx * hl + rx * hw, z - fz * hl + rz * hw]];
+}
+// minimum translation vector for convex quads A and B: null if separated, else depth d and unit (nx,nz) that moves A out of B
+export function satMTV(A, B) {
+  let best = 1e9, bx = 0, bz = 0;
+  for (const P of [A, B]) for (let i = 0; i < 4; i++) {
+    const a = P[i], b = P[(i + 1) % 4]; let nx = b[1] - a[1], nz = a[0] - b[0]; const n = Math.hypot(nx, nz) || 1; nx /= n; nz /= n;
+    let mn1 = 1e9, mx1 = -1e9, mn2 = 1e9, mx2 = -1e9;
+    for (const p of A) { const d = p[0] * nx + p[1] * nz; mn1 = Math.min(mn1, d); mx1 = Math.max(mx1, d); }
+    for (const p of B) { const d = p[0] * nx + p[1] * nz; mn2 = Math.min(mn2, d); mx2 = Math.max(mx2, d); }
+    if (mx1 <= mn2 || mx2 <= mn1) return null;
+    const o1 = mx1 - mn2, o2 = mx2 - mn1; // push A towards -n by o1, or towards +n by o2
+    if (o1 < best) { best = o1; bx = -nx; bz = -nz; }
+    if (o2 < best) { best = o2; bx = nx; bz = nz; }
+  }
+  return { d: best, nx: bx, nz: bz };
 }
