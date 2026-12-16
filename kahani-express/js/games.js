@@ -139,7 +139,7 @@ export const GAMES = {
       if (seq[inp.length - 1] !== k) { errors++; c.A.blip('bad'); c.status(ui('tryAgain')); busy = true; await wait(900); play(); return; }
       if (inp.length === seq.length) { busy = true; c.A.blip('good'); await wait(700); r++; if (r < lens.length) round(); else { c.A.blip('win'); c.done(errors === 0 ? 3 : errors <= 2 ? 2 : 1); } }
     };
-    round();
+    round(); c.debugSeq = () => ({ seq, busy });
   },
 
   timing(c) {

@@ -329,7 +329,7 @@ function renderMap() {
   let g = `<defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".35"/></filter></defs>
   <path class="land" d="${land}" filter="url(#sh)"/>
   <text class="seatext" x="95" y="760" text-anchor="middle" transform="rotate(-72 95 760)">${L ? 'అరేబియా సముద్రం' : 'ARABIAN SEA'}</text>
-  <text class="seatext" x="720" y="640" text-anchor="middle">${L ? 'బంగాళాఖాతం' : 'BAY OF BENGAL'}</text>
+  <text class="seatext" x="840" y="720" text-anchor="middle">${L ? 'బంగాళాఖాతం' : 'BAY OF BENGAL'}</text>
   <path class="route" d="${route}"/>${doneRoute ? `<path class="route2" d="${doneRoute}"/>` : ''}`;
   STATIONS.forEach((s, i) => {
     const [x, y] = pts[i]; const side = LL[s.id][2]; const cls = i < done || (S.phase === 'ending') ? 'done' : i === done ? 'cur' : '';
