@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kahani Express · Secunderabad to Kochi</title>
+<meta name="description" content="Kahani Express: a story game on a train from Secunderabad to Kochi. Ten stations, choices, puzzles, postcards and four endings. Telugu and English.">
+<meta name="theme-color" content="#3b2414">
+<meta property="og:title" content="Kahani Express">
+<meta property="og:description" content="A train journey story game from Secunderabad to Kochi. Created by Akhila Sushanth.">
+<meta property="og:image" content="img/title.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b2414'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' font-weight='bold' fill='%23f2c25b' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="img/title.webp" as="image">
+<link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- world layers -->
+  <div id="bgwrap"><img id="bg" alt=""><img id="bg2" alt=""></div>
+  <div id="window" class="hidden">
+    <div class="sky"></div><div class="stars"></div><div class="moon"></div><div class="sun"></div>
+    <div class="far"></div><div class="poles"></div><div class="near"></div>
+    <div class="nightglass"></div>
+    <img class="frame" src="img/window_frame.webp" alt="">
+  </div>
+  <div id="tint"></div>
+  <div id="rain" class="hidden"></div>
+
+  <!-- station board -->
+  <div id="board" class="hidden"><div class="b1"></div><div class="b2"></div><div class="b3"></div></div>
+
+  <!-- top bar -->
+  <div id="hud" class="hidden">
+    <div class="hl">
+      <div class="pill" id="hudStation"></div>
+      <div class="pill" id="hudClock"></div>
+    </div>
+    <div class="hr">
+      <div class="pill kind" id="hudKind" title="Kindness">❤ <b>0</b></div>
+      <button class="ib" id="btnDiary" aria-label="Journey diary">📖</button>
+      <button class="ib" id="btnMenu" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div id="saveDot" class="hidden"></div>
+
+  <!-- dialogue -->
+  <div id="dlg" class="hidden">
+    <div class="pt"><img alt=""></div>
+    <div class="box">
+      <div class="who"></div>
+      <div class="txt"></div>
+      <div class="choices"></div>
+      <div class="more">▸</div>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- title -->
+  <section id="title" class="screen hidden">
+    <div class="tbg"><img src="img/title.webp" alt=""></div>
+    <div class="tin">
+      <div class="logo"><span class="k1">Kahani</span><span class="k2">Express</span><span class="k3" data-i="tagline"></span></div>
+      <div class="tbtns">
+        <button class="big" id="btnContinue"></button>
+        <button class="big alt" id="btnNew"></button>
+        <div class="trow">
+          <button class="sm" id="btnLang">తెలుగు</button>
+          <button class="sm" id="btnSound">🔊</button>
+          <button class="sm" id="btnAccount"></button>
+        </div>
+        <div class="acct" id="acctLine"></div>
+      </div>
+      <div class="credit" data-i="credit"></div>
+    </div>
+  </section>
+
+  <!-- auth -->
+  <section id="auth" class="modal hidden">
+    <div class="card paper">
+      <button class="x" data-close>✕</button>
+      <h2 data-i="accTitle"></h2>
+      <div class="tabs"><button id="tabIn" class="on" data-i="signIn"></button><button id="tabUp" data-i="create"></button></div>
+      <label><span data-i="name"></span><input id="aName" autocomplete="username" maxlength="16" autocapitalize="off" spellcheck="false"></label>
+      <label><span data-i="password"></span><input id="aPw" type="password" autocomplete="current-password" maxlength="40"></label>
+      <div class="note" id="aNote" data-i="pwNote"></div>
+      <div class="err" id="aErr"></div>
+      <button class="big" id="aGo"></button>
+      <button class="link" id="aGuest" data-i="guest"></button>
+    </div>
+  </section>
+
+  <!-- map -->
+  <section id="map" class="screen hidden">
+    <div class="mapcard">
+      <div class="mhead"><h2 data-i="route"></h2><div class="msub" id="mapSub"></div></div>
+      <div class="mapbox"><svg id="mapSvg" viewBox="0 0 1000 1040" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="mfoot">
+        <div id="mapInfo"></div>
+        <button class="big" id="btnBoard"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- mini game -->
+  <section id="game" class="modal hidden">
+    <div class="card paper wide">
+      <div class="ghead"><div class="gt" id="gTitle"></div><div class="gs" id="gSub"></div></div>
+      <div id="gBody"></div>
+      <div class="gfoot"><div id="gStatus"></div><button class="sm" id="gSkip" data-i="skip"></button></div>
+    </div>
+  </section>
+
+  <!-- postcard -->
+  <section id="card" class="modal hidden">
+    <div class="postcard">
+      <div class="pc-img"><img alt=""><div class="stamp"></div></div>
+      <div class="pc-body">
+        <div class="pc-k" data-i="postcard"></div>
+        <h3 class="pc-t"></h3>
+        <p class="pc-f"></p>
+        <div class="pc-stars"></div>
+        <button class="big" id="pcGo" data-i="continue"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- diary -->
+  <section id="diary" class="modal hidden">
+    <div class="card paper wide">
+      <button class="x" data-close>✕</button>
+      <h2 data-i="diary"></h2>
+      <div class="dstats" id="dStats"></div>
+      <div class="dgrid" id="dGrid"></div>
+    </div>
+  </section>
+
+  <!-- menu -->
+  <section id="menu" class="modal hidden">
+    <div class="card paper">
+      <button class="x" data-close>✕</button>
+      <h2 data-i="menu"></h2>
+      <button class="big alt" id="mLang"></button>
+      <button class="big alt" id="mMusic"></button>
+      <button class="big alt" id="mSfx"></button>
+      <button class="big alt" id="mMap" data-i="viewMap"></button>
+      <button class="big alt" id="mTitle" data-i="toTitle"></button>
+      <div class="acct" id="mAcct"></div>
+    </div>
+  </section>
+
+  <!-- ending -->
+  <section id="ending" class="screen hidden">
+    <div class="ebg"><img alt=""></div>
+    <div class="ein">
+      <div class="ek" data-i="ending"></div>
+      <h1 class="et"></h1>
+      <div class="etxt"></div>
+      <div class="estats"></div>
+      <div class="ebtns"><button class="big" id="eCredits" data-i="credits"></button></div>
+    </div>
+  </section>
+
+  <section id="credits" class="screen hidden">
+    <div class="crin">
+      <div class="logo small"><span class="k1">Kahani</span><span class="k2">Express</span></div>
+      <p class="cby" data-i="credit"></p>
+      <div class="ctext" id="cText"></div>
+      <button class="big" id="cDone" data-i="toTitle"></button>
+    </div>
+  </section>
+
+  <div id="boot"><div class="bl">Kahani Express</div><div class="bar"><i></i></div></div>
+  <div id="rotate"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
