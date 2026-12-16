@@ -151,6 +151,19 @@ export default {
       ] },
       uar: { t: "...The listing didn't show conflicts. It's fifty pages of user IDs. I trusted it. I'll accept that review was not real. But I did not create that vendor and I did not approve those payments.", end: true },
     } },
+    { who: 'ravi', intro: 'IT Admin · fulfilled REQ-5521', nodes: {
+      start: { t: "I just fulfil the request as written. Approved by the Financial Controller — I don't argue with that.", ch: [
+        { t: 'You also set AP_SELF_APPROVE = Yes for f.qureshi.', req: 'selfapp', to: 'self', sc: 2 },
+        { t: 'Was an SoD check done before granting AP_APPROVER?', req: 'rule', to: 'sod', sc: 1 },
+      ] },
+      sod: { t: "There's no SoD check in the request form. The GRC tool was never connected to ServiceNow.", ch: [
+        { t: 'You also set AP_SELF_APPROVE = Yes for f.qureshi.', req: 'selfapp', to: 'self', sc: 2 },
+      ] },
+      self: { t: "The request said 'temporary approvals for leave cover'. With the role alone he couldn't approve his own runs, so Farhan called and said Vikram needed it working that day. I flipped the profile. I should have asked for it in writing.", ch: [
+        { t: 'Why was no end date set?', to: 'end', sc: 1 },
+      ] },
+      end: { t: "The end-date field isn't mandatory, and nothing auto-expires. I had a reminder on my calendar for the 20th... and then the HRMS upgrade happened.", end: true },
+    } },
   ],
   sample: { id: 'WP-LA07', title: 'Sample Test: SoD Conflicts', instr: 'Test 6 NovaLedger users against the SoD ruleset. A prohibited combination without an approved exception is an Exception.',
     cols: ['User', 'Roles held', 'Rule', 'Exception approved?'],

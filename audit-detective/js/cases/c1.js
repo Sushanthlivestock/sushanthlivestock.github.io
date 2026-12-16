@@ -157,6 +157,21 @@ export default {
       ] },
       why: { t: "Off the record? He was upset. His full-and-final settlement is on hold — Finance flagged a recovery on his notice period. He kept calling about it.", end: true },
     } },
+    { who: 'vikram', intro: 'Financial Controller · business owner of NovaLedger', nodes: {
+      start: { t: "NovaLedger is Finance's system, yes. But user accounts are an IT matter. I sign what they send me.", ch: [
+        { t: 'Policy 5.4.3 says application owners confirm revocation of app accounts.', req: 'policy', to: 'own', sc: 1 },
+        { t: 'Did anyone ask you to remove Rohit from NovaLedger?', to: 'ask', sc: 1 },
+        { t: 'So nobody owns anything here?', to: 'snap', sc: -1 },
+      ] },
+      snap: { t: "I own a ₹900-crore ledger, young man. Ask a sensible question.", to: 'start' },
+      ask: { t: "Nobody asked. IT closes the ticket; it never comes to me.", ch: [
+        { t: 'Policy 5.4.3 says application owners confirm revocation of app accounts.', req: 'policy', to: 'own', sc: 1 },
+      ] },
+      own: { t: "...Then the policy assumes a step that doesn't exist. No ticket ever reaches the application owner. And the monthly reconciliation in 5.4.4 — I've never seen one.", ch: [
+        { t: 'Rohit\'s F&F was on hold. Who decided that?', to: 'ff', sc: 1 },
+      ] },
+      ff: { t: "My team flagged a notice-period recovery. Standard. Though I'm told it was cleared a few days ago — not by me. Someone senior must have intervened.", end: true },
+    } },
     { who: 'rohit', req: ['vpn'], intro: 'Former Finance Analyst · met at a café in Ameerpet', nodes: {
       start: { t: "You're the auditor? I don't work there anymore. I have nothing to say.", ch: [
         { t: 'Someone logged in as you at 02:14 on 3rd November.', to: 'deny', sc: 0 },

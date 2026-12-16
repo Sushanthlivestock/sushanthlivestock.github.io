@@ -168,6 +168,16 @@ export default {
       ] },
       move: { t: "Treasury sweeps suspense balances to vendor clearing at month end, after my sign-off. I haven't signed anything for November yet. Keep it that way.", end: true },
     } },
+    { who: 'lakshmi', intro: 'Infrastructure & Backup Engineer · knows the deploy_admin password', nodes: {
+      start: { t: "deploy_admin? Yes, I know the password. All of DevOps does. We use it when Jenkins agents get stuck.", ch: [
+        { t: 'Were you on the bastion on the night of 17-Nov?', to: 'night', sc: 1 },
+        { t: 'The register says it was last rotated in February 2025.', req: 'shared', to: 'rot', sc: 1 },
+      ] },
+      night: { t: "Until about 11 PM, patching the Kafka nodes. My session closed at 22:58 — check the log. I was asleep by midnight.", ch: [
+        { t: 'The register says it was last rotated in February 2025.', req: 'shared', to: 'rot', sc: 1 },
+      ] },
+      rot: { t: "We asked to move it into Vault twice. The CTO's office said it would 'slow down releases'. So it stayed in a shared note.", end: true },
+    } },
   ],
   sample: { id: 'WP-CM02', title: 'Sample Test: Changes', instr: 'Test 6 production changes against Policy §6 — approved (CAB, or ECAB for emergencies) BEFORE deployment. Mark each Pass or Exception.',
     cols: ['Change', 'Type', 'Approved', 'Deployed', 'Notes'],

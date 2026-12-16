@@ -1,6 +1,6 @@
-import { Cloud, checkName, cleanName, errText } from './cloud.js?v=3';
-import { Sfx } from './audio.js?v=3';
-import { CHARS, RANKS, rankOf, nextRank } from './chars.js?v=3';
+import { Cloud, checkName, cleanName, errText } from './cloud.js?v=4';
+import { Sfx } from './audio.js?v=4';
+import { CHARS, RANKS, rankOf, nextRank } from './chars.js?v=4';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), bgEl = $('#bg'), modal = $('#modal');
@@ -62,7 +62,7 @@ const caseSolved = id => !!(S.cases[id] && S.cases[id].solved);
 const solvedCount = () => META.filter(m => caseSolved(m.id)).length;
 function unlocked(m) { if (m.no === 1) return true; if (m.no === 5) return ['c1', 'c2', 'c3', 'c4'].every(caseSolved); return caseSolved('c' + (m.no - 1)); }
 const userName = () => Cloud.user ? Cloud.user.name : 'Guest';
-async function loadCase(id) { if (CASES[id]) return CASES[id]; const m = await import(`./cases/${id}.js?v=3`); CASES[id] = m.default; AVAIL[id] = true; return m.default; }
+async function loadCase(id) { if (CASES[id]) return CASES[id]; const m = await import(`./cases/${id}.js?v=4`); CASES[id] = m.default; AVAIL[id] = true; return m.default; }
 async function probeCases() { await Promise.all(META.map(m => loadCase(m.id).catch(() => { AVAIL[m.id] = false; }))); }
 function hud(extra = '') {
   const r = rankOf(S.rep).name;

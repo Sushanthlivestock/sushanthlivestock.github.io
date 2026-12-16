@@ -141,6 +141,16 @@ export default {
       bye: { t: "Anytime. My door is always open.", end: true },
       vault: { t: "...Performance tuning. The settlement batch was slow. I'm the CTO — break-glass access is my job. This conversation is over. Talk to the CFO if you want anything else from me.", end: true },
     } },
+    { who: 'ravi', intro: 'IT Admin · ran the August mailbox clean-up', nodes: {
+      start: { t: "The distribution lists? We cleaned up hundreds after the HRMS upgrade. Orphaned lists, leavers, duplicates.", ch: [
+        { t: 'backup-alerts@novapay.in has had zero members since 19-Aug.', req: 'alert', to: 'dl', sc: 2 },
+        { t: 'Who signs off a clean-up like that?', to: 'who', sc: 1 },
+      ] },
+      who: { t: "Nobody, really. I ran a script that removed anyone not matched to an active HR record. Service and shared mailboxes got caught too.", ch: [
+        { t: 'backup-alerts@novapay.in has had zero members since 19-Aug.', req: 'alert', to: 'dl', sc: 2 },
+      ] },
+      dl: { t: "...The on-call members were in a shared mailbox, not named users. My script dropped them. So every backup warning since August went nowhere. Nobody noticed because nobody was getting the noise.", end: true },
+    } },
   ],
   sample: { id: 'WP-OP04', title: 'Sample Test: Backups', instr: 'Test 6 backup items against Backup Policy §4 (full scope, failures resolved, quarterly restore, offsite rotation). Mark each Pass or Exception.',
     cols: ['Item', 'Date', 'Expected', 'Observed'],
