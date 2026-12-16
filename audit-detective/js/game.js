@@ -1,6 +1,6 @@
-import { Cloud, checkName, cleanName, errText } from './cloud.js?v=2';
-import { Sfx } from './audio.js?v=2';
-import { CHARS, RANKS, rankOf, nextRank } from './chars.js?v=2';
+import { Cloud, checkName, cleanName, errText } from './cloud.js?v=3';
+import { Sfx } from './audio.js?v=3';
+import { CHARS, RANKS, rankOf, nextRank } from './chars.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), bgEl = $('#bg'), modal = $('#modal');
@@ -62,11 +62,11 @@ const caseSolved = id => !!(S.cases[id] && S.cases[id].solved);
 const solvedCount = () => META.filter(m => caseSolved(m.id)).length;
 function unlocked(m) { if (m.no === 1) return true; if (m.no === 5) return ['c1', 'c2', 'c3', 'c4'].every(caseSolved); return caseSolved('c' + (m.no - 1)); }
 const userName = () => Cloud.user ? Cloud.user.name : 'Guest';
-async function loadCase(id) { if (CASES[id]) return CASES[id]; const m = await import(`./cases/${id}.js?v=2`); CASES[id] = m.default; AVAIL[id] = true; return m.default; }
+async function loadCase(id) { if (CASES[id]) return CASES[id]; const m = await import(`./cases/${id}.js?v=3`); CASES[id] = m.default; AVAIL[id] = true; return m.default; }
 async function probeCases() { await Promise.all(META.map(m => loadCase(m.id).catch(() => { AVAIL[m.id] = false; }))); }
 function hud(extra = '') {
   const r = rankOf(S.rep).name;
-  return `<div class="hud"><div class="grp"><button class="back" data-act="home">☰ Menu</button><span>Detective: <b>${esc(userName())}</b></span><span>Rank: <b>${r}</b></span></div><div class="grp">${extra}<span>Cases solved <b>${solvedCount()}/5</b></span><span>Reputation <b>${S.rep}</b></span><span class="savep"></span></div></div>`;
+  return `<div class="hud"><div class="grp"><button class="back" data-act="home">☰ Menu</button><span>Detective: <b>${esc(userName())}</b></span><span>Rank: <b>${r}</b></span></div><div class="grp">${extra}<button class="back mute" data-act="mute" title="Sound">${S.settings.sound ? '🔊' : '🔇'}</button><span>Cases solved <b>${solvedCount()}/5</b></span><span>Reputation <b>${S.rep}</b></span><span class="savep"></span></div></div>`;
 }
 function bindActs(root = app) { root.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', e => { Sfx.click(); ACT[b.dataset.act](b.dataset.arg, e); })); }
 
@@ -133,7 +133,7 @@ const fmtT = s => `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:
 const keysOf = C => Object.keys(C.clues).filter(k => C.clues[k].key);
 function caseHud(C) {
   const k = keysOf(C), f = S.cur.flagged.filter(x => C.clues[x] && C.clues[x].key).length;
-  return `<div class="hud"><div class="grp"><button class="back" data-act="toBoard">◂ Board</button><span>CASE ${pad(C.no)}: <b>${esc(C.title.toUpperCase())}</b></span></div><div class="grp"><span class="clock">${fmtT(S.cur.el)}</span><span>EVIDENCE <b>${pad(f)}/${pad(k.length)}</b></span><span class="savep"></span></div></div>`;
+  return `<div class="hud"><div class="grp"><button class="back" data-act="toBoard">◂ Board</button><span>CASE ${pad(C.no)}: <b>${esc(C.title.toUpperCase())}</b></span></div><div class="grp"><button class="back mute" data-act="mute" title="Sound">${S.settings.sound ? '🔊' : '🔇'}</button><span class="clock">${fmtT(S.cur.el)}</span><span>EVIDENCE <b>${pad(f)}/${pad(k.length)}</b></span><span class="savep"></span></div></div>`;
 }
 
 // briefing
@@ -182,7 +182,7 @@ function desk(C) {
       <div class="scroll"><div class="evboard">${notes || '<div class="empty">Nothing pinned yet.<br>Open a file, tap the line that proves something, then flag it.</div>'}${herr}</div>
       <div style="padding:0 .85rem"><div class="casehead">OBJECTIVES</div><ul class="objs">${objs}${C.sample ? `<li class="${sm.done ? 'ok' : ''}">Conclude the sample test (${esc(C.sample.id)})</li>` : ''}</ul></div></div>
       <div class="meter"><div class="lab">CASE STRENGTH <span>${lvl}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
-      <div class="deskfoot"><button class="btn gold" id="repb" ${canReport ? '' : 'disabled'}>File findings report ▸</button><span class="hint">${canReport ? 'You can file now — or dig deeper for a better score.' : fk < C.minKeys ? `Pin at least ${C.minKeys} key pieces of evidence (${fk}/${C.minKeys})${needS ? ' and conclude the sample test' : ''}.` : 'Conclude the sample test in your workpaper first.'}</span></div></div>
+      <div class="deskfoot"><button class="btn ghost" data-act="hint">Ask Meera for a hint (−5)</button><button class="btn gold" id="repb" ${canReport ? '' : 'disabled'}>File findings report ▸</button><span class="hint">${canReport ? 'You can file now — or dig deeper for a better score.' : fk < C.minKeys ? `Pin at least ${C.minKeys} key pieces of evidence (${fk}/${C.minKeys})${needS ? ' and conclude the sample test' : ''}.` : 'Conclude the sample test in your workpaper first.'}</span></div></div>
   </div><nav class="tabs"><button data-tab="files" class="${tab === 'files' ? 'on' : ''}"><i>🗂</i>Files</button><button data-tab="doc" class="${tab === 'doc' ? 'on' : ''}"><i>🔍</i>Document</button><button data-tab="board" class="${tab === 'board' ? 'on' : ''}"><i>📌</i>Board${cur.flagged.length ? `<span class="bdg">${cur.flagged.length}</span>` : ''}</button></nav></section>`;
   let sel = null;
   app.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => { Sfx.paper(); cur.doc = b.dataset.doc; cur.tab = 'doc'; persist(); desk(C); const sc = $('#docb'); if (sc) sc.scrollTop = 0; });
@@ -196,10 +196,20 @@ function desk(C) {
   bindActs(); saveDot();
   if (!S.help) { S.help = 1; persist(); box(`<h3>THE EVIDENCE DESK</h3><p>1. Open a file from <b>Case Files</b>.<br>2. Tap the single line that <b>proves</b> something, then press <b>Flag as evidence</b>.<br>3. Flagging noise or red herrings costs points — think before you pin.<br>4. Some interview questions only unlock once you've pinned the right evidence. Present it and people talk.<br>5. Every case has a <b>sample test</b> workpaper: mark each item Pass or Exception, then conclude it.<br>6. When the case is strong enough, <b>File findings report</b>: culprit, failed control, root cause, recommendation.</p><p class="hint">Your progress saves automatically, every step.</p><div class="row"><button class="btn solid" data-close>Start investigating</button></div>`); }
 }
+function hint() {
+  const C = CASES[S.cur.id], cur = S.cur; if (!C) return;
+  const miss = Object.keys(C.clues).filter(k => C.clues[k].key && !cur.flagged.includes(k));
+  let msg;
+  if (miss.length) { const k = miss[0], d = C.docs.find(x => (x.items || x.rows).some(it => it.k === k)); msg = d ? `"Look again at the <b>${esc(d.title)}</b>. One line there matters more than you think."` : `"Talk to people. Someone knows more than they've said."`; }
+  else if (C.sample && !(cur.sample || {}).done) msg = `"Your evidence is strong. Finish the <b>${esc(C.sample.title)}</b> workpaper before you file."`;
+  else { const t = C.talks.find(x => !(cur.talks[x.who] || {}).done); msg = t ? `"Have you finished with <b>${esc(CHARS[t.who].name)}</b>? Present your evidence — that's when people talk."` : `"You have everything. Write it up — and keep the culprit and the control straight."`; }
+  cur.hints = (cur.hints || 0) + 1; persist();
+  box(`<h3>MEERA</h3><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><img src="${img('p_meera')}" style="width:72px;height:72px;border-radius:50%;object-fit:cover" alt=""><p style="font-family:var(--type);font-size:1rem;margin:0">${msg}</p></div><p class="hint">Hints used this case: ${cur.hints} (−5 each)</p><div class="row"><button class="btn" data-close>Back to the desk</button></div>`);
+}
 function renderSample(C, sm) {
   const S_ = C.sample, all = S_.rows.every((r, i) => sm.ans[i] != null);
   const rows = S_.rows.map((r, i) => { const a = sm.ans[i], ok = a === r.ex;
-    return `<tr><td>${i + 1}</td>${r.c.map(x => `<td>${esc(x)}</td>`).join('')}<td class="sx">${sm.done ? `<b class="${ok ? 'ok' : 'no'}">${a ? 'Exception' : 'Pass'} ${ok ? '✓' : '✗'}</b><div class="why">${esc(r.why)}</div>` : `<button class="sxb ${a === false ? 'on' : ''}" data-sr="${i}" data-sx="0">Pass</button><button class="sxb ex ${a === true ? 'on' : ''}" data-sr="${i}" data-sx="1">Exception</button>`}</td></tr>`; }).join('');
+    return `<tr><td class="sn">${i + 1}</td>${r.c.map((x, j) => `<td data-l="${esc(S_.cols[j])}">${esc(x)}</td>`).join('')}<td class="sx">${sm.done ? `<b class="${ok ? 'ok' : 'no'}">${a ? 'Exception' : 'Pass'} ${ok ? '✓' : '✗'}</b><div class="why">${esc(r.why)}</div>` : `<button class="sxb ${a === false ? 'on' : ''}" data-sr="${i}" data-sx="0">Pass</button><button class="sxb ex ${a === true ? 'on' : ''}" data-sr="${i}" data-sx="1">Exception</button>`}</td></tr>`; }).join('');
   return `<h3>${esc(S_.title.toUpperCase())} <small>${esc(S_.id)}</small></h3><div class="docsys">Workpaper ${esc(S_.id)} · Prepared by ${esc(userName())} · Reviewer M. Iyer</div>
     <div class="scroll doc" id="docb"><p class="sinstr">${esc(S_.instr)}</p><div class="tbwrap"><table class="tb samp"><thead><tr><th>#</th>${S_.cols.map(c => `<th>${esc(c)}</th>`).join('')}<th>Conclusion</th></tr></thead><tbody>${rows}</tbody></table></div></div>
     <div class="flagbar"><span class="sel-t">${sm.done ? 'Test concluded. Exceptions support your findings.' : `${Object.keys(sm.ans).length}/${S_.rows.length} items concluded. Use the evidence files to decide.`}</span>${sm.done ? '' : `<button class="btn flagb" id="sconc" ${all ? '' : 'disabled'}>CONCLUDE TEST</button>`}</div>`;
@@ -288,6 +298,7 @@ function score(C) {
     ['Red herrings', -2 * cur.herring, cur.herring],
     ['Hostile questioning', 2 * neg, -neg],
     ['Resubmissions', -10 * cur.tries, cur.tries],
+    ['Hints from Meera', -5 * (cur.hints || 0), cur.hints || 0],
   ];
   const total = Math.max(0, Math.min(100, parts.reduce((s, p) => s + p[1], 0)));
   const solved = correct[0] && correct[1];
@@ -413,6 +424,8 @@ const ACT = {
   auth: () => { Sfx.unlock(); authBox('create'); },
   open: id => openCase(id),
   epi: () => epilogue(0),
+  mute: (a, e) => { S.settings.sound = !S.settings.sound; applySettings(); persist(); if (S.settings.sound) Sfx.unlock(); const b = e && e.currentTarget; if (b) b.textContent = S.settings.sound ? '🔊' : '🔇'; },
+  hint: () => hint(),
   lb: showLB, settings: settingsBox, credits: creditsBox,
   signout: async () => { if (!(await confirmBox('Sign out?', 'Your progress is saved to the cloud. Sign back in with the same name and password on any device.', 'Sign out'))) return; await Cloud.signOut(); loadSave(); title(); },
 };
