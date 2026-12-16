@@ -80,7 +80,7 @@ export const Audio = {
     const now = C.currentTime;
     if (mode === 'train' && st.sfx) {
       if (clackT < now) clackT = now + 0.05;
-      while (clackT < now + 0.3) { this.clack(clackT, 1); this.clack(clackT + 0.13, 0.8); clackT += 1.05 + Math.random() * 0.06; }
+      while (clackT < now + 0.3) { this.clack(clackT, 1); this.clack(clackT + 0.13, 0.8); clackT += this.fastClack ? 0.42 : 1.05 + Math.random() * 0.06; }
     }
     if (st.music && this.nextNote < now + 0.3) {
       // Mohanam scale (C D E G A) across two octaves, wandering melody
@@ -95,6 +95,16 @@ export const Audio = {
       if (f) this.pluck(f * (mode === 'quiet' ? 1 : 0.5) * (Math.random() < 0.2 ? 2 : 1), Math.max(now, this.nextNote), mode === 'train' ? 0.14 : 0.2);
       this.nextNote = Math.max(now, this.nextNote) + gap;
     }
+  },
+  bridge(on) { if (!started) return; rumble.f.frequency.setTargetAtTime(on ? 420 : 170, C.currentTime, 0.4); rumble.g.gain.setTargetAtTime(on ? 0.8 : 0.55, C.currentTime, 0.4); this.fastClack = on; },
+  whoosh() {
+    if (!started || !st.sfx) return; const t = C.currentTime;
+    const s = C.createBufferSource(); s.buffer = noiseBuf; const f = C.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.8;
+    f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(900, t + 0.6); f.frequency.linearRampToValueAtTime(250, t + 2.8);
+    const g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.9, t + 0.3); g.gain.setValueAtTime(0.9, t + 2.2); g.gain.linearRampToValueAtTime(0, t + 2.9);
+    s.connect(f); f.connect(g); g.connect(sfxG); s.start(t); s.stop(t + 3);
+    for (let k = 0; k < 14; k++) this.clack(t + 0.2 + k * 0.18, 0.6);
+    this.horn();
   },
   horn() {
     if (!started || !st.sfx) return; const t = C.currentTime;

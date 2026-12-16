@@ -223,11 +223,11 @@ function enter(phase, step = 0) {
     show('#window', false); show('#board', false); show('#hud'); setBg('intro_letter'); Audio.setMode('quiet');
     runNodes(INTRO, step, () => fadeTo(() => { S.st = 0; enter('map'); }));
   } else if (phase === 'map') {
-    show('#dlg', false); show('#window', false); show('#board', false); show('#hud', false); show('#map'); renderMap(); Audio.setMode('quiet');
+    stopSpotter(); show('#motes', false); show('#rain', false); show('#dlg', false); show('#window', false); show('#board', false); show('#hud', false); show('#map'); renderMap(); Audio.setMode('quiet');
     preload([STATIONS[S.st] ? STATIONS[S.st].img : 'end_golden']);
   } else if (phase === 'travel') {
     show('#board', false); show('#hud'); const w = $('#window');
-    w.className = 'tod-' + (st.ttod || travelTod(S.st)); show('#window'); startSpotter(travelTod(S.st) === 'night'); Audio.setMode('train'); if (step === 0) Audio.horn();
+    w.className = 'tod-' + (st.ttod || travelTod(S.st)); show('#window'); startSpotter(travelTod(S.st) === 'night'); startEvents(st); Audio.setMode('train'); if (step === 0) Audio.horn();
     preload([st.img]);
     runNodes(st.travel, step, async () => {
       toast(ui('arriving', { s: t(st.name) })); w.classList.add('slow'); Audio.horn(); await wait(1800);
@@ -238,10 +238,10 @@ function enter(phase, step = 0) {
     const b = $('#board'); b.querySelector('.b1').textContent = st.board[0]; b.querySelector('.b2').textContent = st.board[1]; b.querySelector('.b3').textContent = st.board[2];
     show('#board'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     clearTimeout(b.tm); b.tm = setTimeout(() => show('#board', false), 6500);
-    show('#rain', st.id === 'palakkad');
+    show('#rain', st.id === 'palakkad'); show('#motes', ['dawn', 'morning', 'night', 'dusk'].includes(st.tod));
     runNodes(st.scene, step, () => enter('game'));
   } else if (phase === 'game') {
-    show('#board', false); show('#rain', false); openGame();
+    show('#board', false); show('#motes', false); show('#rain', false); openGame();
   } else if (phase === 'postcard') {
     openPostcard();
   } else if (phase === 'ending') {
@@ -273,7 +273,14 @@ function startSpotter(night) {
   };
   spotTm = setTimeout(spawn, 2500);
 }
-function stopSpotter() { clearTimeout(spotTm); $$('#window .spot').forEach(e => e.remove()); }
+function stopSpotter() { clearTimeout(spotTm); evTm.forEach(clearTimeout); evTm = []; $$('#window .spot').forEach(e => e.remove()); $('#window').classList.remove('onbridge', 'pass'); }
+let evTm = [];
+const BRIDGES = { vijayawada: 1, nellore: 1, ernakulam: 1, renigunta: 0 };
+function startEvents(st) {
+  const w = $('#window');
+  if (BRIDGES[st.id]) evTm.push(setTimeout(() => { w.classList.add('onbridge'); Audio.bridge(true); evTm.push(setTimeout(() => { w.classList.remove('onbridge'); Audio.bridge(false); }, 5200)); }, 6000));
+  evTm.push(setTimeout(() => { w.classList.add('pass'); Audio.whoosh(); evTm.push(setTimeout(() => w.classList.remove('pass'), 3000)); }, BRIDGES[st.id] ? 16000 : 9000 + Math.random() * 5000));
+}
 
 /* ---------------- mini game ---------------- */
 let curGame = null;
