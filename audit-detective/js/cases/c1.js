@@ -180,7 +180,7 @@ export default {
   report: [
     { q: 'Who logged in as r.kumar at 02:14 on 03-Nov?', kind: 'who', a: 2, opts: [
       { t: 'Ravi Teja, using admin rights', img: 'ravi' }, { t: 'Priya Raghavan, to cover the delay', img: 'priya' },
-      { t: 'Rohit Kumar himself, from his personal laptop over VPN', img: 'rohit' }, { t: 'The svc_recon batch job', img: null }] },
+      { t: 'Rohit Kumar himself, from his personal laptop over VPN', img: 'rohit' }, { t: 'The svc_recon batch job', img: null, ph: '[ service account ]' }] },
     { q: 'Which control failed?', a: 1, opts: [
       { t: 'Change management — unapproved change to NovaLedger' }, { t: 'Timely revocation of access for terminated users (LA-03)' },
       { t: 'Segregation of duties in the AP process' }, { t: 'Password complexity and expiry settings' }] },

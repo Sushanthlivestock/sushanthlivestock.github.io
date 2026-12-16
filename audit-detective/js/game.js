@@ -191,6 +191,7 @@ function desk(C) {
   $('#flagb').onclick = () => { if (sel == null) return; flag(C, d, +sel); };
   $('#repb').onclick = () => { Sfx.click(); go('report'); };
   bindActs(); saveDot();
+  if (!S.help) { S.help = 1; persist(); box(`<h3>THE EVIDENCE DESK</h3><p>1. Open a file from <b>Case Files</b>.<br>2. Tap the single line that <b>proves</b> something, then press <b>Flag as evidence</b>.<br>3. Flagging noise or red herrings costs points — think before you pin.<br>4. Some interview questions only unlock once you've pinned the right evidence. Present it and people talk.<br>5. When the case is strong enough, <b>File findings report</b>: culprit, failed control, root cause, recommendation.</p><p class="hint">Your progress saves automatically, every step.</p><div class="row"><button class="btn solid" data-close>Start investigating</button></div>`); }
 }
 function renderDoc(d) {
   const cur = S.cur, cls = i => { const m = cur.marks[d.id + ':' + i]; return 'ln' + (m === 'flag' ? ' flag' : m === 'miss' ? ' miss' : ''); };
@@ -251,7 +252,7 @@ function talk(C) {
 function report(C) {
   setBg('bg_desk', true); rain(false); startTick();
   const cur = S.cur;
-  const qs = C.report.map((q, qi) => `<div class="q"><h4>${qi + 1}. ${esc(q.q)}</h4><div class="opts ${q.kind === 'who' ? 'who' : ''}">${q.opts.map((o, oi) => `<button class="opt ${cur.ans[qi] === oi ? 'on' : ''}" data-q="${qi}" data-o="${oi}">${q.kind === 'who' ? (o.img ? `<img src="${img('p_' + o.img)}" alt="">` : '<div class="noimg">[ system ]</div>') : ''}${esc(o.t)}</button>`).join('')}</div></div>`).join('');
+  const qs = C.report.map((q, qi) => `<div class="q"><h4>${qi + 1}. ${esc(q.q)}</h4><div class="opts ${q.kind === 'who' ? 'who' : ''}">${q.opts.map((o, oi) => `<button class="opt ${cur.ans[qi] === oi ? 'on' : ''}" data-q="${qi}" data-o="${oi}">${q.kind === 'who' ? (o.img ? `<img src="${img('p_' + o.img)}" alt="">` : `<div class="noimg">${esc(o.ph || '[ system ]')}</div>`) : ''}${esc(o.t)}</button>`).join('')}</div></div>`).join('');
   const all = C.report.every((q, i) => cur.ans[i] != null);
   app.innerHTML = `<section class="screen">${caseHud(C)}<div class="rep"><div class="repcard"><h2>FINDINGS REPORT</h2>
     <div class="sub">Case ${pad(C.no)} · ${esc(C.title)} · ${esc(C.area)} · Prepared by ${esc(userName())} · Reviewer: M. Iyer</div>${qs}
@@ -298,7 +299,7 @@ function verdict(C) {
   for (const k of cur.flagged) { const c = C.clues[k]; if (c && c.thread) { const tx = `Case ${pad(C.no)}: ${c.n}`; if (!S.threads.includes(tx)) S.threads.push(tx); } }
   const newRank = rankOf(S.rep).name; S.cur = null; persist(true); updateLB();
   const nextM = META.find(m => m.no === C.no + 1);
-  app.innerHTML = `<section class="screen">${hud()}<div class="ver"><div class="vcard"><div class="seal">⚖</div><h2>CASE SOLVED</h2><p class="hint">Culprit identified · Control: ${esc(C.report[1].opts[C.report[1].a].t.replace(/ \(.*\)/, ''))}</p>
+  app.innerHTML = `<section class="screen">${hud()}<div class="ver"><div class="vcard"><div class="seal">⚖</div><h2>CASE SOLVED</h2><p class="hint">Culprit identified · Control: ${esc(C.report[1].opts[C.report[1].a].t.split(/ — |: | \(/)[0])}</p>
     <div class="bigstars">${'★'.repeat(r.stars)}<span class="off">${'★'.repeat(3 - r.stars)}</span></div><div class="hint">${r.stars}/3 · Score ${r.total} · Time ${fmtT(cur.el)}</div>
     <div class="bd">${r.parts.filter(p => p[1] !== 0 || p[0].startsWith('Find')).map(p => `<span>${p[0]} (${p[2]})</span><span class="${p[1] >= 0 ? 'ok' : 'no'}">${p[1] >= 0 ? '+' : ''}${p[1]}</span>`).join('')}</div>
     <div class="hint">Reputation ${oldRep} → <b style="color:var(--teal)">${S.rep}</b>${prev.best ? ` (best on this case: ${S.cases[C.id].best})` : ''}</div>
