@@ -262,3 +262,12 @@ input[type=range]{width:140px;accent-color:var(--teal)}
   .btn.flagb{font-size:1rem;padding:.45em .9em;white-space:nowrap}
   .flagbar{padding:.5rem .6rem}
 }
+.sinstr{font-size:.88rem;color:#d6d0c4;margin:.7rem .85rem;line-height:1.5}
+.tb.samp td{white-space:normal;min-width:80px;vertical-align:top}
+.tb.samp td.sx{min-width:170px;white-space:nowrap}
+.sxb{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:.35em .6em;font-size:.75rem;margin:0 .25rem .2rem 0;color:#cfd}
+.sxb.on{background:rgba(143,216,160,.2);border-color:#8fd8a0;color:#dfffe6}
+.sxb.ex.on{background:rgba(226,69,60,.22);border-color:#e2453c;color:#ffd1cc}
+.tb.samp .ok{color:#8fd8a0}.tb.samp .no{color:#ff9a90}
+.tb.samp .why{white-space:normal;font-size:.72rem;color:var(--dim);margin-top:.2rem;max-width:240px}
+@media (max-width:860px){.toast{top:auto;bottom:calc(4.6rem + var(--safe-b));transform:translateX(-50%) translateY(12px)}.toast.on{transform:translateX(-50%) translateY(0)}}

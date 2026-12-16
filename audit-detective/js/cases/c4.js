@@ -142,6 +142,16 @@ export default {
       vault: { t: "...Performance tuning. The settlement batch was slow. I'm the CTO — break-glass access is my job. This conversation is over. Talk to the CFO if you want anything else from me.", end: true },
     } },
   ],
+  sample: { id: 'WP-OP04', title: 'Sample Test: Backups', instr: 'Test 6 backup items against Backup Policy §4 (full scope, failures resolved, quarterly restore, offsite rotation). Mark each Pass or Exception.',
+    cols: ['Item', 'Date', 'Expected', 'Observed'],
+    rows: [
+      { c: ['NovaLedger full backup', '14-Nov', 'All 4 schemas', 'All 4 schemas, 411.8 GB'], ex: false, why: 'Complete scope, before the exclusion.' },
+      { c: ['NovaLedger full backup', '20-Nov', 'All 4 schemas', 'NLAUDIT missing, 256 GB, "with exclusions"'], ex: true, why: 'In-scope audit schema excluded without a CR.' },
+      { c: ['settle-engine DB backup', '20-Nov', 'Full + logs', 'Full + logs, success'], ex: false, why: 'Complete and successful.' },
+      { c: ['NovaLedger restore test', 'Q2 (Sep)', 'Tested quarterly', 'Deferred — no evidence'], ex: true, why: 'Quarterly restore test not performed.' },
+      { c: ['Offsite tape rotation', '25-Nov', 'Weekly pickup', 'No media released'], ex: true, why: 'Offsite copies stopped — "hold per CTO office".' },
+      { c: ['AD system-state backup', '20-Nov', 'Daily', 'Success, alert to soc-alerts (4 members)'], ex: false, why: 'Complete and monitored.' },
+    ] },
   report: [
     { q: 'Who made the change that stopped the audit trail being backed up?', kind: 'who', a: 0, opts: [
       { t: 'Lakshmi Narayan — edited the job with no change request', img: 'lakshmi' }, { t: 'Ravi Teja, during the mailbox clean-up', img: 'ravi' },

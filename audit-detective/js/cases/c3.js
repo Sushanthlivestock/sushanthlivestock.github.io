@@ -152,6 +152,16 @@ export default {
       uar: { t: "...The listing didn't show conflicts. It's fifty pages of user IDs. I trusted it. I'll accept that review was not real. But I did not create that vendor and I did not approve those payments.", end: true },
     } },
   ],
+  sample: { id: 'WP-LA07', title: 'Sample Test: SoD Conflicts', instr: 'Test 6 NovaLedger users against the SoD ruleset. A prohibited combination without an approved exception is an Exception.',
+    cols: ['User', 'Roles held', 'Rule', 'Exception approved?'],
+    rows: [
+      { c: ['a.smith', 'AP_CLERK', '—', 'n/a'], ex: false, why: 'Single role, no conflict.' },
+      { c: ['f.qureshi', 'AP_EXEC + AP_APPROVER', 'AP-02 High', 'No'], ex: true, why: 'Prohibited combination with no CFO exception — and self-approval switched on.' },
+      { c: ['b.jones', 'AP_CLERK + GL_SUPERVISOR', 'AP-03 Medium', 'Monitored monthly (evidence on file)'], ex: false, why: 'Medium conflict, treated as the ruleset requires: monthly monitoring with evidence.' },
+      { c: ['m.khan', 'VENDOR_MAINT + VENDOR_BANK_VERIFY', 'AP-01 High', 'No'], ex: true, why: 'One person can change and "verify" vendor bank details — prohibited.' },
+      { c: ['r.iyengar', 'AP_APPROVER', '—', 'n/a'], ex: false, why: 'Single role, no conflict.' },
+      { c: ['k.patel', 'AR_CLERK', '—', 'n/a'], ex: false, why: 'Receivables only, no AP conflict.' },
+    ] },
   report: [
     { q: 'Who made the Sri Sai payments possible end to end?', kind: 'who', a: 1, opts: [
       { t: 'Vikram Rao, by approving the runs', img: 'vikram' }, { t: 'Farhan Qureshi — created the vendor, changed its bank and approved his own payments', img: 'farhan' },

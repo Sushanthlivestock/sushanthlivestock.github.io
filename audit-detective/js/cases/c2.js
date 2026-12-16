@@ -169,6 +169,16 @@ export default {
       move: { t: "Treasury sweeps suspense balances to vendor clearing at month end, after my sign-off. I haven't signed anything for November yet. Keep it that way.", end: true },
     } },
   ],
+  sample: { id: 'WP-CM02', title: 'Sample Test: Changes', instr: 'Test 6 production changes against Policy §6 — approved (CAB, or ECAB for emergencies) BEFORE deployment. Mark each Pass or Exception.',
+    cols: ['Change', 'Type', 'Approved', 'Deployed', 'Notes'],
+    rows: [
+      { c: ['CHG-4438', 'Emergency', 'ECAB 03-Nov 02:10', '03-Nov 02:40', 'P1 INC-79310; PIR at CAB 10-Nov'], ex: false, why: 'A genuine P1, ECAB approval before deployment, and a post-implementation review.' },
+      { c: ['CHG-4452', 'Normal', 'CAB 10-Nov 16:00', '10-Nov 14:20', 'Deployed via pipeline'], ex: true, why: 'Deployed 1 h 40 min BEFORE CAB approved it.' },
+      { c: ['CHG-4460', 'Normal', 'CAB 17-Nov 16:00', '17-Nov 20:10', 'Approval gate PASSED'], ex: false, why: 'Approved, then deployed through the gate.' },
+      { c: ['CHG-4462', 'Normal', 'CAB 17-Nov 16:00', '17-Nov 16:30', 'Approval gate PASSED'], ex: false, why: 'Approved before deployment.' },
+      { c: ['CHG-4465', 'Normal', 'Deferred', 'Not deployed (aborted)', 'Gate PENDING'], ex: false, why: 'Never reached production — the gate worked.' },
+      { c: ['CHG-4471', 'Emergency', 'sneha.r 18-Nov 09:12', '18-Nov 00:47', 'SKIP_APPROVAL_GATE=true'], ex: true, why: 'No incident, no ECAB, approved 8 hours after go-live.' },
+    ] },
   report: [
     { q: 'Who pushed the unauthorised change to production?', kind: 'who', a: 0, opts: [
       { t: 'Arjun Mehta, using the shared deploy_admin account', img: 'arjun' }, { t: 'Sneha Reddy, by approving it', img: 'sneha' },

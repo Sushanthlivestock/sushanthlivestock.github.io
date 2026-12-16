@@ -177,6 +177,16 @@ export default {
       who: { t: "No name. No DP. It just ended with \"— K\". I sent the file to the number and deleted the chat. I know how that sounds.", gain: 'thread', end: true },
     } },
   ],
+  sample: { id: 'WP-LA03', title: 'Sample Test: Leavers', instr: 'Test 6 of the 27 leavers against Policy §5.4.2 — ALL access (AD, NovaLedger, VPN) revoked within 24 hours of LWD. Mark each one Pass or Exception.',
+    cols: ['Leaver', 'LWD', 'AD disabled', 'NovaLedger', 'VPN'],
+    rows: [
+      { c: ['Mohan Joseph', '02-Sep', '02-Sep 17:40', 'End-dated 02-Sep', 'No VPN account'], ex: false, why: 'Everything revoked on the LWD.' },
+      { c: ['Anil Gupta', '15-Oct', '15-Oct 18:05', 'SSO (via AD)', 'Revoked 15-Oct'], ex: false, why: 'SSO user, so disabling AD removed NovaLedger too. Same day.' },
+      { c: ['Rohit Kumar', '12-Oct', '14-Oct 10:02', 'ACTIVE (local)', 'ACTIVE (local)'], ex: true, why: 'AD late by ~2 days; local NovaLedger and VPN accounts never revoked.' },
+      { c: ['Tarun Shetty', '20-Oct', '21-Oct 11:18', 'SSO (via AD)', 'No VPN account'], ex: false, why: 'Within 24 hours of the end of the LWD.' },
+      { c: ['Sana Bhat', '25-Oct', '25-Oct 19:40', 'SSO (via AD)', 'ACTIVE as of 06-Nov'], ex: true, why: 'Her local VPN account is still active — the same gap as Rohit.' },
+      { c: ['Divya Menon', '31-Oct', '31-Oct 18:10', 'End-dated 31-Oct', 'Revoked 31-Oct'], ex: false, why: 'All access removed on the LWD.' },
+    ] },
   report: [
     { q: 'Who logged in as r.kumar at 02:14 on 03-Nov?', kind: 'who', a: 2, opts: [
       { t: 'Ravi Teja, using admin rights', img: 'ravi' }, { t: 'Priya Raghavan, to cover the delay', img: 'priya' },

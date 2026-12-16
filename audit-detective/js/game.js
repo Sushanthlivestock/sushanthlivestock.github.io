@@ -1,6 +1,6 @@
-import { Cloud, checkName, cleanName, errText } from './cloud.js?v=1';
-import { Sfx } from './audio.js?v=1';
-import { CHARS, RANKS, rankOf, nextRank } from './chars.js?v=1';
+import { Cloud, checkName, cleanName, errText } from './cloud.js?v=2';
+import { Sfx } from './audio.js?v=2';
+import { CHARS, RANKS, rankOf, nextRank } from './chars.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), bgEl = $('#bg'), modal = $('#modal');
@@ -62,7 +62,7 @@ const caseSolved = id => !!(S.cases[id] && S.cases[id].solved);
 const solvedCount = () => META.filter(m => caseSolved(m.id)).length;
 function unlocked(m) { if (m.no === 1) return true; if (m.no === 5) return ['c1', 'c2', 'c3', 'c4'].every(caseSolved); return caseSolved('c' + (m.no - 1)); }
 const userName = () => Cloud.user ? Cloud.user.name : 'Guest';
-async function loadCase(id) { if (CASES[id]) return CASES[id]; const m = await import(`./cases/${id}.js?v=1`); CASES[id] = m.default; AVAIL[id] = true; return m.default; }
+async function loadCase(id) { if (CASES[id]) return CASES[id]; const m = await import(`./cases/${id}.js?v=2`); CASES[id] = m.default; AVAIL[id] = true; return m.default; }
 async function probeCases() { await Promise.all(META.map(m => loadCase(m.id).catch(() => { AVAIL[m.id] = false; }))); }
 function hud(extra = '') {
   const r = rankOf(S.rep).name;
@@ -161,37 +161,48 @@ function lineText(d, it) { return it.c ? it.c.join('  ·  ') : it.t; }
 function desk(C) {
   setBg('bg_desk', true); rain(false); startTick();
   const cur = S.cur; if (!cur.doc) cur.doc = C.docs[0].id;
-  const d = C.docs.find(x => x.id === cur.doc) || C.docs[0]; cur.seen[d.id] = 1;
+  const isS = cur.doc === '__sample' && C.sample, sm = cur.sample ||= { ans: {}, done: false };
+  const d = isS ? null : (C.docs.find(x => x.id === cur.doc) || C.docs[0]); if (d) cur.seen[d.id] = 1;
   const keys = keysOf(C), fk = cur.flagged.filter(x => C.clues[x] && C.clues[x].key).length, pct = Math.round(100 * fk / keys.length);
   const lvl = pct >= 80 ? 'HIGH' : pct >= 40 ? 'MEDIUM' : 'LOW';
   const flagsIn = doc => doc.items ? doc.items.filter((it, i) => cur.marks[doc.id + ':' + i] === 'flag').length : doc.rows.filter((it, i) => cur.marks[doc.id + ':' + i] === 'flag').length;
-  const files = C.docs.map(x => `<button class="${x.id === d.id ? 'on' : ''}" data-doc="${x.id}"><span class="ic">${ICON[x.icon] || '📄'}</span>${esc(x.title)}${flagsIn(x) ? `<span class="cnt">📌${flagsIn(x)}</span>` : !cur.seen[x.id] ? '<span class="new"></span>' : ''}</button>`).join('');
+  const files = C.docs.map(x => `<button class="${d && x.id === d.id ? 'on' : ''}" data-doc="${x.id}"><span class="ic">${ICON[x.icon] || '📄'}</span>${esc(x.title)}${flagsIn(x) ? `<span class="cnt">📌${flagsIn(x)}</span>` : !cur.seen[x.id] ? '<span class="new"></span>' : ''}</button>`).join('');
   const talks = C.talks.map(t => { const ch = CHARS[t.who], st = cur.talks[t.who] || {}, lk = t.req && !t.req.every(r => cur.flagged.includes(r));
     return `<button class="talkbtn ${lk ? 'lk' : ''}" data-talk="${t.who}"><img src="${img('p_' + t.who)}" alt="">${esc(ch.name)}<span class="cnt">${lk ? '🔒' : st.done ? '✓' : st.node && st.node !== 'start' ? '…' : ''}</span></button>`; }).join('');
   const notes = cur.flagged.map((k, i) => { const c = C.clues[k]; if (!c) return ''; return `<div class="note ${c.src === 'talk' || cur.talkClues?.includes(k) ? 'talk' : ''} ${c.thread ? 'thr' : ''}" style="--r:${(i % 2 ? 1 : -1) * (0.6 + (i * 37 % 10) / 10)}deg"><b>${esc(c.t)}</b>${esc(c.n)}</div>`; }).join('');
   const herr = Object.keys(C.clues).filter(k => C.clues[k].herring && cur.herringIds?.includes(k)).map(k => `<div class="note herr"><b>${esc(C.clues[k].t)}</b>${esc(C.clues[k].n)}</div>`).join('');
   const objs = C.objectives.map(o => `<li class="${o[1].every(x => cur.flagged.includes(x)) ? 'ok' : ''}">${esc(o[0])}</li>`).join('');
-  const canReport = fk >= C.minKeys;
+  const needS = C.sample && !sm.done, canReport = fk >= C.minKeys && !needS;
   const tab = cur.tab || 'files';
   app.innerHTML = `<section class="screen">${caseHud(C)}<div class="desk">
-    <div class="pane ${tab === 'files' ? 'show' : ''}" id="pfiles"><h3>CASE FILES <small>${C.docs.length} items</small></h3><div class="scroll files">${files}<div class="sect">INTERVIEWS</div>${talks}</div></div>
-    <div class="pane ${tab === 'doc' ? 'show' : ''}" id="pdoc"><h3>${esc(d.title.toUpperCase())} <small>tap a line to select</small></h3><div class="docsys">${esc(d.sys)}</div><div class="scroll doc" id="docb">${renderDoc(d)}</div>
-      <div class="flagbar"><span class="sel-t" id="selt">Select a line that proves something.</span><button class="btn flagb" id="flagb" disabled>FLAG AS EVIDENCE</button></div></div>
+    <div class="pane ${tab === 'files' ? 'show' : ''}" id="pfiles"><h3>CASE FILES <small>${C.docs.length} items</small></h3><div class="scroll files">${files}${C.sample ? `<div class="sect">WORKPAPER</div><button class="${isS ? 'on' : ''}" data-doc="__sample"><span class="ic">🧪</span>${esc(C.sample.title)}<span class="cnt">${sm.done ? '✓' : Object.keys(sm.ans).length + '/' + C.sample.rows.length}</span></button>` : ''}<div class="sect">INTERVIEWS</div>${talks}</div></div>
+    <div class="pane ${tab === 'doc' ? 'show' : ''}" id="pdoc">${isS ? renderSample(C, sm) : `<h3>${esc(d.title.toUpperCase())} <small>tap a line to select</small></h3><div class="docsys">${esc(d.sys)}</div><div class="scroll doc" id="docb">${renderDoc(d)}</div>
+      <div class="flagbar"><span class="sel-t" id="selt">Select a line that proves something.</span><button class="btn flagb" id="flagb" disabled>FLAG AS EVIDENCE</button></div>`}</div>
     <div class="pane ${tab === 'board' ? 'show' : ''}" id="pboard"><h3>EVIDENCE BOARD <small>${cur.flagged.length} pinned</small></h3>
       <div class="scroll"><div class="evboard">${notes || '<div class="empty">Nothing pinned yet.<br>Open a file, tap the line that proves something, then flag it.</div>'}${herr}</div>
-      <div style="padding:0 .85rem"><div class="casehead">OBJECTIVES</div><ul class="objs">${objs}</ul></div></div>
+      <div style="padding:0 .85rem"><div class="casehead">OBJECTIVES</div><ul class="objs">${objs}${C.sample ? `<li class="${sm.done ? 'ok' : ''}">Conclude the sample test (${esc(C.sample.id)})</li>` : ''}</ul></div></div>
       <div class="meter"><div class="lab">CASE STRENGTH <span>${lvl}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
-      <div class="deskfoot"><button class="btn gold" id="repb" ${canReport ? '' : 'disabled'}>File findings report ▸</button><span class="hint">${canReport ? 'You can file now — or dig deeper for a better score.' : `Pin at least ${C.minKeys} key pieces of evidence (${fk}/${C.minKeys}).`}</span></div></div>
+      <div class="deskfoot"><button class="btn gold" id="repb" ${canReport ? '' : 'disabled'}>File findings report ▸</button><span class="hint">${canReport ? 'You can file now — or dig deeper for a better score.' : fk < C.minKeys ? `Pin at least ${C.minKeys} key pieces of evidence (${fk}/${C.minKeys})${needS ? ' and conclude the sample test' : ''}.` : 'Conclude the sample test in your workpaper first.'}</span></div></div>
   </div><nav class="tabs"><button data-tab="files" class="${tab === 'files' ? 'on' : ''}"><i>🗂</i>Files</button><button data-tab="doc" class="${tab === 'doc' ? 'on' : ''}"><i>🔍</i>Document</button><button data-tab="board" class="${tab === 'board' ? 'on' : ''}"><i>📌</i>Board${cur.flagged.length ? `<span class="bdg">${cur.flagged.length}</span>` : ''}</button></nav></section>`;
   let sel = null;
   app.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => { Sfx.paper(); cur.doc = b.dataset.doc; cur.tab = 'doc'; persist(); desk(C); const sc = $('#docb'); if (sc) sc.scrollTop = 0; });
   app.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => { const t = C.talks.find(x => x.who === b.dataset.talk); if (t.req && !t.req.every(r => cur.flagged.includes(r))) { Sfx.wrong(); toast(`🔒 You need stronger evidence before you can approach ${esc(CHARS[t.who].name)}.`, 'bad'); return; } Sfx.click(); cur.who = t.who; go('talk'); });
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { Sfx.click(); cur.tab = b.dataset.tab; persist(); app.querySelectorAll('.desk .pane').forEach(p => p.classList.remove('show')); $('#p' + cur.tab).classList.add('show'); app.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); });
+  app.querySelectorAll('[data-sx]').forEach(b => b.onclick = () => { if (sm.done) return; Sfx.click(); sm.ans[b.dataset.sr] = b.dataset.sx === '1'; persist(); const y = $('#docb').scrollTop; desk(C); $('#docb').scrollTop = y; });
+  const sc_ = $('#sconc'); if (sc_) sc_.onclick = () => { sm.done = true; const ok = C.sample.rows.filter((r, i) => sm.ans[i] === r.ex).length; ok === C.sample.rows.length ? Sfx.clue() : Sfx.paper(); toast(`Sample test concluded: <b>${ok}/${C.sample.rows.length}</b> conclusions correct.`, ok === C.sample.rows.length ? 'good' : ''); persist(); desk(C); };
   app.querySelectorAll('#docb .ln').forEach(el => el.onclick = () => { app.querySelectorAll('#docb .ln.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); sel = el.dataset.i; Sfx.click(); const it = (d.items || d.rows)[sel]; $('#selt').textContent = '› ' + lineText(d, it); $('#flagb').disabled = false; });
-  $('#flagb').onclick = () => { if (sel == null) return; flag(C, d, +sel); };
+  const fb = $('#flagb'); if (fb) fb.onclick = () => { if (sel == null) return; flag(C, d, +sel); };
   $('#repb').onclick = () => { Sfx.click(); go('report'); };
   bindActs(); saveDot();
-  if (!S.help) { S.help = 1; persist(); box(`<h3>THE EVIDENCE DESK</h3><p>1. Open a file from <b>Case Files</b>.<br>2. Tap the single line that <b>proves</b> something, then press <b>Flag as evidence</b>.<br>3. Flagging noise or red herrings costs points — think before you pin.<br>4. Some interview questions only unlock once you've pinned the right evidence. Present it and people talk.<br>5. When the case is strong enough, <b>File findings report</b>: culprit, failed control, root cause, recommendation.</p><p class="hint">Your progress saves automatically, every step.</p><div class="row"><button class="btn solid" data-close>Start investigating</button></div>`); }
+  if (!S.help) { S.help = 1; persist(); box(`<h3>THE EVIDENCE DESK</h3><p>1. Open a file from <b>Case Files</b>.<br>2. Tap the single line that <b>proves</b> something, then press <b>Flag as evidence</b>.<br>3. Flagging noise or red herrings costs points — think before you pin.<br>4. Some interview questions only unlock once you've pinned the right evidence. Present it and people talk.<br>5. Every case has a <b>sample test</b> workpaper: mark each item Pass or Exception, then conclude it.<br>6. When the case is strong enough, <b>File findings report</b>: culprit, failed control, root cause, recommendation.</p><p class="hint">Your progress saves automatically, every step.</p><div class="row"><button class="btn solid" data-close>Start investigating</button></div>`); }
+}
+function renderSample(C, sm) {
+  const S_ = C.sample, all = S_.rows.every((r, i) => sm.ans[i] != null);
+  const rows = S_.rows.map((r, i) => { const a = sm.ans[i], ok = a === r.ex;
+    return `<tr><td>${i + 1}</td>${r.c.map(x => `<td>${esc(x)}</td>`).join('')}<td class="sx">${sm.done ? `<b class="${ok ? 'ok' : 'no'}">${a ? 'Exception' : 'Pass'} ${ok ? '✓' : '✗'}</b><div class="why">${esc(r.why)}</div>` : `<button class="sxb ${a === false ? 'on' : ''}" data-sr="${i}" data-sx="0">Pass</button><button class="sxb ex ${a === true ? 'on' : ''}" data-sr="${i}" data-sx="1">Exception</button>`}</td></tr>`; }).join('');
+  return `<h3>${esc(S_.title.toUpperCase())} <small>${esc(S_.id)}</small></h3><div class="docsys">Workpaper ${esc(S_.id)} · Prepared by ${esc(userName())} · Reviewer M. Iyer</div>
+    <div class="scroll doc" id="docb"><p class="sinstr">${esc(S_.instr)}</p><div class="tbwrap"><table class="tb samp"><thead><tr><th>#</th>${S_.cols.map(c => `<th>${esc(c)}</th>`).join('')}<th>Conclusion</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    <div class="flagbar"><span class="sel-t">${sm.done ? 'Test concluded. Exceptions support your findings.' : `${Object.keys(sm.ans).length}/${S_.rows.length} items concluded. Use the evidence files to decide.`}</span>${sm.done ? '' : `<button class="btn flagb" id="sconc" ${all ? '' : 'disabled'}>CONCLUDE TEST</button>`}</div>`;
 }
 function renderDoc(d) {
   const cur = S.cur, cls = i => { const m = cur.marks[d.id + ':' + i]; return 'ln' + (m === 'flag' ? ' flag' : m === 'miss' ? ' miss' : ''); };
@@ -266,11 +277,13 @@ function score(C) {
   const cur = S.cur, keys = keysOf(C), fk = cur.flagged.filter(x => keys.includes(x)).length;
   const correct = C.report.map((q, i) => cur.ans[i] === q.a);
   const nC = correct.filter(Boolean).length, done = C.talks.filter(t => (cur.talks[t.who] || {}).done).length;
+  const sOk = C.sample ? C.sample.rows.filter((r, i) => (cur.sample || { ans: {} }).ans[i] === r.ex).length : 0;
   const neg = C.talks.reduce((s, t) => s + Math.min(0, (cur.talks[t.who] || {}).sc || 0), 0);
   const parts = [
     ['Findings correct', nC * 15, `${nC}/4`],
-    ['Key evidence pinned', Math.round(30 * fk / keys.length), `${fk}/${keys.length}`],
-    ['Interviews completed', Math.round(10 * done / C.talks.length), `${done}/${C.talks.length}`],
+    ['Key evidence pinned', Math.round(25 * fk / keys.length), `${fk}/${keys.length}`],
+    ['Sample test', C.sample ? Math.round(10 * sOk / C.sample.rows.length) : 10, C.sample ? `${sOk}/${C.sample.rows.length}` : '—'],
+    ['Interviews completed', Math.round(5 * done / C.talks.length), `${done}/${C.talks.length}`],
     ['Irrelevant flags', -3 * cur.wrong, cur.wrong],
     ['Red herrings', -2 * cur.herring, cur.herring],
     ['Hostile questioning', 2 * neg, -neg],
@@ -278,7 +291,7 @@ function score(C) {
   ];
   const total = Math.max(0, Math.min(100, parts.reduce((s, p) => s + p[1], 0)));
   const solved = correct[0] && correct[1];
-  const stars = !solved ? 0 : (nC === 4 && fk === keys.length && cur.wrong + cur.herring <= 2 && !cur.tries) ? 3 : nC >= 3 ? 2 : 1;
+  const stars = !solved ? 0 : (nC === 4 && fk === keys.length && cur.wrong + cur.herring <= 2 && !cur.tries && (!C.sample || sOk >= C.sample.rows.length - 1)) ? 3 : nC >= 3 ? 2 : 1;
   return { parts, total, solved, stars, correct };
 }
 function verdict(C) {
@@ -305,8 +318,26 @@ function verdict(C) {
     <div class="hint">Reputation ${oldRep} → <b style="color:var(--teal)">${S.rep}</b>${prev.best ? ` (best on this case: ${S.cases[C.id].best})` : ''}</div>
     ${newRank !== oldRank ? `<div class="rankup">PROMOTED TO ${newRank.toUpperCase()}</div>` : ''}
     <div class="say">"${esc(C.debrief.win)}" — Meera</div>
-    <div class="row" style="justify-content:center">${nextM && AVAIL[nextM.id] && unlocked(nextM) ? `<button class="btn gold" data-act="open" data-arg="${nextM.id}">Next case ▸</button>` : ''}<button class="btn" data-act="toBoard">Case board</button></div></div></div></section>`;
+    <div class="row" style="justify-content:center">${C.no === 5 ? '<button class="btn gold" data-act="epi">Epilogue ▸</button>' : ''}${nextM && AVAIL[nextM.id] && unlocked(nextM) ? `<button class="btn gold" data-act="open" data-arg="${nextM.id}">Next case ▸</button>` : ''}<button class="btn" data-act="toBoard">Case board</button></div></div></div></section>`;
   bindActs(); saveDot();
+}
+
+const EPI = [
+  "Monday, 15th December. The Audit Committee met at 8 AM behind closed doors. By 9:30, Kiran Varma's access to every NovaPay system had been revoked — within the hour, not within the month.",
+  "The forensic team froze KV Holdings' account under a court order. Merchants were refunded every paisa of the rounding skim, with interest. NovaPay reported the incident to its regulator itself, before anyone else could.",
+  "Rohit's settlement was cleared properly, through HR. Arjun and Farhan kept their jobs and lost their admin rights. Lakshmi got her forty terabytes of storage — and a working alert mailbox. Sneha's CAB now meets twice a week, and the approval gate can no longer be skipped.",
+  "Meera signed the report herself. Under 'Prepared by' she wrote your name. Outside, the rain over HITEC City finally stopped. Every log told the truth. You just had to read them.",
+];
+function epilogue(i = 0) {
+  stopTick(); setBg('bg_title', true); rain(i < EPI.length - 1);
+  const last = i >= EPI.length - 1;
+  app.innerHTML = `<section class="screen"><div class="brief"><div class="card" style="grid-template-columns:1fr;max-width:760px">
+    <div><div class="casehead">EPILOGUE · ${i + 1}/${EPI.length}</div><div class="casetitle">Engagement Closed</div><div class="tw" id="etw"></div>
+    <div id="ecr" class="hidden" style="margin-top:1rem;text-align:center"><div class="rankup">${esc(rankOf(S.rep).name.toUpperCase())} · REPUTATION ${S.rep}</div><p class="tagline" style="margin:.8rem 0 .2rem">Created by Akhila Sushanth</p><p class="hint">Thank you for playing Audit Detective.</p></div>
+    <div class="row" style="margin-top:.8rem;justify-content:center"><button class="btn solid" id="enext">${last ? 'Case board' : 'Next ▸'}</button>${last ? '<button class="btn ghost" data-act="lb">Leaderboard</button>' : ''}</div></div></div></div></section>`;
+  const t = $('#etw'); tw(t, EPI[i], () => { if (last) $('#ecr').classList.remove('hidden'); }); t.addEventListener('click', skipTw);
+  $('#enext').onclick = () => { Sfx.click(); if (skipTw()) return; last ? board() : epilogue(i + 1); };
+  bindActs();
 }
 
 // ---------------- leaderboard (this device) ----------------
@@ -370,7 +401,7 @@ function settingsBox() {
 function creditsBox() {
   box(`<h3>CREDITS</h3><p><b style="font-size:1.1rem;color:#ffd59b">Created by Akhila Sushanth</b></p>
     <p>Audit Detective is a work of fiction. NovaPay, Lantern &amp; Ledger Assurance and every person in this game are invented; any resemblance to real companies or people is coincidence. The audit procedures are modelled on real IT General Controls practice.</p>
-    <p class="hint">Sound: every effect, the rain and the thunder are synthesised live in your browser — original, no recorded samples.<br>Fonts: Bebas Neue, Special Elite, IBM Plex Mono and Inter (SIL Open Font License, via Google Fonts).<br>Cloud save: Google Firebase.</p>
+    <p class="hint">Sound: every effect, the rain and the thunder are synthesised live in your browser — original, no recorded samples.<br>Fonts: Bebas Neue, Special Elite, IBM Plex Mono and Inter (SIL Open Font License).<br>Cloud save: Google Firebase.</p>
     <div class="row"><button class="btn" data-close>Close</button></div>`);
 }
 
@@ -381,6 +412,7 @@ const ACT = {
   cont: () => { Sfx.unlock(); S.cur ? resume() : board(); },
   auth: () => { Sfx.unlock(); authBox('create'); },
   open: id => openCase(id),
+  epi: () => epilogue(0),
   lb: showLB, settings: settingsBox, credits: creditsBox,
   signout: async () => { if (!(await confirmBox('Sign out?', 'Your progress is saved to the cloud. Sign back in with the same name and password on any device.', 'Sign out'))) return; await Cloud.signOut(); loadSave(); title(); },
 };

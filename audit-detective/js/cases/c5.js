@@ -163,6 +163,16 @@ export default {
       end: { t: "Do what you have to do. I'll be speaking to my lawyer.", end: true },
     } },
   ],
+  sample: { id: 'WP-PAM', title: 'Sample Test: Privileged Access', instr: 'Test 6 privileged accounts: approved by someone other than the user, individually accountable, and reviewed independently in the last quarter.',
+    cols: ['Account', 'Access', 'Approved by', 'Last independent review'],
+    rows: [
+      { c: ['ravi.t', 'Domain Admins', 'CISO (2025)', 'Oct-2026 by CISO'], ex: false, why: 'Approved and reviewed by someone else.' },
+      { c: ['kiran.v', 'Domain Admins, SYSADMIN, Vault break-glass', 'self', 'never'], ex: true, why: 'Self-approved, and his own sessions are excluded from review.' },
+      { c: ['dba.suresh', 'Vault checkout sa_novaledger', 'Change ref on each checkout', 'Oct-2026 by CISO'], ex: false, why: 'Checkouts tied to change tickets and reviewed.' },
+      { c: ['deploy_admin', 'Jenkins prod deploy', 'n/a (shared)', 'never'], ex: true, why: 'Shared password, no individual accountability, never rotated.' },
+      { c: ['lakshmi.n', 'Veeam administrator', 'Head of Infra (2025)', 'Sep-2026 by Head of Infra'], ex: false, why: 'Approved and reviewed — her failure was process, not access.' },
+      { c: ['sa_novaledger', 'DB owner (interactive logon)', 'n/a (service)', 'never'], ex: true, why: 'Service account used interactively from the bastion with no review.' },
+    ] },
   report: [
     { q: 'Who was behind all four control failures?', kind: 'who', a: 3, opts: [
       { t: 'Arjun Mehta', img: 'arjun' }, { t: 'Farhan Qureshi', img: 'farhan' }, { t: 'Vikram Rao', img: 'vikram' },
