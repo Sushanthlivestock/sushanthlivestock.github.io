@@ -79,7 +79,7 @@ function paintTitle() {
   const has = !!(S && (S.phase !== 'intro' || S.step > 0));
   $('#btnContinue').classList.toggle('hidden', !has);
   $('#btnContinue').textContent = ui('cont');
-  $('#btnNew').textContent = has ? ui('newj') : ui('start');
+  $('#btnNew').textContent = has ? ui('newj') : ui('start'); $('#btnNew').classList.toggle('alt', has);
   $('#btnAccount').textContent = Cloud.user ? ui('signOut') : ui('signIn');
 }
 function paintAccount() {
@@ -104,7 +104,7 @@ function paintAuth() {
 }
 async function doAuth() {
   const n = $('#aName').value, pw = $('#aPw').value, err = $('#aErr');
-  const ce = checkName(n); if (ce) { err.textContent = ce; return; }
+  const ce = checkName(n); if (ce) { err.textContent = L ? (TE_ERR[ce] || ce) : ce; return; }
   if (pw.length < 6) { err.textContent = ui('pwShort'); return; }
   const btn = $('#aGo'); btn.disabled = true; btn.textContent = ui('wait'); err.textContent = '';
   try {
@@ -114,9 +114,16 @@ async function doAuth() {
     } else await Cloud.signIn(n, pw);
     S = migrate(Cloud.load()) || S;
     show('#auth', false); paintLang(); toast(ui('signedAs', { n: Cloud.user.name }).split('·')[0]);
-  } catch (e) { err.textContent = errText(e); }
+  } catch (e) { const m = errText(e); err.textContent = L ? (TE_ERR[m] || m) : m; }
   btn.disabled = false; paintAuth();
 }
+const TE_ERR = {
+  'That name is already taken. If it is yours (from another of our games), use Sign in instead.': 'ఆ పేరు ఇప్పటికే ఉంది. అది మీదే అయితే (మా ఇతర ఆటల నుండి), సైన్ ఇన్ వాడండి.',
+  'Name or password is wrong.': 'పేరు లేదా పాస్‌వర్డ్ తప్పు.', 'Too many tries. Please wait a minute.': 'చాలా ప్రయత్నాలు. ఒక నిమిషం ఆగండి.',
+  'Password needs at least 6 characters.': 'పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.',
+  'No internet right now. You can play as guest; progress stays on this device.': 'ఇప్పుడు ఇంటర్నెట్ లేదు. గెస్ట్‌గా ఆడొచ్చు; ప్రోగ్రెస్ ఈ పరికరంలోనే ఉంటుంది.',
+  'Please enter your name.': 'దయచేసి మీ పేరు రాయండి.', 'Use only letters, numbers and spaces.': 'అక్షరాలు, అంకెలు, స్పేస్ మాత్రమే (ఇంగ్లీష్‌లో).', 'Name must be 3 to 16 characters.': 'పేరు 3 నుండి 16 అక్షరాలు ఉండాలి.',
+};
 function migrate(d) { if (!d || typeof d !== 'object' || !d.phase) return null; return Object.assign(newState(), d); }
 
 /* ---------------- HUD ---------------- */
@@ -220,14 +227,14 @@ function enter(phase, step = 0) {
     preload([STATIONS[S.st] ? STATIONS[S.st].img : 'end_golden']);
   } else if (phase === 'travel') {
     show('#board', false); show('#hud'); const w = $('#window');
-    w.className = 'tod-' + (st.ttod || travelTod(S.st)); show('#window'); Audio.setMode('train'); if (step === 0) Audio.horn();
+    w.className = 'tod-' + (st.ttod || travelTod(S.st)); show('#window'); startSpotter(travelTod(S.st) === 'night'); Audio.setMode('train'); if (step === 0) Audio.horn();
     preload([st.img]);
     runNodes(st.travel, step, async () => {
       toast(ui('arriving', { s: t(st.name) })); w.classList.add('slow'); Audio.horn(); await wait(1800);
       fadeTo(() => enter('scene'));
     });
   } else if (phase === 'scene') {
-    show('#window', false); show('#hud'); setBg(st.img); Audio.setMode('station'); if (step === 0) Audio.chime();
+    stopSpotter(); show('#window', false); show('#hud'); setBg(st.img); Audio.setMode('station'); if (step === 0) Audio.chime();
     const b = $('#board'); b.querySelector('.b1').textContent = st.board[0]; b.querySelector('.b2').textContent = st.board[1]; b.querySelector('.b3').textContent = st.board[2];
     show('#board'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     clearTimeout(b.tm); b.tm = setTimeout(() => show('#board', false), 6500);
@@ -242,6 +249,31 @@ function enter(phase, step = 0) {
   }
 }
 function travelTod(i) { const prev = STATIONS[i - 1], cur = STATIONS[i]; return prev && prev.tod === 'night' && cur.tod !== 'night' ? 'dawn' : cur.tod === 'noon' ? 'noon' : cur.tod; }
+
+/* ---------------- window spotter ---------------- */
+const SPOT = { day: [['🦚', 'peacock', 'నెమలి'], ['🐄', 'cow', 'ఆవు'], ['🐐', 'goats', 'మేకలు'], ['🦜', 'parrot', 'చిలుక'], ['🛕', 'temple', 'గుడి'], ['🦅', 'kite', 'గద్ద'], ['🐃', 'buffalo', 'గేదె'], ['🚜', 'tractor', 'ట్రాక్టర్']], night: [['🏮', 'lamp', 'దీపం'], ['🦉', 'owl', 'గుడ్లగూబ'], ['🔥', 'bonfire', 'చలిమంట'], ['🌠', 'shooting star', 'తోకచుక్క']] };
+let spotTm = null;
+function startSpotter(night) {
+  stopSpotter();
+  const w = $('#window'); let first = !S.spots;
+  const spawn = () => {
+    if ($('#window').classList.contains('hidden')) return;
+    const list = night ? SPOT.night : SPOT.day, it = list[Math.floor(Math.random() * list.length)];
+    const b = document.createElement('button'); b.className = 'spot'; b.textContent = it[0];
+    b.style.top = (night && it[0] === '🌠' ? 18 + Math.random() * 10 : 44 + Math.random() * 18) + '%';
+    const dur = 5 + Math.random() * 3; b.style.animationDuration = dur + 's';
+    b.onclick = e => {
+      e.stopPropagation(); if (b.dataset.got) return; b.dataset.got = 1; S.spots = (S.spots || 0) + 1; save();
+      b.classList.add('got'); Audio.blip('good'); toast(`👀 ${L ? it[2] : it[1]} +1 · ${ui('spots')}: ${S.spots}`);
+      setTimeout(() => b.remove(), 500);
+    };
+    w.insertBefore(b, w.querySelector('.frame')); setTimeout(() => b.remove(), dur * 1000 + 200);
+    if (first) { first = false; setTimeout(() => toast(ui('spotHint')), 600); }
+    spotTm = setTimeout(spawn, 4500 + Math.random() * 5000);
+  };
+  spotTm = setTimeout(spawn, 2500);
+}
+function stopSpotter() { clearTimeout(spotTm); $$('#window .spot').forEach(e => e.remove()); }
 
 /* ---------------- mini game ---------------- */
 let curGame = null;
@@ -324,7 +356,7 @@ $('#btnBoard').onclick = () => {
 function openDiary() {
   show('#diary');
   const stars = Object.values(S.stars).reduce((a, b) => a + b, 0);
-  $('#dStats').innerHTML = `<div>❤ ${ui('kindness')}: ${S.kind}</div><div>★ ${ui('stars')}: ${stars}/30</div><div>✉ ${ui('cards')}: ${S.cards.length}/10</div>`;
+  $('#dStats').innerHTML = `<div>❤ ${ui('kindness')}: ${S.kind}</div><div>★ ${ui('stars')}: ${stars}/30</div><div>✉ ${ui('cards')}: ${S.cards.length}/10</div><div>👀 ${ui('spots')}: ${S.spots || 0}</div>`;
   $('#dGrid').innerHTML = STATIONS.map(s => S.cards.includes(s.id) ? `<div class="dpc"><img src="${img(s.img)}" alt="" loading="lazy">${t(s.postcard.title)}</div>` : `<div class="dpc empty">${t(s.name)}</div>`).join('');
 }
 
@@ -396,5 +428,5 @@ document.addEventListener('pointerdown', () => Audio.unlock(), { once: true });
   preload(['intro_letter', 'st01_secunderabad']);
 })();
 
-window.__ke = { get S() { return S; }, Cloud, enter, STATIONS };
+window.__ke = { get S() { return S; }, Cloud, enter, STATIONS, get game() { return curGame; } };
 window.addEventListener('resize', () => { if (S && !$('#map').classList.contains('hidden')) renderMap(); });

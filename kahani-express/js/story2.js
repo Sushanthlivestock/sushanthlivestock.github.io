@@ -79,7 +79,7 @@ export const ST2 = [
            ['Just watch her hands.', 'ఆమె చేతులనే చూస్తూ ఉండండి.', 0, 'watched', '@Flower seller|పూలమ్మి', 'Want to learn? Watch carefully and copy my pattern!', 'నేర్చుకుంటారా? జాగ్రత్తగా చూసి నా పద్ధతిని అనుకరించండి!']],
       ['@Flower seller|పూలమ్మి', 'Come, I will teach you the garland pattern. Watch my flowers, then repeat them in the same order.', 'రండి, మాల గుచ్చే పద్ధతి నేర్పిస్తా. నా పూలను చూసి, అదే క్రమంలో మళ్లీ చేయండి.'],
     ],
-    game: { type: 'sequence', title: ['The garland pattern', 'పూలమాల పద్ధతి'], sub: ['Watch the flowers light up, then tap them in the same order. Three rounds, each one longer.', 'పూలు వెలగడం చూసి, అదే క్రమంలో నొక్కండి. మూడు రౌండ్లు, ఒక్కోటి పొడవుగా.'] },
+    game: { type: 'sequence', title: ['The garland pattern', 'పూలమాల పద్ధతి'], sub: ['Watch the flowers light up, then tap them in the same order. Four rounds, each one longer.', 'పూలు వెలగడం చూసి, అదే క్రమంలో నొక్కండి. నాలుగు రౌండ్లు, ఒక్కోటి పొడవుగా.'] },
     postcard: { title: ['The Seven Hills of Tirumala', 'తిరుమల ఏడుకొండలు'], fact: ['Renigunta is the rail gateway to Tirupati. Above it rise the Seshachalam hills, whose seven peaks are the home of Lord Venkateswara at Tirumala, one of the most visited temples in the world.', 'రేణిగుంట తిరుపతికి రైలు ద్వారం. దాని పైన శేషాచలం కొండలు, వాటి ఏడు శిఖరాలు తిరుమల వెంకటేశ్వర స్వామి నివాసం, ప్రపంచంలో అత్యధిక భక్తులు దర్శించే ఆలయాల్లో ఒకటి.'], stamp: '🛕' },
   },
   {

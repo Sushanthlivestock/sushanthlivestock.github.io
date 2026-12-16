@@ -300,7 +300,12 @@ body.te .stn text{font-family:Tel,sans-serif;font-size:21px}
   #title .tin{padding-top:3vh}.logo .k1{font-size:48px}
   .tbtns .big{padding:9px;font-size:15px;margin-top:6px}
   .postcard{max-width:760px}.pc-img{min-height:0}
-  .slide,.tracks{width:min(60dvh,300px)}
+  .slide,.tracks{width:min(58dvh,300px)}
+  .mem{grid-template-columns:repeat(8,1fr);max-width:640px}.mc{aspect-ratio:.85}.mc .ba b{font-size:22px}.mc .ba small{font-size:9.5px}
+  .card{padding:12px 16px}.ghead{margin-bottom:6px}.gt{font-size:17px}.gs{font-size:12.5px;margin-top:2px}.gfoot{margin-top:6px}
+  .seq{grid-template-columns:repeat(4,1fr);width:min(90vw,440px)}.fl{font-size:34px}
+  .match{grid-template-columns:repeat(4,1fr);max-width:640px}.mt{padding:8px 6px;font-size:14px;min-height:40px}
+  .tracks{width:min(52dvh,260px)}
   #ending .ein{padding-top:10px}.etxt p{font-size:14.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
@@ -308,3 +313,9 @@ body.te .stn text{font-family:Tel,sans-serif;font-size:21px}
 #window.tod-dawn .far,#window.tod-dusk .far,#window.tod-night .far{-webkit-mask-image:linear-gradient(transparent 22%,#000 46%);mask-image:linear-gradient(transparent 22%,#000 46%)}
 #window.tod-night .moon{top:12%;right:34%}
 #window.tod-night .nightglass{background:linear-gradient(rgba(25,45,120,.0) 30%,rgba(25,45,120,.45));mix-blend-mode:multiply}
+
+.spot{position:absolute;left:0;z-index:2;font-size:40px;background:none;border:0;padding:6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:spot 6s linear forwards;cursor:pointer}
+@keyframes spot{from{transform:translateX(105vw)}to{transform:translateX(-25vw)}}
+.spot.got{animation-play-state:paused;transform-origin:center}
+.spot.got::after{content:"+1";position:absolute;top:-14px;right:-6px;font:800 16px var(--body);color:#ffe18a;text-shadow:0 1px 3px #000}
+@media (max-width:640px){.spot{font-size:34px}}

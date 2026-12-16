@@ -49,7 +49,7 @@ export const GAMES = {
         b.classList.add('f'); c.A.blip();
         if (!first) { first = b; first.k = cd.k; return; }
         moves++; c.status(ui('moves', { n: moves }));
-        if (first.k === cd.k) { b.classList.add('m'); first.classList.add('m'); first = null; found++; c.A.blip('good'); if (found === c.cfg.cards.length) { c.A.blip('win'); setTimeout(() => c.done(moves <= 10 ? 3 : moves <= 15 ? 2 : 1), 900); } }
+        if (first.k === cd.k) { b.classList.add('m'); first.classList.add('m'); first = null; found++; c.A.blip('good'); if (found === c.cfg.cards.length) { c.A.blip('win'); setTimeout(() => c.done(moves <= 14 ? 3 : moves <= 20 ? 2 : 1), 900); } }
         else { lock = true; await wait(800); b.classList.remove('f'); first.classList.remove('f'); first = null; lock = false; }
       };
       grid.append(b);
@@ -68,10 +68,10 @@ export const GAMES = {
         const b = h('button', 'opt', t(o.a)); row.append(b);
         b.onclick = () => {
           if (o.ok) {
-            if (!tried) score++; b.classList.add('good'); c.A.blip('good'); row.querySelectorAll('button').forEach(x => x.disabled = true);
+            if (!tried) score++; c.qs = c.cfg.qs.length; b.classList.add('good'); c.A.blip('good'); row.querySelectorAll('button').forEach(x => x.disabled = true);
             el.append(h('div', 'qfact', '💡 ' + t(q.f)));
             const nx = h('button', 'big', t(['Next', 'తర్వాత'])); el.append(nx);
-            nx.onclick = () => { i++; if (i < c.cfg.qs.length) show(); else c.done(Math.max(1, score)); };
+            nx.onclick = () => { i++; if (i < c.cfg.qs.length) show(); else c.done(Math.max(1, Math.round(score * 3 / c.cfg.qs.length))); };
           } else { tried = true; b.classList.add('bad'); b.disabled = true; c.A.blip('bad'); }
         };
       });
@@ -130,7 +130,7 @@ export const GAMES = {
     const { el, ui } = c; const FL = [['🤍', '#f4f1e6'], ['🌼', '#f2a33a'], ['🌹', '#c8323a'], ['🪷', '#e88fb4']];
     const grid = h('div', 'seq'); el.append(grid); const btns = [];
     FL.forEach(([e, col], k) => { const b = h('button', 'fl', e); b.style.background = col; grid.append(b); btns.push(b); b.onclick = () => press(k); });
-    const lens = [3, 4, 5]; let r = 0, seq = [], inp = [], busy = true, errors = 0;
+    const lens = [3, 4, 5, 6]; let r = 0, seq = [], inp = [], busy = true, errors = 0;
     const lit = async k => { btns[k].classList.add('lit'); c.A.flower(k); await wait(420); btns[k].classList.remove('lit'); await wait(160); };
     const play = async () => { busy = true; inp = []; c.status(ui('watch')); await wait(600); for (const k of seq) await lit(k); busy = false; c.status(ui('yourTurn') + ' · ' + ui('round', { n: r + 1, m: lens.length })); };
     const round = () => { seq = Array.from({ length: lens[r] }, () => Math.floor(Math.random() * 4)); play(); };
@@ -166,7 +166,7 @@ export const GAMES = {
   },
 
   tracks(c) {
-    const { el, t } = c; const N = 4; const N_ = 1, E = 2, S = 4, W = 8;
+    const { el, t } = c; const N = 5; const N_ = 1, E = 2, S = 4, W = 8;
     const rot = (m, k) => { for (let i = 0; i < k; i++) m = ((m << 1) | (m >> 3)) & 15; return m; };
     // build a path: start row r0 from the west, walk each column vertically then east
     const r0 = Math.floor(Math.random() * N), cells = {}; let r = r0, enter = W;
@@ -188,7 +188,7 @@ export const GAMES = {
     let taps = 0;
     for (let i = 0; i < N * N; i++) {
       const base = cells[i] != null ? cells[i] : (Math.random() < 0.5 ? (N_ | S) : (N_ | E));
-      const k = Math.floor(Math.random() * 4); const tile = { m: rot(base, k), ang: 0, el: h('button', 'tk') };
+      const k = Math.floor(Math.random() * 4); const tile = { m: rot(base, k), base, onPath: cells[i] != null, ang: 0, el: h('button', 'tk') };
       tile.el.innerHTML = svgFor(tile.m); tiles.push(tile); grid.append(tile.el);
       tile.el.onclick = () => { tile.m = rot(tile.m, 1); tile.ang += 90; tile.el.querySelector('svg').style.transform = `rotate(${tile.ang}deg)`; taps++; c.A.blip(); check(); };
     }
@@ -208,7 +208,7 @@ export const GAMES = {
       tiles.forEach(x => x.el.classList.remove('lit'));
       let rr = r0, col = 0, from = W, steps = 0;
       while (steps++ < 40) {
-        if (col >= N) { if (rr === c.exitRow && !solved) { solved = true; c.A.blip('win'); c.status(t(['Line clear! Signal green.', 'లైన్ క్లియర్! సిగ్నల్ పచ్చ.'])); setTimeout(() => c.done(taps <= 14 ? 3 : taps <= 26 ? 2 : 1), 1000); } return; }
+        if (col >= N) { if (rr === c.exitRow && !solved) { solved = true; c.A.blip('win'); c.status(t(['Line clear! Signal green.', 'లైన్ క్లియర్! సిగ్నల్ పచ్చ.'])); setTimeout(() => c.done(taps <= 22 ? 3 : taps <= 40 ? 2 : 1), 1000); } return; }
         if (rr < 0 || rr >= N || col < 0) return;
         const tl = tiles[rr * N + col]; if (!(tl.m & from)) return;
         tl.el.classList.add('lit');
@@ -217,6 +217,7 @@ export const GAMES = {
       }
     }
     check(); c.status(t(['Connect the line', 'లైన్ కలపండి']));
+    c.debugSolve = () => { tiles.forEach(x => { if (x.onPath) x.m = x.base; }); check(); };
   },
 
   match(c) {

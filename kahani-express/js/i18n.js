@@ -38,7 +38,8 @@ export const UI = {
   pourBtn: ['Pour!', 'పోయండి!'], tapStop: ['Tap Pour when the needle is in the white zone.', 'ముల్లు తెల్ల జోన్‌లో ఉన్నప్పుడు "పోయండి" నొక్కండి.'],
   clear: ['Clear', 'తుడిపేయండి'], wrongTap: ['That is berth {n}. Look again!', 'అది బెర్త్ {n}. మళ్లీ చూడండి!'],
   playtime: ['Time on the train: {t}', 'రైలులో గడిపిన సమయం: {t}'],
-  rotate: ['', ''],
+  spots: ['Window spots', 'కిటికీ దృశ్యాలు'],
+  spotHint: ['Tip: tap the animals and things you spot outside the window!', 'చిట్కా: కిటికీ బయట కనిపించే జంతువులు, వస్తువులను నొక్కండి!'],
   creditsBody: ['<h4>STORY, DESIGN & GAME</h4>Akhila Sushanth<h4>MUSIC & TRAIN SOUNDS</h4>Original, generated live in your browser<h4>FONTS</h4>Cinzel, Lora, Noto Sans Telugu, Tamil, Malayalam and Devanagari (SIL Open Font License)<h4>THANK YOU</h4>To every chai boy, porter, guard and TTE who keeps the Indian Railways running, and to everyone who talks to the stranger on the next berth.',
                 '<h4>కథ, డిజైన్ & ఆట</h4>అఖిల సుశాంత్<h4>సంగీతం & రైలు శబ్దాలు</h4>మీ బ్రౌజర్‌లోనే తయారయ్యే ఒరిజినల్ సంగీతం<h4>ఫాంట్లు</h4>Cinzel, Lora, Noto Sans Telugu, Tamil, Malayalam, Devanagari (SIL Open Font License)<h4>ధన్యవాదాలు</h4>భారతీయ రైల్వేను నడిపించే ప్రతి చాయ్ అబ్బాయికీ, కూలీకీ, గార్డుకీ, టీటీఈకీ, పక్క బెర్త్ అపరిచితుడితో మాట్లాడే ప్రతి ఒక్కరికీ.'],
 };
