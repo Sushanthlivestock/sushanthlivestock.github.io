@@ -13,7 +13,6 @@
     />
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="hero.css" />
-    <link rel="stylesheet" href="tracker.css" />
     <style>
       :root { --x-navy: #0b1220; --x-gold: #f6c77a; --x-gold-deep: #c9853a; --x-cream: #fff8ec; --x-ink: #1b2333; --x-brown: #7a5a26; --x-line: rgba(255,255,255,.1); }
       body { background: var(--x-navy); color: #fff; font-family: Manrope, sans-serif; }
@@ -428,25 +427,6 @@
       </section>
 
       <main class="main">
-        <section class="x-sec" id="tracker">
-          <p class="x-eyebrow">Live tracker</p>
-          <h2 class="x-h2">Where we are, <em>on every phone.</em></h2>
-          <p class="x-sub">Tap Reached at each stop. Everyone with this link sees it within a second.</p>
-          <p class="t-status is-wait" id="t-status" aria-live="polite">Connecting…</p>
-          <div class="t-who" id="t-who"><span class="x-label">Who's ticking?</span><div class="x-filters" id="t-whobtns"></div></div>
-          <div class="x-filters t-days" id="t-days" aria-label="Tracker day"></div>
-          <div class="t-prog"><p class="t-prog__txt" id="t-progtxt"></p><div class="t-bar"><i id="t-bar"></i></div></div>
-          <div class="t-next" id="t-next" aria-live="polite"></div>
-          <div class="t-late" id="t-late">
-            <p class="t-late__h">Running late? <span id="t-latehead">We are on time.</span></p>
-            <div class="x-filters"><button class="x-fbtn" type="button" data-late="15">+15 min</button><button class="x-fbtn" type="button" data-late="30">+30 min</button><button class="x-fbtn" type="button" data-late="45">+45 min</button><button class="x-fbtn" type="button" data-late="60">+60 min</button><button class="x-fbtn" type="button" data-late="custom">Custom</button><button class="x-fbtn" type="button" data-late="0">Reset</button></div>
-          </div>
-          <ol class="t-list" id="t-list"></ol>
-          <p class="t-foot">Times shift only for stops not yet reached. The full plan stays below in Day by day.</p>
-        </section>
-
-        <div class="x-orn" aria-hidden="true">✦</div>
-
         <section class="x-sec" id="tools">
           <h2 class="x-h2">Everything for the road, <em>in one tap.</em></h2>
           <p class="x-sub">Built for the five of us. Works on any phone.</p>
@@ -2055,6 +2035,5 @@
         $("x-swnext").addEventListener("click", function () { step(1); });
       })();
     </script>
-      <script type="module" src="tracker.js"></script>
   </body>
 </html>
