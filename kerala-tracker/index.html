@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1220">
+<title>Kerala Trip 2026 · Live Tracker</title>
+<meta name="description" content="Live trip tracker for the five of us: every stop, Sat 26 to Wed 30 Dec 2026. Tap Reached and every phone sees it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Travel Kahani">
+<meta property="og:title" content="Kerala Trip 2026 · Live Tracker">
+<meta property="og:description" content="Where we are, on every phone. Tap ✓ Reached at each stop · Sat 26 – Wed 30 Dec.">
+<meta property="og:url" content="https://sushanthlivestock.github.io/kerala-tracker/">
+<meta property="og:image" content="https://sushanthlivestock.github.io/kerala-reflected/dawn.jpg">
+<meta property="og:image:width" content="1584">
+<meta property="og:image:height" content="672">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root { --navy:#0b1220; --card:#141b2a; --gold:#f6c77a; --gold-deep:#c9853a; --ink:#1b2333; --line:rgba(255,255,255,.1); --green:#00a665; --red:#f1555b; --tap:48px; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { -webkit-text-size-adjust:100%; }
+body { background:var(--navy); color:#fff; font:400 15px/1.45 Manrope, system-ui, sans-serif; min-height:100vh; }
+button, input { font:inherit; color:inherit; }
+button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.wrap { max-width:640px; margin:0 auto; padding:0 16px calc(40px + env(safe-area-inset-bottom)); }
+
+/* header */
+.hd { position:relative; overflow:hidden; background:#0a1028 url('../kerala-reflected/dawn.jpg') center/cover; }
+.hd::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,16,40,.45), rgba(11,18,32,.92) 78%, var(--navy)); }
+.hd__in { position:relative; z-index:1; max-width:640px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 16px 18px; }
+.brand { font-size:11px; letter-spacing:.3em; text-transform:uppercase; font-weight:800; color:var(--gold); }
+h1 { font:300 clamp(30px,8vw,40px)/1.1 Fraunces, serif; margin-top:14px; }
+h1 em { color:var(--gold); }
+.sub { color:rgba(255,255,255,.75); font-size:14px; margin-top:8px; }
+.status { display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; font-weight:700; padding:6px 12px; border-radius:40px; border:1px solid rgba(255,255,255,.18); background:rgba(20,27,42,.85); }
+.status::before { content:""; width:9px; height:9px; border-radius:50%; background:#8a8f99; }
+.status.is-live::before { background:var(--green); box-shadow:0 0 10px rgba(0,166,101,.8); }
+.status.is-wait::before { background:var(--gold); }
+.status.is-off::before { background:var(--red); }
+
+.lbl { display:block; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:800; margin:22px 0 8px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:var(--tap); padding:0 16px; border-radius:40px; border:1px solid rgba(246,199,122,.45); background:var(--card); color:#fff; font-weight:700; font-size:14px; text-decoration:none; text-align:center; line-height:1.15; }
+.btn[aria-pressed="true"] { background:var(--gold); color:var(--ink); border-color:var(--gold); font-weight:800; }
+.btn--gold { background:var(--gold); color:var(--ink); border-color:var(--gold); font-weight:800; font-size:15px; box-shadow:0 10px 30px rgba(246,199,122,.2); }
+.btn--green { background:#1e3a2b; border-color:#4fd39a; }
+.btn--undo { background:#2a1c1c; border:2px solid #ff8a80; color:#ffd2cc; font-weight:800; }
+.btn--danger { background:#5c1717; border-color:#ff6b6b; color:#fff; font-weight:800; }
+.btn:disabled { opacity:.45; }
+
+/* who picker: wraps so every name shows on a phone */
+.who { display:flex; flex-wrap:wrap; gap:8px; }
+.who .btn { flex:1 1 auto; min-width:calc(33% - 8px); padding:0 10px; }
+.who-now { font-size:13px; color:rgba(255,255,255,.7); margin-top:8px; }
+.who-now b { color:var(--gold); }
+
+.days { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+.days .btn { flex-direction:column; gap:0; padding:6px 2px; font-size:14px; border-radius:14px; min-height:54px; }
+.days .btn small { font-size:11px; font-weight:600; opacity:.8; }
+.days .btn.is-today::after { content:"Today"; font-size:10px; font-weight:800; color:var(--gold); }
+.days .btn.is-today[aria-pressed="true"]::after { color:var(--ink); }
+.daytitle { font:400 20px/1.25 Fraunces, serif; margin-top:14px; }
+.daytitle small { display:block; font:600 13px Manrope, sans-serif; color:rgba(255,255,255,.6); margin-top:2px; }
+
+.prog { margin-top:12px; }
+.prog p { font-size:14px; font-weight:700; }
+.bar { height:10px; border-radius:10px; background:rgba(255,255,255,.08); margin-top:8px; overflow:hidden; border:1px solid rgba(246,199,122,.25); }
+.bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold-deep),var(--gold)); transition:width .4s ease; }
+
+.next { margin-top:16px; padding:18px; border-radius:18px; background:rgba(246,199,122,.12); border:1px solid rgba(246,199,122,.6); box-shadow:0 0 30px rgba(246,199,122,.12); }
+.tag { display:inline-block; padding:3px 10px; border-radius:40px; background:var(--gold); color:var(--ink); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.next__t { font:400 clamp(22px,6vw,28px)/1.2 Fraunces, serif; margin-top:10px; }
+.next__time { font-size:15px; font-weight:800; color:var(--gold); margin-top:4px; }
+.next__time small { color:rgba(255,255,255,.55); font-weight:600; }
+.warn { margin-top:12px; font-size:13px; line-height:1.45; padding:10px 12px; border-radius:12px; background:rgba(255,77,0,.12); border:1px solid rgba(255,140,80,.5); color:#ffd9c2; }
+.acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.acts .btn { flex:1 1 auto; }
+
+.late { margin-top:16px; padding:14px; border-radius:16px; background:var(--card); border:1px solid rgba(246,199,122,.25); }
+.late__h { font-size:15px; font-weight:800; }
+.late__h em { font-style:normal; color:var(--gold); }
+.late__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+.late__grid .btn { padding:0 6px; }
+.late__note { font-size:12px; color:rgba(255,255,255,.55); margin-top:8px; }
+
+.list { list-style:none; margin-top:16px; display:grid; gap:10px; }
+.stop { padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01)); }
+.stop.is-next { border-color:rgba(246,199,122,.75); background:rgba(246,199,122,.08); }
+.stop.is-done { background:rgba(0,166,101,.1); border-color:rgba(0,166,101,.45); }
+.stop__row { display:flex; gap:12px; align-items:flex-start; }
+.tick { flex:none; width:44px; height:44px; border-radius:50%; border:2px solid rgba(246,199,122,.6); background:transparent; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:var(--ink); }
+.is-done .tick { background:var(--green); border-color:#4fd39a; color:#fff; }
+.stop__body { flex:1; min-width:0; }
+.stop__time { font-size:13px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+.stop__time s { color:rgba(255,255,255,.45); font-weight:600; }
+.stop__time b { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:1px 8px; border-radius:40px; background:var(--gold); color:var(--ink); }
+.stop__t { font-size:16px; font-weight:600; line-height:1.35; margin-top:2px; }
+.stop__done { font-size:14px; margin-top:6px; }
+.stop__car { font-size:13px; margin-top:4px; color:#b9f3d6; }
+.stop .acts .btn { min-height:44px; font-size:14px; }
+
+.foot { margin-top:18px; font-size:12px; color:rgba(255,255,255,.55); line-height:1.5; }
+.danger { margin-top:34px; padding:16px; border-radius:16px; border:1px dashed rgba(255,107,107,.5); background:rgba(92,23,23,.25); }
+.danger p { font-size:13px; color:rgba(255,255,255,.75); margin:6px 0 12px; }
+.danger .btn { width:100%; }
+.toast { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(120px); background:#1f2a40; border:1px solid var(--gold); color:#fff; padding:10px 16px; border-radius:40px; font-size:14px; font-weight:700; transition:transform .25s ease; z-index:60; max-width:92vw; text-align:center; }
+.toast.on { transform:translateX(-50%) translateY(0); }
+
+/* in-page dialog (WhatsApp/Instagram in-app browsers silently block confirm/prompt) */
+.dlg { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.6); display:none; align-items:flex-end; justify-content:center; padding:12px; }
+.dlg.on { display:flex; }
+.dlg__box { width:100%; max-width:480px; background:#141b2a; border:1px solid rgba(246,199,122,.5); border-radius:20px; padding:20px 18px calc(18px + env(safe-area-inset-bottom)); }
+.dlg__t { font:400 22px/1.25 Fraunces, serif; }
+.dlg__m { font-size:14px; color:rgba(255,255,255,.8); margin-top:8px; }
+.dlg__in { width:100%; min-height:var(--tap); margin-top:14px; padding:0 14px; border-radius:12px; border:1px solid rgba(246,199,122,.5); background:#0b1220; font-size:17px; }
+.dlg__acts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd__in">
+  <p class="brand">Travel Kahani · Kerala 2026</p>
+  <h1>Where we are, <em>on every phone.</em></h1>
+  <p class="sub">Tap ✓ Reached at each stop. Everyone with this link sees it within a second. Sat 26 – Wed 30 Dec.</p>
+  <p class="status is-wait" id="t-status" aria-live="polite">Connecting…</p>
+</div></header>
+
+<main class="wrap">
+  <span class="lbl">Who's ticking?</span>
+  <div class="who" id="t-whobtns"></div>
+  <p class="who-now" id="t-whonow"></p>
+
+  <span class="lbl">Day</span>
+  <div class="days" id="t-days" aria-label="Trip day"></div>
+  <p class="daytitle" id="t-daytitle"></p>
+  <div class="prog"><p id="t-progtxt"></p><div class="bar"><i id="t-bar"></i></div></div>
+
+  <div class="next" id="t-next" aria-live="polite"></div>
+
+  <div class="late" id="t-late">
+    <p class="late__h">Running late? <span id="t-latehead">We are on time.</span></p>
+    <div class="late__grid">
+      <button class="btn" type="button" data-late="15">+15 min</button>
+      <button class="btn" type="button" data-late="30">+30 min</button>
+      <button class="btn" type="button" data-late="45">+45 min</button>
+      <button class="btn" type="button" data-late="60">+60 min</button>
+      <button class="btn" type="button" data-late="custom">Custom</button>
+      <button class="btn btn--undo" type="button" data-late="0" id="t-latereset">Reset</button>
+    </div>
+    <p class="late__note">Shifts the times of stops not yet reached, for this day only.</p>
+  </div>
+
+  <ol class="list" id="t-list"></ol>
+  <p class="foot">Ticked by mistake? Tap the green ✓ or “↩ Untick” on that stop. It clears on every phone.</p>
+
+  <section class="danger">
+    <strong>Reset whole trip</strong>
+    <p>Clears every tick, every headcount and every running-late shift on all 5 days, for everyone. Use only before the trip or to start over.</p>
+    <button class="btn btn--danger" type="button" id="t-resetall">Reset whole trip…</button>
+  </section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <div class="dlg__box">
+    <p class="dlg__t" id="dlg-t"></p>
+    <p class="dlg__m" id="dlg-m"></p>
+    <input class="dlg__in" id="dlg-in" autocomplete="off">
+    <div class="dlg__acts"><button class="btn" type="button" id="dlg-no">Cancel</button><button class="btn btn--gold" type="button" id="dlg-ok">OK</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="application/json" id="trip-days">[{"id": "d1", "n": 1, "date": "Saturday · 26 December 2026", "title": "Hyderabad to the Backwaters", "short": "Sat 26", "stops": [{"key": "d1_wake_up_sushanth_akhila", "time": "3:30 am", "title": "Wake up — Sushanth & Akhila", "kind": "go", "move": true, "place": null}, {"key": "d1_wake_up_sudheer_anna_raja_nikhila_akka_a", "time": "3:50 am", "title": "Wake up — Sudheer Anna, Raja Nikhila Akka & Allen", "kind": "go", "move": true, "place": null}, {"key": "d1_leave_macha_bolarum_for_the_airport", "time": "4:15 am", "title": "Leave Macha Bolarum for the airport", "kind": "go", "move": true, "place": null}, {"key": "d1_leave_infant_jesus_shrine_turkayamjal", "time": "4:35 am", "title": "Leave Infant Jesus Shrine, Turkayamjal", "kind": null, "move": true, "place": "Infant Jesus Shrine Turkayamjal"}, {"key": "d1_meet_at_rgia_departures", "time": "5:15 am", "title": "Meet at RGIA Departures", "kind": "fly", "move": false, "place": "Rajiv Gandhi International Airport Hyderabad"}, {"key": "d1_indigo_6e_6646_hyd_cjb", "time": "7:30 am", "title": "IndiGo 6E 6646 · HYD → CJB", "kind": "fly", "move": false, "place": null}, {"key": "d1_land_at_coimbatore_collect_the_swift_amt", "time": "9:00 am", "title": "Land at Coimbatore, collect the Swift AMT", "kind": "go", "move": false, "place": "Coimbatore International Airport"}, {"key": "d1_leave_the_airport", "time": "9:45 am", "title": "Leave the airport", "kind": "go", "move": true, "place": null}, {"key": "d1_fuel_stop", "time": "10:35 am", "title": "Fuel stop", "kind": "go", "move": false, "place": null}, {"key": "d1_lunch_hotel_aryaas_veg_paliyekkara", "time": "12:35 – 1:20 pm", "title": "Lunch · Hotel Aryaas Veg, Paliyekkara", "kind": "eat", "move": false, "place": "Hotel Aryaas Veg Paliyekkara"}, {"key": "d1_drive_to_thankey", "time": "1:20 pm", "title": "Drive to Thankey", "kind": "go", "move": true, "place": null}, {"key": "d1_st_mary_s_forane_church_thankey", "time": "3:25 – 3:55 pm", "title": "St Mary's Forane Church, Thankey", "kind": "see", "move": false, "place": "St Mary's Forane Church Thankey Cherthala"}, {"key": "d1_st_andrew_s_basilica_arthunkal", "time": "4:05 – 5:00 pm", "title": "St Andrew's Basilica, Arthunkal", "kind": "see", "move": false, "place": "St Andrew's Basilica Arthunkal"}, {"key": "d1_kreupasanam_marian_shrine_kalavoor", "time": "5:20 – 6:05 pm", "title": "Kreupasanam Marian Shrine, Kalavoor", "kind": "see", "move": false, "place": "Kreupasanam Marian Shrine Kalavoor"}, {"key": "d1_check_in_kudaram_lake_view", "time": "6:45 pm", "title": "Check in · Kudaram Lake View", "kind": "stay", "move": false, "place": "Kudaram Lake View Kainakary"}]}, {"id": "d2", "n": 2, "date": "Sunday · 27 December 2026", "title": "Churches, Coconut Oil & Coir", "short": "Sun 27", "stops": [{"key": "d2_breakfast_at_the_stay", "time": "7:15 am", "title": "Breakfast at the stay", "kind": "eat", "move": false, "place": null}, {"key": "d2_backwater_boat_to_pulinkunnu", "time": "8:00 am", "title": "Backwater boat to Pulinkunnu", "kind": "go", "move": true, "place": "Pulinkunnu boat jetty"}, {"key": "d2_st_mary_s_forane_church_valiyapally_puli", "time": "9:00 – 9:45 am", "title": "St Mary's Forane Church (Valiyapally), Pulinkunnu", "kind": "see", "move": false, "place": "St Mary's Forane Church Pulinkunnu"}, {"key": "d2_backwater_boat_back_to_kudaram", "time": "9:45 am", "title": "Backwater boat back to Kudaram", "kind": "go", "move": true, "place": "Kudaram Lake View Kainakary"}, {"key": "d2_drive_to_punnamada_alappuzha", "time": "10:45 am", "title": "Drive to Punnamada, Alappuzha", "kind": "go", "move": true, "place": null}, {"key": "d2_mrl_kuttanadan_coconut_oil_mill_punnamad", "time": "11:15 – 11:45 am", "title": "MRL Kuttanadan Coconut Oil Mill, Punnamada", "kind": "see", "move": false, "place": "MRL Kuttanadan Agmark Coconut Oil Mill Punnamada Alappuzha"}, {"key": "d2_mount_carmel_cathedral_alappuzha", "time": "12:00 – 12:30 pm", "title": "Mount Carmel Cathedral, Alappuzha", "kind": "see", "move": false, "place": "Mount Carmel Cathedral Alappuzha"}, {"key": "d2_lunch_in_alappuzha", "time": "12:45 – 1:45 pm", "title": "Lunch in Alappuzha", "kind": "eat", "move": false, "place": null}, {"key": "d2_international_coir_museum_kalavoor", "time": "2:00 – 2:45 pm", "title": "International Coir Museum, Kalavoor", "kind": "see", "move": false, "place": "International Coir Museum Kalavoor"}, {"key": "d2_alappuzha_lighthouse", "time": "3:00 – 3:40 pm", "title": "Alappuzha Lighthouse", "kind": "see", "move": false, "place": "Alappuzha Lighthouse"}, {"key": "d2_alappuzha_beach_old_pier", "time": "4:00 – 6:15 pm", "title": "Alappuzha Beach & old pier", "kind": "see", "move": false, "place": "Alappuzha Beach"}, {"key": "d2_drive_back_to_kudaram", "time": "6:15 pm", "title": "Drive back to Kudaram", "kind": "go", "move": true, "place": null}, {"key": "d2_dinner_at_the_stay", "time": "7:00 pm", "title": "Dinner at the stay", "kind": "eat", "move": false, "place": null}]}, {"id": "d3", "n": 3, "date": "Monday · 28 December 2026", "title": "St Alphonsa, Edappally & Marine Drive", "short": "Mon 28", "stops": [{"key": "d3_check_out_of_kudaram", "time": "8:45 am", "title": "Check out of Kudaram", "kind": "go", "move": true, "place": null}, {"key": "d3_st_alphonsa_shrine_tomb_bharananganam", "time": "10:30 – 11:30 am", "title": "St Alphonsa Shrine & Tomb, Bharananganam", "kind": "see", "move": false, "place": "St Alphonsa Shrine Bharananganam"}, {"key": "d3_drive_to_ernakulam", "time": "11:30 am", "title": "Drive to Ernakulam", "kind": "go", "move": true, "place": null}, {"key": "d3_lunch_on_the_way", "time": "12:15 – 1:00 pm", "title": "Lunch on the way", "kind": "eat", "move": false, "place": null}, {"key": "d3_check_in_at_the_ernakulam_hotel", "time": "2:00 pm", "title": "Check in at the Ernakulam hotel", "kind": "stay", "move": false, "place": null}, {"key": "d3_auto_or_cab_to_edappally", "time": "3:30 pm", "title": "Auto or cab to Edappally", "kind": "go", "move": true, "place": null}, {"key": "d3_st_george_syro_malabar_forane_church_eda", "time": "4:00 – 4:40 pm", "title": "St George Syro-Malabar Forane Church, Edappally", "kind": "see", "move": false, "place": "St George Forane Church Edappally"}, {"key": "d3_cab_to_vallarpadam", "time": "4:40 pm", "title": "Cab to Vallarpadam", "kind": "go", "move": true, "place": null}, {"key": "d3_vallarpadam_basilica", "time": "5:10 – 5:45 pm", "title": "Vallarpadam Basilica", "kind": "see", "move": false, "place": "Vallarpadam Basilica"}, {"key": "d3_marine_drive_walkway_rainbow_bridge", "time": "6:00 – 7:00 pm", "title": "Marine Drive walkway & Rainbow Bridge", "kind": "see", "move": false, "place": "Marine Drive Kochi"}, {"key": "d3_broadway_market_dinner", "time": "7:00 – 8:30 pm", "title": "Broadway market & dinner", "kind": "eat", "move": false, "place": "Broadway Market Ernakulam"}]}, {"id": "d4", "n": 4, "date": "Tuesday · 29 December 2026", "title": "A Full Day in Fort Kochi", "short": "Tue 29", "stops": [{"key": "d4_auto_to_high_court_water_metro_terminal", "time": "7:30 am", "title": "Auto to High Court Water Metro terminal", "kind": "go", "move": true, "place": "High Court Water Metro Station Kochi"}, {"key": "d4_water_metro_to_fort_kochi", "time": "8:00 am", "title": "Water Metro to Fort Kochi", "kind": "go", "move": true, "place": "Fort Kochi Water Metro Terminal"}, {"key": "d4_chinese_fishing_nets_beach_front", "time": "8:30 – 9:00 am", "title": "Chinese fishing nets & beach front", "kind": "see", "move": false, "place": "Chinese Fishing Nets Fort Kochi"}, {"key": "d4_st_francis_church", "time": "9:00 – 9:40 am", "title": "St Francis Church", "kind": "see", "move": false, "place": "St Francis Church Fort Kochi"}, {"key": "d4_santa_cruz_cathedral_basilica", "time": "9:50 – 10:35 am", "title": "Santa Cruz Cathedral Basilica", "kind": "see", "move": false, "place": "Santa Cruz Cathedral Basilica Fort Kochi"}, {"key": "d4_indo_portuguese_museum", "time": "10:45 – 11:30 am", "title": "Indo-Portuguese Museum", "kind": "see", "move": false, "place": "Indo-Portuguese Museum Fort Kochi"}, {"key": "d4_auto_to_mattancherry", "time": "11:30 am", "title": "Auto to Mattancherry", "kind": "go", "move": true, "place": null}, {"key": "d4_mattancherry_dutch_palace", "time": "11:45 am – 12:30 pm", "title": "Mattancherry (Dutch) Palace", "kind": "see", "move": false, "place": "Mattancherry Palace"}, {"key": "d4_paradesi_synagogue_jew_town", "time": "12:30 – 1:00 pm", "title": "Paradesi Synagogue, Jew Town", "kind": "see", "move": false, "place": "Paradesi Synagogue Kochi"}, {"key": "d4_lunch_kayees_rahmathulla_caf", "time": "1:00 – 2:00 pm", "title": "Lunch · Kayees Rahmathulla Café", "kind": "eat", "move": false, "place": "Kayees Rahmathulla Cafe Mattancherry"}, {"key": "d4_shopping", "time": "2:00 – 4:30 pm", "title": "Shopping", "kind": "see", "move": false, "place": "Princess Street Fort Kochi"}, {"key": "d4_fort_kochi_beach_sunset_at_the_nets", "time": "4:30 – 6:30 pm", "title": "Fort Kochi beach & sunset at the nets", "kind": "see", "move": false, "place": "Fort Kochi Beach"}, {"key": "d4_dinner_in_fort_kochi", "time": "6:30 – 7:30 pm", "title": "Dinner in Fort Kochi", "kind": "eat", "move": false, "place": "Fort House Restaurant Fort Kochi"}, {"key": "d4_water_metro_back_to_high_court", "time": "7:45 pm", "title": "Water Metro back to High Court", "kind": "stay", "move": true, "place": null}]}, {"id": "d5", "n": 5, "date": "Wednesday · 30 December 2026", "title": "The Mount, Thrissur & Home", "short": "Wed 30", "stops": [{"key": "d5_check_out_drive_to_malayattoor", "time": "5:45 am", "title": "Check out, drive to Malayattoor", "kind": "go", "move": true, "place": null}, {"key": "d5_malayattoor_kurisumudi_st_thomas_mount", "time": "7:00 – 9:30 am", "title": "Malayattoor Kurisumudi (St Thomas Mount)", "kind": "see", "move": false, "place": "Malayattoor Kurisumudi"}, {"key": "d5_breakfast_at_the_foothill", "time": "9:30 – 10:00 am", "title": "Breakfast at the foothill", "kind": "eat", "move": false, "place": null}, {"key": "d5_drive_to_thrissur", "time": "10:00 am", "title": "Drive to Thrissur", "kind": "go", "move": true, "place": null}, {"key": "d5_our_lady_of_lourdes_metropolitan_cathedr", "time": "11:30 am – 12:10 pm", "title": "Our Lady of Lourdes Metropolitan Cathedral", "kind": "see", "move": false, "place": "Our Lady of Lourdes Metropolitan Cathedral Thrissur"}, {"key": "d5_puthanpally_basilica_bible_tower", "time": "12:15 – 12:55 pm", "title": "Puthanpally Basilica & Bible Tower", "kind": "see", "move": false, "place": "Our Lady of Dolours Basilica Thrissur"}, {"key": "d5_quick_lunch_hotel_bharath_or_pathans", "time": "12:55 – 1:30 pm", "title": "Quick lunch · Hotel Bharath or Pathans", "kind": "eat", "move": false, "place": "Hotel Bharath Thrissur"}, {"key": "d5_drive_to_coimbatore_via_walayar", "time": "1:30 pm", "title": "Drive to Coimbatore via Walayar", "kind": "go", "move": true, "place": null}, {"key": "d5_gedee_car_museum_avinashi_road", "time": "4:15 – 5:30 pm", "title": "Gedee Car Museum, Avinashi Road", "kind": "see", "move": false, "place": "Gedee Car Museum Coimbatore"}, {"key": "d5_drive_to_the_airport_refuel", "time": "5:30 pm", "title": "Drive to the airport, refuel", "kind": "go", "move": true, "place": null}, {"key": "d5_return_the_car_at_coimbatore_airport", "time": "by 6:50 pm", "title": "Return the car at Coimbatore Airport", "kind": "go", "move": false, "place": "Coimbatore International Airport"}, {"key": "d5_indigo_6e_6307_cjb_hyd", "time": "9:30 pm", "title": "IndiGo 6E 6307 · CJB → HYD", "kind": "fly", "move": false, "place": null}, {"key": "d5_home_turkayamjal", "time": "11:50 pm", "title": "Home — Turkayamjal", "kind": "stay", "move": false, "place": null}, {"key": "d5_home_macha_bolarum", "time": "12:15 am", "title": "Home — Macha Bolarum", "kind": "stay", "move": false, "place": null}]}]</script>
+<script type="module" src="tracker.js"></script>
+</body>
+</html>
