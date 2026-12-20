@@ -1,0 +1,47 @@
+/* Live trip tracker: shared, synced across the family's phones. Reuses the page's x- palette. */
+.t-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 40px; border: 1px solid rgba(255,255,255,.18); background: #141b2a; }
+.t-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #8a8f99; }
+.t-status.is-live::before { background: var(--fill-system-green, #00a665); box-shadow: 0 0 10px rgba(0,166,101,.8); }
+.t-status.is-wait::before { background: var(--x-gold); }
+.t-status.is-off::before { background: var(--fill-system-red, #f1555b); }
+
+.t-who { margin-top: 18px; }
+.t-who .x-label { display: block; margin-bottom: 8px; }
+.t-days { margin-top: 18px; }
+.t-days .x-fbtn { flex-direction: column; gap: 0; min-width: 72px; padding: 6px 14px; line-height: 1.15; }
+.t-days .x-fbtn small { font-size: 12px; font-weight: 600; opacity: .75; }
+
+.t-prog { margin-top: 18px; }
+.t-prog__txt { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.t-prog__txt span { color: rgba(255,255,255,.65); font-weight: 600; }
+.t-bar { height: 10px; border-radius: 10px; background: rgba(255,255,255,.08); margin-top: 8px; overflow: hidden; border: 1px solid rgba(246,199,122,.25); }
+.t-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--x-gold-deep), var(--x-gold)); transition: width .4s ease; }
+
+.t-late { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #141b2a; border: 1px solid rgba(246,199,122,.25); }
+.t-late__h { font-size: 14px; font-weight: 800; }
+.t-late__h em { font-style: normal; color: var(--x-gold); }
+.t-late .x-filters { margin-top: 10px; flex-wrap: wrap; overflow: visible; }
+
+.t-next { margin-top: 18px; padding: 18px; border-radius: 18px; background: rgba(246,199,122,.12); border: 1px solid rgba(246,199,122,.6); box-shadow: 0 0 30px rgba(246,199,122,.12); }
+.t-next__tag { display: inline-block; padding: 3px 10px; border-radius: 40px; background: var(--x-gold); color: var(--x-ink); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.t-next__t { font: 400 clamp(22px, 5vw, 28px)/1.2 Fraunces, serif; margin-top: 10px; }
+.t-next__time { font-size: 14px; font-weight: 800; color: var(--x-gold); margin-top: 4px; }
+.t-warn { margin-top: 12px; font-size: 13px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; background: rgba(255,77,0,.12); border: 1px solid rgba(255,140,80,.5); color: #ffd9c2; }
+.t-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.t-acts .x-gbtn, .t-acts .x-fbtn { flex: 0 1 auto; }
+
+.t-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.t-stop { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--x-line); background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); }
+.t-stop.is-next { border-color: rgba(246,199,122,.7); background: rgba(246,199,122,.08); }
+.t-stop.is-done { background: rgba(0,166,101,.08); border-color: rgba(0,166,101,.35); }
+.t-stop__time { font-size: 13px; font-weight: 800; color: var(--x-gold); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.t-stop__time s { color: rgba(255,255,255,.45); font-weight: 600; }
+.t-stop__time b { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 1px 8px; border-radius: 40px; background: var(--x-gold); color: var(--x-ink); }
+.t-stop__t { font-size: 15px; font-weight: 600; line-height: 1.4; margin-top: 2px; }
+.t-stop__done { font-size: 14px; margin-top: 6px; line-height: 1.45; }
+.t-stop__car { font-size: 13px; margin-top: 4px; color: #b9f3d6; }
+.t-stop .t-acts { margin-top: 10px; }
+.t-stop .x-fbtn { min-height: 40px; padding: 0 14px; font-size: 13px; }
+.t-undo { background: none !important; border-color: rgba(255,255,255,.2) !important; color: rgba(255,255,255,.7) !important; font-weight: 600 !important; }
+.t-car { background: #1e3a2b !important; border-color: #4fd39a !important; }
+.t-foot { margin-top: 16px; font-size: 12px; color: rgba(255,255,255,.5); line-height: 1.5; }
